@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", 
 H = R + "logs" + os.sep; OUT = os.path.join(HERE, "..", "results", "cross_dataset"); os.makedirs(OUT, exist_ok=True)
 LOGS = {"CTU-13": H + "ctu13_v3_run.log", "CICIDS2017": H + "cicids2017_leakfree_run.log",
         }
-NAME = {"Parallel-DBLSTM-CNN-v1": "Proposed", "Parallel-DBLSTM-CNN": "Proposed", "LSTM": "LSTM", "CNN": "CNN",
+NAME = {"Parallel-DBLSTM-CNN-v1": "DBLSTM-CNN", "Parallel-DBLSTM-CNN": "DBLSTM-CNN", "LSTM": "LSTM", "CNN": "CNN",
         "Random Forest": "RF", "Decision Tree": "DT", "XGBoost": "XGBoost"}
 rows = []
 for ds, p in LOGS.items():
@@ -42,7 +42,7 @@ for _, r in nb.iterrows():
 d = pd.DataFrame(rows).drop_duplicates(["dataset", "seed", "model"], keep="first")
 B = d.groupby(["dataset", "block", "model"])[["mcc", "pr_auc", "train_s"]].mean().reset_index()
 B.to_csv(os.path.join(OUT, "blocks.csv"), index=False)
-MODELS = ["Proposed", "LSTM", "CNN", "XGBoost", "RF", "DT"]
+MODELS = ["DBLSTM-CNN", "LSTM", "CNN", "XGBoost", "RF", "DT"]
 cnt = B.groupby(["dataset", "model"]).size().unstack()
 print("blocks per dataset/model:\n", cnt[MODELS])
 out = []
@@ -60,17 +60,17 @@ for met in ["mcc", "pr_auc"]:
     print("mean per dataset:\n", perds.round(2).to_string())
     print("equal-weight dataset average:\n", perds.mean().round(2).sort_values(ascending=False).to_string())
     print("mean rank (1 = best):\n", mr.round(2).to_string())
-    ps, oth = [], [m for m in MODELS if m != "Proposed"]
+    ps, oth = [], [m for m in MODELS if m != "DBLSTM-CNN"]
     for m in oth:
-        ps.append(wilcoxon(T["Proposed"], T[m]).pvalue)
+        ps.append(wilcoxon(T["DBLSTM-CNN"], T[m]).pvalue)
     o = np.argsort(ps); adj = np.empty(len(ps)); run = 0
     for i, j in enumerate(o): run = max(run, min(1, (len(ps) - i) * ps[j])); adj[j] = run
     for m, p_, a_ in zip(oth, ps, adj):
-        w = int((T["Proposed"] > T[m]).sum()); l = int((T["Proposed"] < T[m]).sum())
-        out.append({"metric": met, "baseline": m, "proposed_mean": T["Proposed"].mean(), "baseline_mean": T[m].mean(),
-                    "diff": T["Proposed"].mean() - T[m].mean(), "wins": w, "losses": l, "ties": N - w - l,
-                    "p_wilcoxon": p_, "p_holm": a_, "rank_proposed": mr["Proposed"], "rank_baseline": mr[m],
-                    "nemenyi_significant": abs(mr["Proposed"] - mr[m]) > cd, "CD": cd, "friedman_p": fr.pvalue, "N": N})
+        w = int((T["DBLSTM-CNN"] > T[m]).sum()); l = int((T["DBLSTM-CNN"] < T[m]).sum())
+        out.append({"metric": met, "baseline": m, "proposed_mean": T["DBLSTM-CNN"].mean(), "baseline_mean": T[m].mean(),
+                    "diff": T["DBLSTM-CNN"].mean() - T[m].mean(), "wins": w, "losses": l, "ties": N - w - l,
+                    "p_wilcoxon": p_, "p_holm": a_, "rank_proposed": mr["DBLSTM-CNN"], "rank_baseline": mr[m],
+                    "nemenyi_significant": abs(mr["DBLSTM-CNN"] - mr[m]) > cd, "CD": cd, "friedman_p": fr.pvalue, "N": N})
     pd.DataFrame({"mean": T.mean(), "dataset_avg": perds.mean(), "mean_rank": mr}).to_csv(os.path.join(OUT, f"summary_{met}.csv"))
     # CD diagram
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -85,7 +85,7 @@ for met in ["mcc", "pr_auc"]:
         xt = lo - 0.15 if left else hi + 0.15
         ax.plot([r, r, xt], [0.8, y, y], color="k", lw=0.8)
         ax.text(xt + (-0.05 if left else 0.05), y, f"{m} ({r:.2f})", ha="left" if left else "right", va="center", fontsize=8,
-                fontweight="bold" if m == "Proposed" else "normal")
+                fontweight="bold" if m == "DBLSTM-CNN" else "normal")
     # cliques: groups whose rank range < CD
     vals = sorted(mr.values); yb = 0.12
     for i in range(k):

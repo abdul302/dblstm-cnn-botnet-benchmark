@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Average results over all 36 held-out test settings of the four datasets (MCC at $\tau=0.5$ and PR-AUC in \%; rank 1 = best). Equal-weight = mean of the four dataset means. Bold = best value in the column.}
+\label{tab:avg}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Mean MCC per dataset} & \multicolumn{3}{c}{MCC over 36 tests} & \multicolumn{2}{c}{PR-AUC} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Model & N-BaIoT & CTU-13 & CICIDS & IoT-23 & Mean & Equal-wt. & Rank & Mean & Rank & Train (s) \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & 97.9 & \textbf{79.4} & 27.8 & \textbf{53.4} & \textbf{67.8} & \textbf{64.7} & 3.01 & 87.4 & 3.35 & 29.4 \\
+XGBoost & 93.8 & 78.2 & 30.8 & 50.1 & 66.0 & 63.2 & \textbf{2.47} & \textbf{90.7} & \textbf{2.11} & \textbf{13.0} \\
+LSTM & 96.8 & 78.6 & 25.8 & 50.0 & 65.9 & 62.8 & 3.72 & 87.6 & 3.82 & 18.9 \\
+CNN & \textbf{99.1} & 78.0 & \textbf{34.6} & 39.6 & 65.3 & 62.8 & 3.26 & 88.1 & 3.38 & 21.5 \\
+Random Forest & 93.8 & 73.1 & 19.3 & 48.7 & 62.2 & 58.8 & 3.64 & 88.5 & 2.88 & 128.1 \\
+Decision Tree & 93.3 & 64.9 & 18.2 & 33.1 & 55.7 & 52.4 & 4.89 & 80.2 & 5.47 & 72.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

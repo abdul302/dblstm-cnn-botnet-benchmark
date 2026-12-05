@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Convergence of the deep models: mean number of epochs run (including the early-stopping patience), mean epoch with the best validation score, and mean training time per epoch (s, one GPU), over all runs of each dataset.}
+\label{tab:conv}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{N-BaIoT} & \multicolumn{3}{c}{CTU-13} & \multicolumn{3}{c}{CICIDS2017} & \multicolumn{3}{c}{IoT-23} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Model & Epochs & Best & s/ep & Epochs & Best & s/ep & Epochs & Best & s/ep & Epochs & Best & s/ep \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & 11.6 & 6.6 & 3.21 & 12.7 & 6.7 & 2.30 & 14.4 & 8.4 & 2.10 & 10.6 & 4.4 & 1.94 \\
+LSTM & 9.6 & 4.6 & 1.95 & 12.3 & 6.3 & 1.39 & 19.0 & 13.8 & 1.29 & 12.4 & 5.9 & 1.19 \\
+CNN & 12.3 & 7.3 & 1.96 & 12.5 & 6.6 & 1.72 & 14.0 & 7.6 & 1.53 & 13.2 & 7.2 & 1.53 \\
+CNN--LSTM$^{a}$ & 13.7 & 8.7 & 2.76 & 11.8 & 5.8 & 1.87 & 12.4 & 6.2 & 1.73 & 12.2 & 6.0 & 1.59 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize $^{a}$Parallel CNN $\Vert$ LSTM on N-BaIoT, serial CNN$\rightarrow$LSTM elsewhere. N-BaIoT used early stopping on validation loss (patience 5), the other datasets on validation MCC (patience 6).}
+\end{table}

@@ -1,12 +1,13 @@
-# Parallel DBLSTM–CNN for botnet detection: a leakage-free cross-device and cross-family benchmark
+# DBLSTM–CNN: dual-branch BiLSTM–CNN botnet detection on unseen devices and families
+
+Repository: https://github.com/abdul302/dblstm-cnn-botnet-benchmark
 
 Code, configurations and per-run results for the paper
 
-> **Do Parallel BiLSTM–CNN Detectors Generalise to Unseen Botnets? A Leakage-Free Cross-Device and Cross-Family
-> Evaluation on N-BaIoT, CTU-13, CICIDS2017 and IoT-23.**
+> **DBLSTM–CNN: Dual-Branch BiLSTM–CNN Botnet Detection on Unseen Devices and Families, with a Leakage-Free Benchmark on N-BaIoT, CTU-13, CICIDS2017 and IoT-23.**
 > A. W. Ahmad, J. Uddin, S. Akbar, M. N. Akbar. *Under review*, 2026. `<!-- TODO: add journal / DOI after acceptance -->`
 
-The proposed model, **Parallel DBLSTM–CNN**, has a bidirectional LSTM branch and a 1-D CNN branch that read the same
+The proposed model, **DBLSTM–CNN** (dual-branch BiLSTM–CNN), has a bidirectional LSTM branch and a 1-D CNN branch that read the same
 input; their outputs are concatenated and classified. It is compared with LSTM, CNN, CNN→LSTM, Random Forest,
 Decision Tree and XGBoost under **one leakage-free protocol**:
 
@@ -38,6 +39,8 @@ variants/             exploratory architecture variants reported in the "Archite
 analysis/
   make_tables.py            builds the LaTeX tables from results/*.csv  -> results/latex_tables/
   cross_dataset.py          36-block cross-dataset comparison (Friedman, Nemenyi CD, Wilcoxon-Holm)
+  extra_tables.py           FPR table, cross-dataset averages, comparison with published results, confusion matrices
+  convergence.py            epochs / best epoch / seconds per epoch of the deep models (from CSVs and logs)
 results/              per-run result CSVs, run logs, LaTeX tables, cross-dataset summary and CD diagrams
 tools/inspect_datasets.py   prints the folder / column layout of the Kaggle inputs
 ```
@@ -85,9 +88,12 @@ pip install -r requirements.txt
 cd analysis
 python make_tables.py       # -> results/latex_tables/*.tex
 python cross_dataset.py     # -> results/cross_dataset/ (summary CSVs, cd_mcc.png, cd_pr_auc.png)
+python extra_tables.py      # -> results/latex_tables/{fpr_summary,avg_summary,compare_lit}.tex, results/figures/confusion*.pdf
+python convergence.py       # -> results/latex_tables/convergence.tex
 ```
 
-The CTU-13 v3 and CICIDS2017 per-run CSVs of the deep models were not kept; for those two datasets
+Confusion matrices for CTU-13 and CICIDS2017 are reconstructed from the logged test-set sizes and the
+mean recall and FPR (design B) or shown as row-normalised rates (design A). The CTU-13 v3 and CICIDS2017 per-run CSVs of the deep models were not kept; for those two datasets
 `cross_dataset.py` reads MCC, PR-AUC and training time from the run logs in `results/logs/`.
 
 ### Rebuilding the v5 scripts
@@ -101,7 +107,7 @@ Across all 36 held-out test settings (CTU-13 8, CICIDS2017 7, N-BaIoT 11, IoT-23
 
 | Model | Mean MCC | Mean rank (1 = best) | Mean PR-AUC |
 |---|---|---|---|
-| **Parallel DBLSTM–CNN (proposed)** | **67.8** | 3.01 | 87.4 |
+| **DBLSTM–CNN (proposed)** | **67.8** | 3.01 | 87.4 |
 | XGBoost | 66.0 | **2.47** | **90.7** |
 | LSTM | 65.9 | 3.72 | 87.6 |
 | CNN | 65.3 | 3.26 | 88.1 |
@@ -124,8 +130,8 @@ See `requirements.txt`. Kaggle notebooks already have all of them.
 ```bibtex
 @article{ahmad2026dblstmcnn,
   author  = {Ahmad, Abdul Waheed and Uddin, Jamal and Akbar, Sadia and Akbar, Muhammad Naveed},
-  title   = {Do Parallel {BiLSTM--CNN} Detectors Generalise to Unseen Botnets? A Leakage-Free Cross-Device and
-             Cross-Family Evaluation on {N-BaIoT}, {CTU-13}, {CICIDS2017} and {IoT-23}},
+  title   = {{DBLSTM--CNN}: Dual-Branch {BiLSTM--CNN} Botnet Detection on Unseen Devices and Families, with a
+             Leakage-Free Benchmark on {N-BaIoT}, {CTU-13}, {CICIDS2017} and {IoT-23}},
   journal = {Under review},
   year    = {2026}
 }

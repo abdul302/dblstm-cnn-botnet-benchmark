@@ -1,14 +1,14 @@
-\begin{table*}[!t]
+\begin{table}[!htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \caption{N-BaIoT, design B2: trained on Mirai (and benign), tested on the unseen Gafgyt family. Threshold 0.5.}
 \label{tab:nbaiot_B2}
-\begin{tabular}{lrrrrrrrrrr}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}
 \toprule
 Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
 \midrule
-\textbf{Parallel DBLSTM--CNN (proposed)} & 98.98 & \underline{100.00} & 97.97 & 98.98 & 97.99 & \underline{0.00} & 99.93 & 99.96 & 21.4 & 0.64 \\
+\textbf{DBLSTM--CNN (proposed)} & 98.98 & \underline{100.00} & 97.97 & 98.98 & 97.99 & \underline{0.00} & 99.93 & 99.96 & 21.4 & 0.64 \\
 LSTM & 99.16 & 99.97 & 98.35 & 99.15 & 98.33 & 0.03 & 99.90 & 99.93 & 11.4 & 0.14 \\
 CNN branch only & 99.36 & 100.00 & 98.74 & 99.36 & 98.74 & 0.00 & 99.96 & 99.97 & 13.0 & 0.36 \\
 BiLSTM branch only & 96.93 & \underline{100.00} & 93.89 & 96.85 & 94.05 & \underline{0.00} & 99.99 & 99.99 & 12.0 & 0.19 \\
@@ -17,5 +17,5 @@ Random Forest & \underline{99.57} & \underline{100.00} & \underline{99.13} & \un
 Decision Tree & 98.40 & 100.00 & 96.82 & 98.39 & 96.86 & 0.00 & 98.41 & 98.42 & 17.3 & 0.11 \\
 XGBoost & 99.18 & \underline{100.00} & 98.37 & 99.18 & 98.37 & \underline{0.00} & \underline{99.99} & \underline{100.00} & 5.2 & 1.80 \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}\end{adjustbox}
+\end{table}

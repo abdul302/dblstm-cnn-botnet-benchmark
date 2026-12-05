@@ -1,10 +1,10 @@
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \caption{N-BaIoT design A: MCC (\%) on each unseen test device.}
 \label{tab:nbaiot_dev}
-\begin{tabular}{lrrrrrrrr}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrr}
 \toprule
 Device & Prop. & LSTM & CNN-br. & BiLSTM-br. & P-LSTM-CNN & RF & DT & XGB \\
 \midrule
@@ -20,5 +20,5 @@ Device & Prop. & LSTM & CNN-br. & BiLSTM-br. & P-LSTM-CNN & RF & DT & XGB \\
 \midrule
 Mean rank & 4.50 & 5.50 & 4.83 & 5.17 & 4.67 & 3.00 & 6.11 & 2.22 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{table}

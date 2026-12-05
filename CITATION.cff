@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
-title: "Parallel DBLSTM-CNN botnet detection: leakage-free cross-device and cross-family benchmark"
+title: "DBLSTM-CNN: dual-branch BiLSTM-CNN botnet detection benchmark"
+repository-code: "https://github.com/abdul302/dblstm-cnn-botnet-benchmark"
 authors:
   - family-names: Ahmad
     given-names: Abdul Waheed
@@ -13,7 +14,7 @@ authors:
 license: MIT
 preferred-citation:
   type: article
-  title: "Do Parallel BiLSTM-CNN Detectors Generalise to Unseen Botnets? A Leakage-Free Cross-Device and Cross-Family Evaluation on N-BaIoT, CTU-13, CICIDS2017 and IoT-23"
+  title: "DBLSTM-CNN: Dual-Branch BiLSTM-CNN Botnet Detection on Unseen Devices and Families, with a Leakage-Free Benchmark on N-BaIoT, CTU-13, CICIDS2017 and IoT-23"
   authors:
     - family-names: Ahmad
       given-names: Abdul Waheed

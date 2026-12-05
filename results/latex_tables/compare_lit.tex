@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Results of this work next to those reported by earlier studies on the same datasets (\%). Earlier numbers come from random or stratified splits of seen devices and families, sometimes after oversampling, and are copied from the papers; they are not directly comparable with the unseen-device and unseen-family settings of this work.}
+\label{tab:lit}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllll}
+\toprule
+Dataset & Study & Model & Split & Reported result \\
+\midrule
+N-BaIoT & Soe et al.\ \cite{soe2020} & ANN / J48 / NB & random ($\approx$2/3 train) & Acc $\approx$99 \\
+ & Saied et al.\ \cite{saied2023} & Random Forest & random 80/20 & Acc 99.999 \\
+ & Naeem et al.\ \cite{naeem2025} & attention CNN--BiLSTM & not stated & Acc $\approx$99 \\
+ & Borah et al.\ \cite{borah2024} & CNN--LSTM & not stated & Acc 88.5--90.9 (per device) \\
+ & \textbf{This work} & DBLSTM--CNN & unseen device (A) & Acc 99.94, MCC 99.85 \\
+ &  &  & unseen family (Gafgyt$\rightarrow$Mirai) & Acc 91.58, MCC 80.46 \\
+ &  & Random Forest (ours) & unseen family (Gafgyt$\rightarrow$Mirai) & Acc 53.07, MCC 35.71 \\
+\midrule
+CTU-13 & Garc{\'\i}a et al.\ \cite{garcia2014} & several detectors & official scenario split & -- \\
+ & Velasco-Mata et al.\ \cite{velasco2021} & Decision Tree & 10-fold CV & F1 85 \\
+ & Djenna et al.\ \cite{djenna2023} & CNN$\rightarrow$LSTM + SMOTE & 80/20 stratified & Acc 98.74 \\
+ & \textbf{This work} & DBLSTM--CNN & unseen family (A) & MCC 77.57, F1 82.37$^{b}$ \\
+ &  &  & official split (B) & MCC 92.59, F1 94.92$^{b}$ \\
+\midrule
+IoT-23 & Djenna et al.\ \cite{djenna2023} & CNN$\rightarrow$LSTM + SMOTE & 80/20 stratified & Acc 98.29 \\
+ & \textbf{This work} & DBLSTM--CNN & unseen family (A) & Acc 71.03, MCC 50.93 \\
+ &  &  & temporal (B) & Acc 91.06, MCC 75.84 \\
+\midrule
+CICIDS2017 & Ahmad et al.\ \cite{ahmad2026icr} & LSTM$\rightarrow$CNN & pre-set partitions & Acc 97.5 (with CICIDS2018, NSL-KDD) \\
+ & Zhang et al.\ \cite{zhang2025} & CNN$\rightarrow$BiLSTM$\rightarrow$Transformer & by capture date & Acc 99.80 \\
+ & \textbf{This work} & DBLSTM--CNN & temporal (B) & MCC 94.81, F1 97.31$^{b}$ \\
+ &  &  & unseen attack family (A) & MCC 16.70, F1 37.52$^{b}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize MCC at $\tau=0.5$. $^{b}$F1 at the validation-chosen threshold; accuracy at $\tau=0.5$ was not kept for these runs.}
+\end{table}

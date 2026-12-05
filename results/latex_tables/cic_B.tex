@@ -1,14 +1,14 @@
-\begin{table*}[!t]
+\begin{table}[!htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \caption{CICIDS2017, design B (temporal split, all families seen in training): mean over 3 seeds.}
 \label{tab:cic_B}
-\begin{tabular}{lrrrrrrrrrr}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}
 \toprule
 Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
 \midrule
-\textbf{Parallel DBLSTM--CNN (proposed)} & -- & -- & -- & -- & 94.75$\pm$1.1 & -- & 99.65 & 99.58 & 29.2 & -- \\
+\textbf{DBLSTM--CNN (proposed)} & -- & -- & -- & -- & 94.75$\pm$1.1 & -- & 99.65 & 99.58 & 29.2 & -- \\
 LSTM & -- & -- & -- & -- & 94.12$\pm$1.2 & -- & 99.60 & 99.46 & 19.0 & -- \\
 CNN (3-layer) & -- & -- & -- & -- & 94.60$\pm$0.4 & -- & 99.58 & 99.54 & 34.4 & -- \\
 CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 93.83$\pm$1.2 & -- & 99.54 & 99.45 & 26.1 & -- \\
@@ -16,6 +16,6 @@ Random Forest & -- & -- & -- & -- & 94.31$\pm$0.0 & -- & 99.49 & 99.30 & 226.1 &
 Decision Tree & -- & -- & -- & -- & 89.89$\pm$0.1 & -- & 95.78 & 91.30 & 242.7 & -- \\
 XGBoost & -- & -- & -- & -- & \underline{97.64$\pm$0.2} & -- & \underline{99.73} & \underline{99.70} & 17.3 & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
-\end{table*}
+\end{table}

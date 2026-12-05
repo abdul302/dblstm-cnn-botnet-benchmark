@@ -17,11 +17,11 @@ COLS = ["accuracy", "precision", "recall", "f1", "mcc", "fpr", "roc_auc", "pr_au
         "train_time_s", "infer_ms_per_1k_flows"]
 HEAD = (r"Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\")
 
-NB_NAMES = {"Parallel-DBLSTM-CNN": r"\textbf{Parallel DBLSTM--CNN (proposed)}",
+NB_NAMES = {"Parallel-DBLSTM-CNN": r"\textbf{DBLSTM--CNN (proposed)}",
             "LSTM-CNN": "Parallel LSTM--CNN", "CNN": "CNN branch only",
             "BiLSTM-only": "BiLSTM branch only", "LSTM": "LSTM",
             "Random Forest": "Random Forest", "Decision Tree": "Decision Tree", "XGBoost": "XGBoost"}
-NET_NAMES = {"Parallel-DBLSTM-CNN-v1": r"\textbf{Parallel DBLSTM--CNN (proposed)}",
+NET_NAMES = {"Parallel-DBLSTM-CNN-v1": r"\textbf{DBLSTM--CNN (proposed)}",
              "LSTM": "LSTM", "CNN": "CNN (3-layer)", "LSTM-CNN": r"CNN$\rightarrow$LSTM (serial)",
              "Random Forest": "Random Forest", "Decision Tree": "Decision Tree", "XGBoost": "XGBoost"}
 NET_ORDER = list(NET_NAMES)
@@ -101,7 +101,7 @@ def load_net(ds):
     return res, complete
 
 def table(tab, order, names, caption, label, note="", std=False):
-    lines = [r"\begin{table*}[!t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3.5pt}",
+    lines = [r"\begin{table*}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3.5pt}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}",
              r"\begin{tabular}{lrrrrrrrrrr}", r"\toprule", HEAD, r"\midrule"]
     best = {c: (tab.loc[[m for m in order if m in tab.index], c].min() if c in ("fpr",)
@@ -127,6 +127,9 @@ def table(tab, order, names, caption, label, note="", std=False):
     return "\n".join(lines)
 
 def write(name, text):
+    text = text.replace("{table*}", "{table}")   # one-column preprint: table* floats get deferred to the end
+    text = text.replace(r"\begin{tabular}", r"\begin{adjustbox}{max width=\textwidth}\begin{tabular}")
+    text = text.replace(r"\end{tabular}", r"\end{tabular}\end{adjustbox}")
     with open(os.path.join(T, name), "w") as fh:
         fh.write(text)
     print("wrote", name)
@@ -155,7 +158,7 @@ for e, cap in [("B1_gafgyt_to_mirai", "trained on Gafgyt (and benign), tested on
 
 # per-device MCC
 P = nb[nb.design == "A"].pivot(index="exp", columns="model", values="mcc")[[m for m in NB_ORDER if m in set(nb.model)]]
-lines = [r"\begin{table}[!t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
+lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
          r"\caption{N-BaIoT design A: MCC (\%) on each unseen test device.}", r"\label{tab:nbaiot_dev}",
          r"\begin{tabular}{l" + "r" * P.shape[1] + "}", r"\toprule",
          "Device & " + " & ".join({"Parallel-DBLSTM-CNN": "Prop.", "LSTM": "LSTM", "CNN": "CNN-br.",
@@ -229,7 +232,7 @@ def vt_table(ds):
 def compact(blocks, order, names, caption, label, note=""):
     """blocks: list of (title, DataFrame, [(col, header, lower_is_better)])."""
     ncol = sum(len(b[2]) for b in blocks)
-    lines = [r"\begin{table*}[!t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+    lines = [r"\begin{table*}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}",
              r"\begin{tabular}{l" + "r" * ncol + "}", r"\toprule",
              " & " + " & ".join(rf"\multicolumn{{{len(b[2])}}}{{c}}{{{b[0]}}}" for b in blocks) + r" \\"]
@@ -296,9 +299,9 @@ VAR = [("Parallel-DBLSTM-CNN-v1", "v1 (proposed, pre-specified)"),
        ("Parallel-DBLSTM-CNN-v4", "v4: quantile input + num. embeddings + EMA"),
        ("v4-no-ema", "v4, no EMA"), ("v4-no-numemb", "v4, no numerical embeddings"),
        ("v4-no-quantile", "v4, no quantile input")]
-lines = [r"\begin{table*}[!t]", r"\centering", r"\scriptsize",
-         r"\caption{Exploratory architecture variants of the parallel model (threshold-0.5 MCC and PR-AUC, \%, "
-         r"same protocol and seeds as Tables~\ref{tab:ctu_A}--\ref{tab:cic_B}). These variants were designed after the "
+lines = [r"\begin{table*}[!htbp]", r"\centering", r"\scriptsize",
+         r"\caption{Exploratory architecture variants of DBLSTM--CNN (threshold-0.5 MCC and PR-AUC, \%, "
+         r"same protocol and seeds as Tables~\ref{tab:main_ctu} and \ref{tab:main_cic}). These variants were designed after the "
          r"first test results were seen, so they are reported for completeness and are not used as the proposed model.}",
          r"\label{tab:variants}", r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
          r" & \multicolumn{4}{c}{CTU-13} & \multicolumn{4}{c}{CICIDS2017} \\",

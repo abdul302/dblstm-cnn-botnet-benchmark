@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CICIDS2017: metrics at the decision threshold chosen on the validation data (\%).}
+\label{tab:vt_cic}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{A: unseen attack family (mean of 6)} & \multicolumn{4}{c}{B: temporal split} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & MCC & F1 & Recall & FPR & MCC & F1 & Recall & FPR \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & 23.30 & 37.52 & 57.05 & 34.35 & 95.69 & 97.31 & 95.10 & 0.22 \\
+LSTM & 28.07 & 39.41 & \textbf{62.77} & 31.08 & 91.29 & 94.32 & 90.67 & 0.91 \\
+CNN (3-layer) & 22.22 & 31.29 & 46.84 & 25.75 & 89.81 & 93.19 & 87.56 & 0.12 \\
+CNN$\rightarrow$LSTM (serial) & 21.26 & 30.50 & 46.18 & 23.89 & 95.07 & 96.92 & 94.28 & 0.18 \\
+Random Forest & 24.87 & 31.51 & 51.09 & \textbf{17.13} & 89.47 & 93.08 & 87.43 & 0.28 \\
+Decision Tree & 13.77 & 21.47 & 39.46 & 28.53 & 89.18 & 93.51 & 94.31 & 4.88 \\
+XGBoost & \textbf{32.74} & \textbf{39.51} & 56.92 & 20.40 & \textbf{97.52} & \textbf{98.47} & \textbf{97.06} & \textbf{0.04} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize The threshold maximising validation MCC is applied to the test data. Bold = best in the column.}
+\end{table*}

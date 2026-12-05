@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{CICIDS2017, design A (leave-one-attack-family-out): mean over the six unseen families of the 3-seed mean.}
+\label{tab:cic_A}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & -- & -- & -- & -- & 16.67 & -- & 73.33 & 44.92 & 30.0 & -- \\
+LSTM & -- & -- & -- & -- & 14.37 & -- & 76.06 & 43.47 & 25.5 & -- \\
+CNN (3-layer) & -- & -- & -- & -- & \underline{24.55} & -- & 75.70 & 52.43 & 19.0 & -- \\
+CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 18.66 & -- & 72.06 & 42.78 & 21.2 & -- \\
+Random Forest & -- & -- & -- & -- & 6.85 & -- & 79.09 & 42.40 & 157.7 & -- \\
+Decision Tree & -- & -- & -- & -- & 6.30 & -- & 54.73 & 33.45 & 131.6 & -- \\
+XGBoost & -- & -- & -- & -- & 19.66 & -- & \underline{83.43} & \underline{60.71} & 18.8 & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
+\end{table*}

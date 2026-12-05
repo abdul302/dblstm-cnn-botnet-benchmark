@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{CTU-13, design A (leave-one-botnet-family-out): mean over the seven unseen families of the 3-seed mean.}
+\label{tab:ctu_A}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & -- & -- & -- & -- & \underline{77.57} & -- & 89.57 & 88.60 & 30.6 & -- \\
+LSTM & -- & -- & -- & -- & 76.70 & -- & 95.61 & 92.37 & 18.7 & -- \\
+CNN (3-layer) & -- & -- & -- & -- & 75.98 & -- & 91.06 & 85.59 & 22.1 & -- \\
+CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 74.73 & -- & 94.53 & 90.98 & 22.7 & -- \\
+Random Forest & -- & -- & -- & -- & 71.42 & -- & \underline{98.69} & \underline{97.00} & 82.0 & -- \\
+Decision Tree & -- & -- & -- & -- & 62.12 & -- & 83.22 & 73.19 & 103.1 & -- \\
+XGBoost & 90.29 & 94.38 & 74.59 & 78.53 & 76.66 & 0.99 & 90.51 & 90.96 & 16.9 & 11.36 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
+\end{table*}

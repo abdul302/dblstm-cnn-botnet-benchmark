@@ -1,0 +1,716 @@
+```
+Device: cuda | AMP: True
+Raw .binetflow found for 0/13 scenarios; missing [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  downloading scenario 1: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/detailed-bidirectional-flow-labels/capture20110810.binetflow
+     387 MB in 43s
+  downloading scenario 2: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-43/detailed-bidirectional-flow-labels/capture20110811.binetflow
+     247 MB in 12s
+  downloading scenario 3: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-44/detailed-bidirectional-flow-labels/capture20110812.binetflow
+     640 MB in 30s
+  downloading scenario 4: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-45/detailed-bidirectional-flow-labels/capture20110815.binetflow
+     154 MB in 18s
+  downloading scenario 5: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-46/detailed-bidirectional-flow-labels/capture20110815-2.binetflow
+     18 MB in 3s
+  downloading scenario 6: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-47/detailed-bidirectional-flow-labels/capture20110816.binetflow
+     77 MB in 6s
+  downloading scenario 7: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-48/detailed-bidirectional-flow-labels/capture20110816-2.binetflow
+     16 MB in 3s
+  downloading scenario 8: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-49/detailed-bidirectional-flow-labels/capture20110816-3.binetflow
+     404 MB in 32s
+  downloading scenario 9: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-50/detailed-bidirectional-flow-labels/capture20110817.binetflow
+     286 MB in 22s
+  downloading scenario 10: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-51/detailed-bidirectional-flow-labels/capture20110818.binetflow
+     179 MB in 19s
+  downloading scenario 11: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-52/detailed-bidirectional-flow-labels/capture20110818-2.binetflow
+     15 MB in 2s
+  downloading scenario 12: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-53/detailed-bidirectional-flow-labels/capture20110819.binetflow
+     45 MB in 7s
+  downloading scenario 13: https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-54/detailed-bidirectional-flow-labels/capture20110815-3.binetflow
+     263 MB in 23s
+INPUT MODE: host_seq
+  scenario 1: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V42-UDP-NTP-server': np.int64(120), 'flow=Normal-V42-HTTP-windowsupdate': np.int64(9)}
+  scenario  1 Neris  : rows 2,824,636 -> labelled   71,219 (normal 30,258, botnet 40,961), source hosts 7 | targets 71,219 | 12s
+  scenario 2: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V43-UDP-NTP-server': np.int64(36), 'flow=Normal-V43-HTTP-windowsupdate': np.int64(2)}
+  scenario  2 Neris  : rows 1,808,122 -> labelled   30,023 (normal 9,082, botnet 20,941), source hosts 6 | targets 30,023 | 8s
+  scenario 3: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V44-UDP-NTP-server': np.int64(562), 'flow=Normal-V44-HTTP-windowsupdate': np.int64(22)}
+  scenario  3 Rbot   : rows 4,710,638 -> labelled  143,125 (normal 116,303, botnet 26,822), source hosts 8 | targets 76,822 | 20s
+  scenario 4: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V45-UDP-NTP-server': np.int64(49), 'flow=Normal-V45-HTTP-windowsupdate': np.int64(24)}
+  scenario  4 Rbot   : rows 1,121,076 -> labelled   27,775 (normal 25,195, botnet 2,580), source hosts 7 | targets 27,775 | 5s
+  scenario 5: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V46-UDP-NTP-server': np.int64(11), 'flow=Normal-V46-HTTP-windowsupdate': np.int64(8)}
+  scenario  5 Virut  : rows   129,832 -> labelled    5,561 (normal 4,660, botnet 901), source hosts 7 | targets 5,561 | 1s
+  scenario 6: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V47-UDP-NTP-server': np.int64(22), 'flow=Normal-V47-HTTP-windowsupdate': np.int64(1)}
+  scenario  6 Menti  : rows   558,919 -> labelled   12,101 (normal 7,471, botnet 4,630), source hosts 7 | targets 12,101 | 2s
+  scenario 7: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V48-UDP-NTP-server': np.int64(8)}
+  scenario  7 Sogou  : rows   114,077 -> labelled    1,732 (normal 1,669, botnet 63), source hosts 6 | targets 1,732 | 0s
+  scenario 8: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V49-UDP-NTP-server': np.int64(182), 'flow=Normal-V49-HTTP-windowsupdate': np.int64(1)}
+  scenario  8 Murlo  : rows 2,954,230 -> labelled   78,766 (normal 72,639, botnet 6,127), source hosts 8 | targets 56,127 | 12s
+  scenario 9: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V50-UDP-NTP-server': np.int64(68), 'flow=Normal-V50-HTTP-windowsupdate': np.int64(6)}
+  scenario  9 Neris  : rows 2,087,508 -> labelled  214,880 (normal 29,893, botnet 184,987), source hosts 17 | targets 79,893 | 9s
+  scenario 10: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V51-UDP-NTP-server': np.int64(37), 'flow=Normal-V51-HTTP-windowsupdate': np.int64(5)}
+  scenario 10 Rbot   : rows 1,309,791 -> labelled  122,157 (normal 15,805, botnet 106,352), source hosts 17 | targets 65,805 | 6s
+  scenario 11: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V52-UDP-NTP-server': np.int64(8), 'flow=Normal-V52-HTTP-windowsupdate': np.int64(1)}
+  scenario 11 Rbot   : rows   107,251 -> labelled   10,873 (normal 2,709, botnet 8,164), source hosts 9 | targets 10,873 | 0s
+  scenario 12: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V53-UDP-NTP-server': np.int64(13)}
+  scenario 12 NsisAy : rows   325,471 -> labelled    9,783 (normal 7,615, botnet 2,168), source hosts 15 | targets 9,783 | 1s
+  scenario 13: dropped non-From labels mentioning Botnet/Normal: {'flow=To-Normal-V54-UDP-NTP-server': np.int64(152), 'flow=Normal-V54-HTTP-windowsupdate': np.int64(8)}
+  scenario 13 Virut  : rows 1,925,149 -> labelled   71,782 (normal 31,779, botnet 40,003), source hosts 7 | targets 71,782 | 8s
+INPUT MODE: host_seq | labelled flows 799,777 | targets 519,496
+y                0      1
+scen fam                 
+1    Neris   30258  40961
+2    Neris    9082  20941
+3    Rbot    50000  26822
+4    Rbot    25195   2580
+5    Virut    4660    901
+6    Menti    7471   4630
+7    Sogou    1669     63
+8    Murlo   50000   6127
+9    Neris   29893  50000
+10   Rbot    15805  50000
+11   Rbot     2709   8164
+12   NsisAy   7615   2168
+13   Virut   31779  40003
+============================================================================
+A_Neris (test Neris [1, 2, 9], val Rbot [3, 4, 10, 11], train [5, 6, 7, 8, 12, 13] | seed 42)
+   input (10, 75) | features/flow 74 | train 157,086 [103194, 53892] | val 181,275 [93709, 87566] | test 181,135 [69233, 111902]
+   training rows: conflicting 0 | duplicates 0 removed -> 157,086 [103194, 53892] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  77.89 | MCC@val-thr  75.61 (thr 0.000) | PR-AUC  98.30 | val MCC  83.85 | train    28.7s | epochs 12 (best 6, conv 1) | 2.4s/ep | saved
+   >> BiLSTM-only-v2           MCC  75.80 | MCC@val-thr  78.01 (thr 0.030) | PR-AUC  98.53 | val MCC  95.99 | train    10.0s | epochs 7 (best 1, conv 1) | 1.4s/ep | saved
+   >> CNN-only-v2              MCC  79.08 | MCC@val-thr  55.47 (thr 0.000) | PR-AUC  97.04 | val MCC  61.90 | train    28.7s | epochs 17 (best 11, conv 1) | 1.7s/ep | saved
+   >> v2-concat-fusion         MCC  76.83 | MCC@val-thr  77.15 (thr 0.015) | PR-AUC  97.77 | val MCC  95.17 | train    16.9s | epochs 7 (best 1, conv 1) | 2.4s/ep | saved
+   >> v2-no-attention          MCC  74.66 | MCC@val-thr  77.75 (thr 0.010) | PR-AUC  98.23 | val MCC  94.48 | train    15.4s | epochs 7 (best 1, conv 1) | 2.2s/ep | saved
+   >> v2-no-skip               MCC  78.97 | MCC@val-thr  71.48 (thr 0.000) | PR-AUC  98.02 | val MCC  75.58 | train    60.6s | epochs 25 (best 19, conv 1) | 2.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  76.85 | MCC@val-thr  77.14 (thr 0.440) | PR-AUC  97.76 | val MCC  44.27 | train     8.7s | epochs 7 (best 1, conv 1) | 1.2s/ep | saved
+   >> LSTM                     MCC  75.08 | MCC@val-thr  75.51 (thr 0.450) | PR-AUC  96.09 | val MCC  98.32 | train     4.7s | epochs 7 (best 1, conv 1) | 0.7s/ep | saved
+   >> CNN                      MCC  76.21 | MCC@val-thr  76.59 (thr 0.420) | PR-AUC  98.03 | val MCC  99.13 | train     6.0s | epochs 7 (best 1, conv 1) | 0.9s/ep | saved
+   >> LSTM-CNN                 MCC  77.14 | MCC@val-thr  58.45 (thr 0.000) | PR-AUC  96.91 | val MCC  71.20 | train     9.6s | epochs 10 (best 4, conv 1) | 1.0s/ep | saved
+   >> Random Forest            MCC  76.29 | MCC@val-thr  72.80 (thr 0.024) | PR-AUC  99.16 | val MCC  80.48 | train    18.8s | saved
+   >> Decision Tree            MCC  75.95 | MCC@val-thr  75.94 (thr 0.540) | PR-AUC  92.81 | val MCC  47.64 | train    60.1s | saved
+============================================================================
+A_Rbot (test Rbot [3, 4, 10, 11], val Virut [5, 13], train [1, 2, 6, 7, 8, 9, 12] | seed 42)
+   input (10, 84) | features/flow 83 | train 260,878 [135988, 124890] | val 77,343 [36439, 40904] | test 181,275 [93709, 87566]
+   training rows: conflicting 0 | duplicates 2 removed -> 260,876 [135987, 124889] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  44.48 | MCC@val-thr  44.48 (thr 0.470) | PR-AUC  97.93 | val MCC  99.80 | train    79.9s | epochs 22 (best 16, conv 2) | 3.6s/ep | saved
+   >> BiLSTM-only-v2           MCC  44.33 | MCC@val-thr  44.33 (thr 0.480) | PR-AUC  94.53 | val MCC  99.87 | train    36.0s | epochs 17 (best 11, conv 2) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC  44.43 | MCC@val-thr  44.43 (thr 0.560) | PR-AUC  92.54 | val MCC  99.89 | train    72.1s | epochs 30 (best 24, conv 2) | 2.4s/ep | saved
+   >> v2-concat-fusion         MCC  44.55 | MCC@val-thr  44.49 (thr 0.100) | PR-AUC  93.82 | val MCC  99.90 | train   103.6s | epochs 29 (best 23, conv 2) | 3.6s/ep | saved
+   >> v2-no-attention          MCC  44.41 | MCC@val-thr  44.40 (thr 0.150) | PR-AUC  90.95 | val MCC  99.85 | train    93.4s | epochs 29 (best 23, conv 3) | 3.2s/ep | saved
+   >> v2-no-skip               MCC  44.37 | MCC@val-thr  44.37 (thr 0.520) | PR-AUC  91.84 | val MCC  99.89 | train    75.8s | epochs 22 (best 16, conv 2) | 3.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  44.39 | MCC@val-thr  44.39 (thr 0.470) | PR-AUC  60.99 | val MCC  99.85 | train    37.2s | epochs 21 (best 15, conv 2) | 1.8s/ep | saved
+   >> LSTM                     MCC  44.19 | MCC@val-thr  44.19 (thr 0.530) | PR-AUC  88.54 | val MCC  99.71 | train    30.7s | epochs 29 (best 23, conv 2) | 1.1s/ep | saved
+   >> CNN                      MCC  43.94 | MCC@val-thr  43.80 (thr 0.150) | PR-AUC  62.84 | val MCC  99.81 | train    29.2s | epochs 23 (best 17, conv 2) | 1.3s/ep | saved
+   >> LSTM-CNN                 MCC  44.39 | MCC@val-thr  44.41 (thr 0.600) | PR-AUC  94.47 | val MCC  99.80 | train    29.7s | epochs 21 (best 15, conv 4) | 1.4s/ep | saved
+   >> Random Forest            MCC  44.37 | MCC@val-thr  40.05 (thr 0.320) | PR-AUC  93.15 | val MCC  99.68 | train    90.7s | saved
+   >> Decision Tree            MCC  43.17 | MCC@val-thr  43.24 (thr 0.580) | PR-AUC  64.79 | val MCC  97.33 | train   111.9s | saved
+============================================================================
+A_Virut (test Virut [5, 13], val Menti [6], train [1, 2, 3, 4, 7, 8, 9, 10, 11, 12] | seed 42)
+   input (10, 84) | features/flow 83 | train 430,052 [222226, 207826] | val 12,101 [7471, 4630] | test 77,343 [36439, 40904]
+   training rows: conflicting 0 | duplicates 2 removed -> 430,050 [222225, 207825] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.65 | MCC@val-thr  99.59 (thr 0.730) | PR-AUC 100.00 | val MCC  99.77 | train    85.2s | epochs 15 (best 9, conv 1) | 5.7s/ep | saved
+   >> BiLSTM-only-v2           MCC  99.47 | MCC@val-thr  99.34 (thr 0.810) | PR-AUC 100.00 | val MCC  99.79 | train    49.5s | epochs 15 (best 9, conv 2) | 3.3s/ep | saved
+   >> CNN-only-v2              MCC  99.70 | MCC@val-thr  53.82 (thr 1.000) | PR-AUC 100.00 | val MCC  99.83 | train    73.4s | epochs 20 (best 14, conv 2) | 3.7s/ep | saved
+   >> v2-concat-fusion         MCC  99.46 | MCC@val-thr  99.58 (thr 0.320) | PR-AUC 100.00 | val MCC  99.77 | train    55.4s | epochs 10 (best 4, conv 2) | 5.5s/ep | saved
+   >> v2-no-attention          MCC  99.37 | MCC@val-thr  98.66 (thr 0.820) | PR-AUC  99.99 | val MCC  99.90 | train    40.4s | epochs 8 (best 2, conv 2) | 5.0s/ep | saved
+   >> v2-no-skip               MCC  99.32 | MCC@val-thr  99.24 (thr 0.660) | PR-AUC 100.00 | val MCC  99.74 | train    43.3s | epochs 8 (best 2, conv 1) | 5.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.60 | MCC@val-thr  99.05 (thr 0.990) | PR-AUC 100.00 | val MCC  99.90 | train    41.8s | epochs 15 (best 9, conv 2) | 2.8s/ep | saved
+   >> LSTM                     MCC  99.28 | MCC@val-thr  67.21 (thr 0.990) | PR-AUC  99.99 | val MCC  99.93 | train    22.0s | epochs 13 (best 7, conv 1) | 1.7s/ep | saved
+   >> CNN                      MCC  99.43 | MCC@val-thr  99.53 (thr 0.600) | PR-AUC 100.00 | val MCC  99.95 | train    20.9s | epochs 10 (best 4, conv 1) | 2.1s/ep | saved
+   >> LSTM-CNN                 MCC  78.96 | MCC@val-thr  68.16 (thr 0.800) | PR-AUC  99.98 | val MCC  99.90 | train    29.7s | epochs 13 (best 7, conv 2) | 2.3s/ep | saved
+   >> Random Forest            MCC  94.09 | MCC@val-thr  92.69 (thr 0.630) | PR-AUC  99.90 | val MCC  99.88 | train    62.9s | saved
+   >> Decision Tree            MCC  93.94 | MCC@val-thr  85.81 (thr 0.998) | PR-AUC  98.70 | val MCC  99.83 | train    78.3s | saved
+============================================================================
+A_Menti (test Menti [6], val Murlo [8], train [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13] | seed 42)
+   input (10, 84) | features/flow 83 | train 451,268 [208665, 242603] | val 56,127 [50000, 6127] | test 12,101 [7471, 4630]
+   training rows: conflicting 0 | duplicates 1 removed -> 451,267 [208665, 242602] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.69 | MCC@val-thr  99.18 (thr 1.000) | PR-AUC  99.99 | val MCC  78.41 | train   105.4s | epochs 17 (best 11, conv 11) | 6.2s/ep | saved
+   >> BiLSTM-only-v2           MCC  99.56 | MCC@val-thr  94.40 (thr 1.000) | PR-AUC 100.00 | val MCC  82.05 | train    28.4s | epochs 8 (best 2, conv 2) | 3.6s/ep | saved
+   >> CNN-only-v2              MCC  99.72 | MCC@val-thr  99.65 (thr 0.390) | PR-AUC  99.99 | val MCC  77.51 | train    72.5s | epochs 18 (best 12, conv 4) | 4.0s/ep | saved
+   >> v2-concat-fusion         MCC  99.39 | MCC@val-thr  99.11 (thr 1.000) | PR-AUC 100.00 | val MCC  87.60 | train    72.7s | epochs 12 (best 6, conv 4) | 6.1s/ep | saved
+   >> v2-no-attention          MCC  99.70 | MCC@val-thr  95.61 (thr 1.000) | PR-AUC 100.00 | val MCC  84.31 | train    43.7s | epochs 8 (best 2, conv 2) | 5.5s/ep | saved
+   >> v2-no-skip               MCC  99.62 | MCC@val-thr  99.62 (thr 0.520) | PR-AUC  99.99 | val MCC  77.56 | train    94.9s | epochs 16 (best 10, conv 8) | 5.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.69 | MCC@val-thr  99.69 (thr 0.500) | PR-AUC 100.00 | val MCC  77.20 | train    23.7s | epochs 8 (best 2, conv 2) | 3.0s/ep | saved
+   >> LSTM                     MCC  99.72 | MCC@val-thr  99.70 (thr 0.460) | PR-AUC  99.99 | val MCC  71.06 | train    23.6s | epochs 13 (best 7, conv 7) | 1.8s/ep | saved
+   >> CNN                      MCC  99.17 | MCC@val-thr  99.72 (thr 0.920) | PR-AUC 100.00 | val MCC  70.37 | train    14.9s | epochs 7 (best 1, conv 1) | 2.1s/ep | saved
+   >> LSTM-CNN                 MCC  99.58 | MCC@val-thr  99.81 (thr 1.000) | PR-AUC 100.00 | val MCC  87.19 | train    31.2s | epochs 13 (best 7, conv 7) | 2.4s/ep | saved
+   >> Random Forest            MCC  99.56 | MCC@val-thr  98.83 (thr 0.986) | PR-AUC 100.00 | val MCC  81.23 | train   110.2s | saved
+   >> Decision Tree            MCC  98.46 | MCC@val-thr  97.96 (thr 0.301) | PR-AUC  98.91 | val MCC  71.18 | train   220.0s | saved
+============================================================================
+A_Sogou (test Sogou [7], val Murlo [8], train [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13] | seed 42)
+   input (10, 84) | features/flow 83 | train 461,637 [214467, 247170] | val 56,127 [50000, 6127] | test 1,732 [1669, 63]
+   training rows: conflicting 0 | duplicates 1 removed -> 461,636 [214467, 247169] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  94.95 | MCC@val-thr  27.69 (thr 1.000) | PR-AUC  96.58 | val MCC  87.83 | train   126.2s | epochs 20 (best 14, conv 7) | 6.3s/ep | saved
+   >> BiLSTM-only-v2           MCC  94.08 | MCC@val-thr  12.37 (thr 1.000) | PR-AUC  95.07 | val MCC  86.42 | train    39.9s | epochs 11 (best 5, conv 5) | 3.6s/ep | saved
+   >> CNN-only-v2              MCC  93.22 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  95.09 | val MCC  84.18 | train    52.9s | epochs 13 (best 7, conv 7) | 4.1s/ep | saved
+   >> v2-concat-fusion         MCC  97.50 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  98.58 | val MCC  84.76 | train   104.5s | epochs 17 (best 11, conv 7) | 6.1s/ep | saved
+   >> v2-no-attention          MCC  96.67 | MCC@val-thr  12.37 (thr 1.000) | PR-AUC  98.40 | val MCC  86.37 | train    54.9s | epochs 10 (best 4, conv 4) | 5.5s/ep | saved
+   >> v2-no-skip               MCC  96.66 | MCC@val-thr  12.37 (thr 1.000) | PR-AUC  97.15 | val MCC  84.55 | train    77.6s | epochs 13 (best 7, conv 7) | 6.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  96.67 | MCC@val-thr  89.31 (thr 0.160) | PR-AUC  97.25 | val MCC  76.74 | train    23.8s | epochs 8 (best 2, conv 1) | 3.0s/ep | saved
+   >> LSTM                     MCC  96.66 | MCC@val-thr  96.66 (thr 0.450) | PR-AUC  95.69 | val MCC  70.80 | train    23.5s | epochs 13 (best 7, conv 7) | 1.8s/ep | saved
+   >> CNN                      MCC  93.22 | MCC@val-thr  92.34 (thr 0.640) | PR-AUC  96.42 | val MCC  77.35 | train    41.1s | epochs 18 (best 12, conv 7) | 2.3s/ep | saved
+   >> LSTM-CNN                 MCC  94.19 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  95.64 | val MCC  86.47 | train    26.8s | epochs 11 (best 5, conv 5) | 2.4s/ep | saved
+   >> Random Forest            MCC  92.33 | MCC@val-thr   0.00 (thr 0.990) | PR-AUC  99.95 | val MCC  81.45 | train   114.8s | saved
+   >> Decision Tree            MCC  22.63 | MCC@val-thr  44.78 (thr 1.000) | PR-AUC  28.27 | val MCC  88.11 | train    60.9s | saved
+============================================================================
+A_Murlo (test Murlo [8], val NsisAy [12], train [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13] | seed 42)
+   input (10, 84) | features/flow 83 | train 453,586 [208521, 245065] | val 9,783 [7615, 2168] | test 56,127 [50000, 6127]
+   training rows: conflicting 0 | duplicates 0 removed -> 453,586 [208521, 245065] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  70.34 | MCC@val-thr  70.17 (thr 0.170) | PR-AUC  90.99 | val MCC  92.38 | train    91.0s | epochs 15 (best 9, conv 9) | 6.1s/ep | saved
+   >> BiLSTM-only-v2           MCC  70.07 | MCC@val-thr  69.03 (thr 0.038) | PR-AUC  90.10 | val MCC  95.65 | train    25.0s | epochs 7 (best 1, conv 1) | 3.6s/ep | saved
+   >> CNN-only-v2              MCC  69.00 | MCC@val-thr  66.07 (thr 0.080) | PR-AUC  47.44 | val MCC  93.31 | train    33.3s | epochs 8 (best 2, conv 2) | 4.2s/ep | saved
+   >> v2-concat-fusion         MCC  70.54 | MCC@val-thr  68.69 (thr 0.040) | PR-AUC  88.66 | val MCC  92.39 | train    56.7s | epochs 9 (best 3, conv 3) | 6.3s/ep | saved
+   >> v2-no-attention          MCC  69.75 | MCC@val-thr  68.94 (thr 0.040) | PR-AUC  80.53 | val MCC  95.83 | train   108.7s | epochs 20 (best 14, conv 14) | 5.4s/ep | saved
+   >> v2-no-skip               MCC  69.58 | MCC@val-thr  69.16 (thr 0.190) | PR-AUC  91.17 | val MCC  94.95 | train    51.5s | epochs 9 (best 3, conv 3) | 5.7s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  75.96 | MCC@val-thr  76.65 (thr 0.160) | PR-AUC  90.96 | val MCC  95.49 | train    25.9s | epochs 9 (best 3, conv 3) | 2.9s/ep | saved
+   >> LSTM                     MCC  71.35 | MCC@val-thr  75.62 (thr 0.090) | PR-AUC  90.76 | val MCC  94.71 | train    15.8s | epochs 9 (best 3, conv 2) | 1.8s/ep | saved
+   >> CNN                      MCC  68.55 | MCC@val-thr  68.09 (thr 0.190) | PR-AUC  55.57 | val MCC  95.52 | train    21.6s | epochs 10 (best 4, conv 4) | 2.2s/ep | saved
+   >> LSTM-CNN                 MCC  69.34 | MCC@val-thr  67.27 (thr 0.050) | PR-AUC  87.84 | val MCC  94.98 | train    16.6s | epochs 7 (best 1, conv 1) | 2.4s/ep | saved
+   >> Random Forest            MCC  69.22 | MCC@val-thr  66.07 (thr 0.260) | PR-AUC  88.87 | val MCC  95.19 | train    96.2s | saved
+   >> Decision Tree            MCC  63.58 | MCC@val-thr  68.60 (thr 0.920) | PR-AUC  87.87 | val MCC  71.55 | train    58.6s | saved
+============================================================================
+A_NsisAy (test NsisAy [12], val Neris [1, 2, 9], train [3, 4, 5, 6, 7, 8, 10, 11, 13] | seed 42)
+   input (10, 84) | features/flow 83 | train 328,578 [189288, 139290] | val 181,135 [69233, 111902] | test 9,783 [7615, 2168]
+   training rows: conflicting 0 | duplicates 0 removed -> 328,578 [189288, 139290] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  49.88 | MCC@val-thr  61.54 (thr 0.000) | PR-AUC  78.78 | val MCC  79.51 | train    61.1s | epochs 13 (best 7, conv 7) | 4.7s/ep | saved
+   >> BiLSTM-only-v2           MCC  51.65 | MCC@val-thr  55.89 (thr 0.190) | PR-AUC  83.87 | val MCC  78.31 | train    34.3s | epochs 13 (best 7, conv 7) | 2.6s/ep | saved
+   >> CNN-only-v2              MCC  51.80 | MCC@val-thr  40.27 (thr 0.000) | PR-AUC  71.67 | val MCC  82.41 | train    47.0s | epochs 15 (best 9, conv 8) | 3.1s/ep | saved
+   >> v2-concat-fusion         MCC  80.94 | MCC@val-thr  83.92 (thr 0.150) | PR-AUC  91.17 | val MCC  81.50 | train    31.8s | epochs 7 (best 1, conv 1) | 4.5s/ep | saved
+   >> v2-no-attention          MCC  62.35 | MCC@val-thr  65.29 (thr 0.290) | PR-AUC  88.04 | val MCC  77.42 | train    35.0s | epochs 8 (best 2, conv 2) | 4.4s/ep | saved
+   >> v2-no-skip               MCC  52.97 | MCC@val-thr  56.40 (thr 0.100) | PR-AUC  72.74 | val MCC  78.89 | train    54.4s | epochs 12 (best 6, conv 6) | 4.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  56.75 | MCC@val-thr  80.32 (thr 0.040) | PR-AUC  92.46 | val MCC  75.87 | train    16.3s | epochs 7 (best 1, conv 1) | 2.3s/ep | saved
+   >> LSTM                     MCC  44.32 | MCC@val-thr  49.19 (thr 0.070) | PR-AUC  70.93 | val MCC  79.24 | train    17.7s | epochs 13 (best 7, conv 6) | 1.4s/ep | saved
+   >> CNN                      MCC  53.28 | MCC@val-thr  77.93 (thr 0.001) | PR-AUC  89.02 | val MCC  77.59 | train    23.7s | epochs 13 (best 7, conv 7) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  44.10 | MCC@val-thr  45.31 (thr 0.300) | PR-AUC  62.38 | val MCC  76.15 | train    14.1s | epochs 8 (best 2, conv 1) | 1.8s/ep | saved
+   >> Random Forest            MCC  24.24 | MCC@val-thr  86.01 (thr 0.043) | PR-AUC  97.92 | val MCC  86.99 | train    76.3s | saved
+   >> Decision Tree            MCC  37.95 | MCC@val-thr  42.85 (thr 0.010) | PR-AUC  41.44 | val MCC  76.38 | train   134.8s | saved
+============================================================================
+B_official (train [3, 4, 5, 7, 10, 11, 12, 13] (first 80%), val last 20% per class, test [1, 2, 6, 8, 9] | seed 42)
+   input (10, 84) | features/flow 83 | train 216,163 [111545, 104618] | val 53,970 [27887, 26083] | test 249,363 [126704, 122659]
+   training rows: conflicting 0 | duplicates 0 removed -> 216,163 [111545, 104618] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  91.23 | MCC@val-thr  88.41 (thr 0.830) | PR-AUC  99.38 | val MCC  99.96 | train    20.9s | epochs 7 (best 1, conv 1) | 3.0s/ep | saved
+   >> BiLSTM-only-v2           MCC  88.92 | MCC@val-thr  87.44 (thr 0.760) | PR-AUC  99.18 | val MCC  99.98 | train    14.3s | epochs 8 (best 2, conv 1) | 1.8s/ep | saved
+   >> CNN-only-v2              MCC  90.25 | MCC@val-thr  87.71 (thr 0.910) | PR-AUC  99.34 | val MCC  99.97 | train    17.0s | epochs 9 (best 3, conv 1) | 1.9s/ep | saved
+   >> v2-concat-fusion         MCC  90.21 | MCC@val-thr  87.87 (thr 0.840) | PR-AUC  99.32 | val MCC  99.97 | train    20.8s | epochs 7 (best 1, conv 1) | 3.0s/ep | saved
+   >> v2-no-attention          MCC  91.53 | MCC@val-thr  90.31 (thr 0.760) | PR-AUC  99.22 | val MCC  99.93 | train    21.2s | epochs 8 (best 2, conv 2) | 2.6s/ep | saved
+   >> v2-no-skip               MCC  92.08 | MCC@val-thr  88.56 (thr 0.920) | PR-AUC  99.46 | val MCC  99.99 | train    25.0s | epochs 9 (best 3, conv 1) | 2.8s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  90.59 | MCC@val-thr  86.81 (thr 0.970) | PR-AUC  99.15 | val MCC 100.00 | train    24.3s | epochs 17 (best 11, conv 2) | 1.4s/ep | saved
+   >> LSTM                     MCC  92.09 | MCC@val-thr  91.40 (thr 0.660) | PR-AUC  99.36 | val MCC  99.94 | train     6.9s | epochs 8 (best 2, conv 1) | 0.9s/ep | saved
+   >> CNN                      MCC  93.71 | MCC@val-thr  88.98 (thr 0.970) | PR-AUC  98.96 | val MCC  99.96 | train     9.1s | epochs 9 (best 3, conv 1) | 1.0s/ep | saved
+   >> LSTM-CNN                 MCC  92.52 | MCC@val-thr  91.77 (thr 0.820) | PR-AUC  99.24 | val MCC  99.88 | train     8.1s | epochs 7 (best 1, conv 1) | 1.2s/ep | saved
+   >> Random Forest            MCC  85.23 | MCC@val-thr  84.62 (thr 0.530) | PR-AUC  99.36 | val MCC  99.91 | train    42.0s | saved
+   >> Decision Tree            MCC  83.94 | MCC@val-thr  82.41 (thr 0.890) | PR-AUC  93.31 | val MCC  99.17 | train    68.7s | saved
+============================================================================
+A_Neris_s43 (test Neris [1, 2, 9], val Rbot [3, 4, 10, 11], train [5, 6, 7, 8, 12, 13] | seed 43)
+   input (10, 75) | features/flow 74 | train 157,086 [103194, 53892] | val 181,275 [93709, 87566] | test 181,135 [69233, 111902]
+   training rows: conflicting 0 | duplicates 0 removed -> 157,086 [103194, 53892] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  77.89 | MCC@val-thr  76.42 (thr 0.001) | PR-AUC  97.96 | val MCC  95.53 | train    34.6s | epochs 15 (best 9, conv 1) | 2.3s/ep | saved
+   >> BiLSTM-only-v2           MCC  77.66 | MCC@val-thr  79.02 (thr 0.001) | PR-AUC  98.75 | val MCC  86.66 | train    13.9s | epochs 10 (best 4, conv 1) | 1.4s/ep | saved
+   >> CNN-only-v2              MCC  80.25 | MCC@val-thr  60.82 (thr 0.000) | PR-AUC  97.56 | val MCC  69.65 | train    16.6s | epochs 10 (best 4, conv 1) | 1.7s/ep | saved
+   >> v2-concat-fusion         MCC  77.25 | MCC@val-thr  72.19 (thr 0.000) | PR-AUC  98.26 | val MCC  88.14 | train    30.6s | epochs 13 (best 7, conv 1) | 2.4s/ep | saved
+   >> v2-no-attention          MCC  79.36 | MCC@val-thr  63.97 (thr 0.000) | PR-AUC  98.28 | val MCC  71.76 | train    27.5s | epochs 13 (best 7, conv 1) | 2.1s/ep | saved
+   >> v2-no-skip               MCC  79.59 | MCC@val-thr  78.39 (thr 0.000) | PR-AUC  98.64 | val MCC  77.00 | train    38.5s | epochs 16 (best 10, conv 2) | 2.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  78.47 | MCC@val-thr  77.42 (thr 0.000) | PR-AUC  98.38 | val MCC  81.35 | train    12.5s | epochs 10 (best 4, conv 1) | 1.3s/ep | saved
+   >> LSTM                     MCC  78.09 | MCC@val-thr  79.27 (thr 0.014) | PR-AUC  97.31 | val MCC  93.73 | train     7.0s | epochs 10 (best 4, conv 2) | 0.7s/ep | saved
+   >> CNN                      MCC  74.94 | MCC@val-thr  65.14 (thr 0.000) | PR-AUC  97.10 | val MCC  69.18 | train    12.7s | epochs 14 (best 8, conv 1) | 0.9s/ep | saved
+   >> LSTM-CNN                 MCC  74.86 | MCC@val-thr  78.25 (thr 0.001) | PR-AUC  97.50 | val MCC  93.78 | train     8.1s | epochs 8 (best 2, conv 1) | 1.0s/ep | saved
+   >> Random Forest            MCC  76.52 | MCC@val-thr  81.53 (thr 0.043) | PR-AUC  99.23 | val MCC  86.19 | train    20.6s | saved
+   >> Decision Tree            MCC  75.48 | MCC@val-thr  75.48 (thr 0.540) | PR-AUC  92.66 | val MCC  47.66 | train    62.0s | saved
+============================================================================
+A_Rbot_s43 (test Rbot [3, 4, 10, 11], val Virut [5, 13], train [1, 2, 6, 7, 8, 9, 12] | seed 43)
+   input (10, 84) | features/flow 83 | train 260,878 [135988, 124890] | val 77,343 [36439, 40904] | test 181,275 [93709, 87566]
+   training rows: conflicting 0 | duplicates 2 removed -> 260,876 [135987, 124889] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  44.33 | MCC@val-thr  44.31 (thr 0.390) | PR-AUC  94.73 | val MCC  99.82 | train    83.7s | epochs 22 (best 16, conv 2) | 3.8s/ep | saved
+   >> BiLSTM-only-v2           MCC  44.38 | MCC@val-thr  44.38 (thr 0.530) | PR-AUC  91.68 | val MCC  99.86 | train    65.1s | epochs 30 (best 29, conv 2) | 2.2s/ep | saved
+   >> CNN-only-v2              MCC  44.36 | MCC@val-thr  44.36 (thr 0.500) | PR-AUC  95.60 | val MCC  99.87 | train    67.4s | epochs 27 (best 21, conv 2) | 2.5s/ep | saved
+   >> v2-concat-fusion         MCC  44.43 | MCC@val-thr  44.44 (thr 0.630) | PR-AUC  73.68 | val MCC  99.88 | train   108.6s | epochs 30 (best 28, conv 5) | 3.6s/ep | saved
+   >> v2-no-attention          MCC  44.49 | MCC@val-thr  44.49 (thr 0.310) | PR-AUC  85.88 | val MCC  99.82 | train    65.4s | epochs 20 (best 14, conv 2) | 3.3s/ep | saved
+   >> v2-no-skip               MCC  44.51 | MCC@val-thr  44.49 (thr 0.380) | PR-AUC  93.17 | val MCC  99.85 | train    73.2s | epochs 21 (best 15, conv 2) | 3.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  44.27 | MCC@val-thr  44.27 (thr 0.450) | PR-AUC  61.25 | val MCC  99.85 | train    34.3s | epochs 19 (best 13, conv 2) | 1.8s/ep | saved
+   >> LSTM                     MCC  44.13 | MCC@val-thr  44.12 (thr 0.350) | PR-AUC  85.08 | val MCC  99.72 | train    26.1s | epochs 24 (best 18, conv 1) | 1.1s/ep | saved
+   >> CNN                      MCC  44.18 | MCC@val-thr  44.22 (thr 0.760) | PR-AUC  79.13 | val MCC  99.78 | train    35.4s | epochs 27 (best 21, conv 2) | 1.3s/ep | saved
+   >> LSTM-CNN                 MCC  43.96 | MCC@val-thr  43.88 (thr 0.370) | PR-AUC  78.45 | val MCC  99.61 | train    15.9s | epochs 11 (best 5, conv 2) | 1.4s/ep | saved
+   >> Random Forest            MCC  44.37 | MCC@val-thr  43.88 (thr 0.320) | PR-AUC  93.11 | val MCC  99.71 | train    95.4s | saved
+   >> Decision Tree            MCC  43.12 | MCC@val-thr  42.61 (thr 0.360) | PR-AUC  64.76 | val MCC  97.30 | train   110.2s | saved
+============================================================================
+A_Virut_s43 (test Virut [5, 13], val Menti [6], train [1, 2, 3, 4, 7, 8, 9, 10, 11, 12] | seed 43)
+   input (10, 84) | features/flow 83 | train 430,052 [222226, 207826] | val 12,101 [7471, 4630] | test 77,343 [36439, 40904]
+   training rows: conflicting 0 | duplicates 2 removed -> 430,050 [222225, 207825] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.54 | MCC@val-thr  99.45 (thr 0.740) | PR-AUC 100.00 | val MCC  99.90 | train    67.3s | epochs 12 (best 6, conv 1) | 5.6s/ep | saved
+   >> BiLSTM-only-v2           MCC  99.10 | MCC@val-thr  43.96 (thr 1.000) | PR-AUC  99.99 | val MCC  99.86 | train    22.9s | epochs 7 (best 1, conv 1) | 3.3s/ep | saved
+   >> CNN-only-v2              MCC  99.67 | MCC@val-thr  99.61 (thr 0.630) | PR-AUC 100.00 | val MCC  99.84 | train    69.5s | epochs 19 (best 13, conv 1) | 3.7s/ep | saved
+   >> v2-concat-fusion         MCC  99.65 | MCC@val-thr  98.99 (thr 0.990) | PR-AUC 100.00 | val MCC  99.86 | train    77.4s | epochs 14 (best 8, conv 1) | 5.5s/ep | saved
+   >> v2-no-attention          MCC  99.44 | MCC@val-thr  99.28 (thr 0.810) | PR-AUC 100.00 | val MCC  99.95 | train    59.6s | epochs 12 (best 6, conv 1) | 5.0s/ep | saved
+   >> v2-no-skip               MCC  98.91 | MCC@val-thr  96.62 (thr 0.990) | PR-AUC 100.00 | val MCC  99.86 | train    37.5s | epochs 7 (best 1, conv 1) | 5.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.78 | MCC@val-thr  99.78 (thr 0.390) | PR-AUC 100.00 | val MCC  99.91 | train    76.4s | epochs 28 (best 22, conv 1) | 2.7s/ep | saved
+   >> LSTM                     MCC  99.53 | MCC@val-thr  81.00 (thr 0.980) | PR-AUC  99.98 | val MCC  99.95 | train    34.7s | epochs 21 (best 15, conv 1) | 1.7s/ep | saved
+   >> CNN                      MCC  99.48 | MCC@val-thr  98.84 (thr 0.950) | PR-AUC 100.00 | val MCC  99.93 | train    18.5s | epochs 9 (best 3, conv 2) | 2.1s/ep | saved
+   >> LSTM-CNN                 MCC  99.59 | MCC@val-thr  99.25 (thr 0.870) | PR-AUC 100.00 | val MCC  99.90 | train    19.8s | epochs 9 (best 3, conv 1) | 2.2s/ep | saved
+   >> Random Forest            MCC  94.11 | MCC@val-thr  92.93 (thr 0.610) | PR-AUC  99.90 | val MCC  99.88 | train    62.7s | saved
+   >> Decision Tree            MCC  93.93 | MCC@val-thr  85.80 (thr 0.998) | PR-AUC  98.70 | val MCC  99.84 | train    76.2s | saved
+============================================================================
+A_Menti_s43 (test Menti [6], val Murlo [8], train [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13] | seed 43)
+   input (10, 84) | features/flow 83 | train 451,268 [208665, 242603] | val 56,127 [50000, 6127] | test 12,101 [7471, 4630]
+   training rows: conflicting 0 | duplicates 1 removed -> 451,267 [208665, 242602] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.63 | MCC@val-thr  98.31 (thr 1.000) | PR-AUC  99.99 | val MCC  81.22 | train    63.3s | epochs 10 (best 4, conv 2) | 6.3s/ep | saved
+   >> BiLSTM-only-v2           MCC  99.58 | MCC@val-thr  99.72 (thr 1.000) | PR-AUC 100.00 | val MCC  87.63 | train    40.3s | epochs 11 (best 5, conv 4) | 3.7s/ep | saved
+   >> CNN-only-v2              MCC  99.39 | MCC@val-thr  99.41 (thr 0.510) | PR-AUC 100.00 | val MCC  77.09 | train    51.5s | epochs 13 (best 7, conv 7) | 4.0s/ep | saved
+   >> v2-concat-fusion         MCC  99.60 | MCC@val-thr  98.99 (thr 1.000) | PR-AUC  99.99 | val MCC  87.17 | train    66.5s | epochs 11 (best 5, conv 5) | 6.0s/ep | saved
+   >> v2-no-attention          MCC  99.67 | MCC@val-thr  99.42 (thr 1.000) | PR-AUC 100.00 | val MCC  86.25 | train    43.0s | epochs 8 (best 2, conv 2) | 5.4s/ep | saved
+   >> v2-no-skip               MCC  99.44 | MCC@val-thr  98.94 (thr 1.000) | PR-AUC 100.00 | val MCC  87.09 | train    46.8s | epochs 8 (best 2, conv 2) | 5.8s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.88 | MCC@val-thr  99.90 (thr 0.980) | PR-AUC 100.00 | val MCC  77.80 | train    32.6s | epochs 11 (best 5, conv 5) | 3.0s/ep | saved
+   >> LSTM                     MCC  99.81 | MCC@val-thr  99.41 (thr 0.070) | PR-AUC 100.00 | val MCC  76.19 | train    17.9s | epochs 10 (best 4, conv 3) | 1.8s/ep | saved
+   >> CNN                      MCC  99.56 | MCC@val-thr  98.73 (thr 1.000) | PR-AUC 100.00 | val MCC  85.52 | train    31.7s | epochs 15 (best 9, conv 8) | 2.1s/ep | saved
+   >> LSTM-CNN                 MCC  99.36 | MCC@val-thr  99.84 (thr 1.000) | PR-AUC 100.00 | val MCC  87.30 | train    31.6s | epochs 13 (best 7, conv 7) | 2.4s/ep | saved
+   >> Random Forest            MCC  99.67 | MCC@val-thr  96.83 (thr 0.993) | PR-AUC 100.00 | val MCC  81.86 | train   113.1s | saved
+   >> Decision Tree            MCC  98.44 | MCC@val-thr  98.44 (thr 0.470) | PR-AUC  98.86 | val MCC  72.13 | train   217.8s | saved
+============================================================================
+A_Sogou_s43 (test Sogou [7], val Murlo [8], train [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13] | seed 43)
+   input (10, 84) | features/flow 83 | train 461,637 [214467, 247170] | val 56,127 [50000, 6127] | test 1,732 [1669, 63]
+   training rows: conflicting 0 | duplicates 1 removed -> 461,636 [214467, 247169] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  85.52 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  92.24 | val MCC  84.62 | train    75.8s | epochs 12 (best 6, conv 6) | 6.3s/ep | saved
+   >> BiLSTM-only-v2           MCC  95.81 | MCC@val-thr  94.08 (thr 0.770) | PR-AUC  96.93 | val MCC  77.80 | train    64.3s | epochs 18 (best 12, conv 5) | 3.6s/ep | saved
+   >> CNN-only-v2              MCC  89.65 | MCC@val-thr  44.76 (thr 1.000) | PR-AUC  90.83 | val MCC  85.09 | train    32.3s | epochs 8 (best 2, conv 1) | 4.0s/ep | saved
+   >> v2-concat-fusion         MCC  86.94 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  90.17 | val MCC  84.17 | train    67.4s | epochs 11 (best 5, conv 3) | 6.1s/ep | saved
+   >> v2-no-attention          MCC  96.71 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  98.61 | val MCC  86.91 | train    60.2s | epochs 11 (best 5, conv 5) | 5.5s/ep | saved
+   >> v2-no-skip               MCC  94.96 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  96.04 | val MCC  86.99 | train    94.8s | epochs 16 (best 10, conv 7) | 5.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  95.82 | MCC@val-thr  96.66 (thr 0.800) | PR-AUC  95.97 | val MCC  77.65 | train    41.3s | epochs 14 (best 8, conv 5) | 3.0s/ep | saved
+   >> LSTM                     MCC  96.66 | MCC@val-thr  90.86 (thr 0.100) | PR-AUC  97.25 | val MCC  75.91 | train    18.5s | epochs 10 (best 4, conv 3) | 1.9s/ep | saved
+   >> CNN                      MCC  88.30 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  94.53 | val MCC  74.94 | train    20.4s | epochs 9 (best 3, conv 1) | 2.3s/ep | saved
+   >> LSTM-CNN                 MCC  95.81 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  96.88 | val MCC  86.16 | train    31.9s | epochs 13 (best 7, conv 3) | 2.5s/ep | saved
+   >> Random Forest            MCC  90.55 | MCC@val-thr   0.00 (thr 0.993) | PR-AUC 100.00 | val MCC  82.27 | train   112.8s | saved
+   >> Decision Tree            MCC  22.63 | MCC@val-thr  44.78 (thr 1.000) | PR-AUC  28.27 | val MCC  87.98 | train    60.4s | saved
+============================================================================
+A_Murlo_s43 (test Murlo [8], val NsisAy [12], train [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13] | seed 43)
+   input (10, 84) | features/flow 83 | train 453,586 [208521, 245065] | val 9,783 [7615, 2168] | test 56,127 [50000, 6127]
+   training rows: conflicting 0 | duplicates 0 removed -> 453,586 [208521, 245065] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  76.64 | MCC@val-thr  75.62 (thr 0.180) | PR-AUC  91.47 | val MCC  96.13 | train    47.8s | epochs 8 (best 2, conv 2) | 6.0s/ep | saved
+   >> BiLSTM-only-v2           MCC  70.52 | MCC@val-thr  70.44 (thr 0.060) | PR-AUC  92.46 | val MCC  94.84 | train    41.5s | epochs 12 (best 6, conv 6) | 3.5s/ep | saved
+   >> CNN-only-v2              MCC  70.00 | MCC@val-thr  75.48 (thr 0.120) | PR-AUC  90.66 | val MCC  96.67 | train    30.6s | epochs 8 (best 2, conv 2) | 3.8s/ep | saved
+   >> v2-concat-fusion         MCC  77.42 | MCC@val-thr  76.87 (thr 0.160) | PR-AUC  91.18 | val MCC  96.66 | train    47.0s | epochs 8 (best 2, conv 2) | 5.9s/ep | saved
+   >> v2-no-attention          MCC  70.61 | MCC@val-thr  71.09 (thr 0.130) | PR-AUC  91.43 | val MCC  95.74 | train    53.0s | epochs 10 (best 4, conv 4) | 5.3s/ep | saved
+   >> v2-no-skip               MCC  70.65 | MCC@val-thr  73.19 (thr 0.005) | PR-AUC  56.16 | val MCC  97.06 | train   142.6s | epochs 25 (best 19, conv 16) | 5.7s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  69.64 | MCC@val-thr  69.36 (thr 0.280) | PR-AUC  81.89 | val MCC  96.37 | train    20.2s | epochs 7 (best 1, conv 1) | 2.9s/ep | saved
+   >> LSTM                     MCC  77.03 | MCC@val-thr  77.07 (thr 0.310) | PR-AUC  92.33 | val MCC  96.07 | train    12.1s | epochs 7 (best 1, conv 1) | 1.7s/ep | saved
+   >> CNN                      MCC  77.03 | MCC@val-thr  76.51 (thr 0.310) | PR-AUC  49.77 | val MCC  96.01 | train    15.1s | epochs 7 (best 1, conv 1) | 2.2s/ep | saved
+   >> LSTM-CNN                 MCC  69.76 | MCC@val-thr  69.63 (thr 0.370) | PR-AUC  89.56 | val MCC  94.14 | train    16.5s | epochs 7 (best 1, conv 1) | 2.4s/ep | saved
+   >> Random Forest            MCC  69.31 | MCC@val-thr  66.62 (thr 0.280) | PR-AUC  88.44 | val MCC  95.04 | train    97.3s | saved
+   >> Decision Tree            MCC  63.89 | MCC@val-thr  68.92 (thr 0.920) | PR-AUC  88.33 | val MCC  71.58 | train    57.7s | saved
+============================================================================
+A_NsisAy_s43 (test NsisAy [12], val Neris [1, 2, 9], train [3, 4, 5, 6, 7, 8, 10, 11, 13] | seed 43)
+   input (10, 84) | features/flow 83 | train 328,578 [189288, 139290] | val 181,135 [69233, 111902] | test 9,783 [7615, 2168]
+   training rows: conflicting 0 | duplicates 0 removed -> 328,578 [189288, 139290] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  71.93 | MCC@val-thr  74.42 (thr 0.180) | PR-AUC  88.86 | val MCC  79.00 | train    37.5s | epochs 8 (best 2, conv 2) | 4.7s/ep | saved
+   >> BiLSTM-only-v2           MCC  58.96 | MCC@val-thr  61.30 (thr 0.000) | PR-AUC  89.26 | val MCC  80.57 | train    31.4s | epochs 12 (best 6, conv 6) | 2.6s/ep | saved
+   >> CNN-only-v2              MCC  67.12 | MCC@val-thr  88.00 (thr 0.015) | PR-AUC  95.86 | val MCC  80.79 | train    21.8s | epochs 7 (best 1, conv 1) | 3.1s/ep | saved
+   >> v2-concat-fusion         MCC  59.64 | MCC@val-thr  69.99 (thr 0.043) | PR-AUC  87.47 | val MCC  78.78 | train    35.7s | epochs 8 (best 2, conv 2) | 4.5s/ep | saved
+   >> v2-no-attention          MCC  83.96 | MCC@val-thr  83.33 (thr 0.014) | PR-AUC  94.68 | val MCC  77.98 | train    28.6s | epochs 7 (best 1, conv 1) | 4.1s/ep | saved
+   >> v2-no-skip               MCC  49.02 | MCC@val-thr  54.81 (thr 0.170) | PR-AUC  88.98 | val MCC  78.41 | train    79.5s | epochs 18 (best 12, conv 7) | 4.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  52.94 | MCC@val-thr  63.04 (thr 0.080) | PR-AUC  79.63 | val MCC  76.52 | train    18.1s | epochs 8 (best 2, conv 2) | 2.3s/ep | saved
+   >> LSTM                     MCC  47.26 | MCC@val-thr  52.80 (thr 0.110) | PR-AUC  76.12 | val MCC  77.71 | train    20.0s | epochs 15 (best 9, conv 6) | 1.3s/ep | saved
+   >> CNN                      MCC  48.74 | MCC@val-thr  61.82 (thr 0.088) | PR-AUC  86.34 | val MCC  76.10 | train    12.5s | epochs 7 (best 1, conv 1) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  53.23 | MCC@val-thr  60.87 (thr 0.033) | PR-AUC  79.21 | val MCC  77.13 | train    17.9s | epochs 10 (best 4, conv 4) | 1.8s/ep | saved
+   >> Random Forest            MCC  25.00 | MCC@val-thr  86.75 (thr 0.042) | PR-AUC  97.84 | val MCC  86.83 | train    77.1s | saved
+   >> Decision Tree            MCC  36.00 | MCC@val-thr  42.84 (thr 0.010) | PR-AUC  40.93 | val MCC  76.70 | train   132.6s | saved
+============================================================================
+B_official_s43 (train [3, 4, 5, 7, 10, 11, 12, 13] (first 80%), val last 20% per class, test [1, 2, 6, 8, 9] | seed 43)
+   input (10, 84) | features/flow 83 | train 216,163 [111545, 104618] | val 53,970 [27887, 26083] | test 249,363 [126704, 122659]
+   training rows: conflicting 0 | duplicates 0 removed -> 216,163 [111545, 104618] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  83.28 | MCC@val-thr  83.48 (thr 0.470) | PR-AUC  99.09 | val MCC  99.99 | train    20.6s | epochs 7 (best 1, conv 1) | 2.9s/ep | saved
+   >> BiLSTM-only-v2           MCC  90.14 | MCC@val-thr  86.90 (thr 0.950) | PR-AUC  99.40 | val MCC  99.99 | train    19.1s | epochs 11 (best 5, conv 1) | 1.7s/ep | saved
+   >> CNN-only-v2              MCC  85.19 | MCC@val-thr  80.78 (thr 0.990) | PR-AUC  99.17 | val MCC  99.96 | train    28.6s | epochs 15 (best 9, conv 2) | 1.9s/ep | saved
+   >> v2-concat-fusion         MCC  83.72 | MCC@val-thr  86.28 (thr 0.160) | PR-AUC  99.23 | val MCC  99.91 | train    20.5s | epochs 7 (best 1, conv 1) | 2.9s/ep | saved
+   >> v2-no-attention          MCC  91.08 | MCC@val-thr  87.76 (thr 0.880) | PR-AUC  99.40 | val MCC  99.98 | train    28.6s | epochs 11 (best 5, conv 1) | 2.6s/ep | saved
+   >> v2-no-skip               MCC  86.87 | MCC@val-thr  86.68 (thr 0.530) | PR-AUC  99.36 | val MCC  99.98 | train    19.6s | epochs 7 (best 1, conv 1) | 2.8s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  93.02 | MCC@val-thr  90.91 (thr 0.880) | PR-AUC  99.17 | val MCC  99.98 | train    22.8s | epochs 15 (best 9, conv 1) | 1.5s/ep | saved
+   >> LSTM                     MCC  92.41 | MCC@val-thr  90.39 (thr 0.790) | PR-AUC  99.26 | val MCC  99.87 | train     6.4s | epochs 7 (best 1, conv 1) | 0.9s/ep | saved
+   >> CNN                      MCC  89.98 | MCC@val-thr  86.46 (thr 0.910) | PR-AUC  99.04 | val MCC  99.96 | train    12.6s | epochs 11 (best 5, conv 1) | 1.1s/ep | saved
+   >> LSTM-CNN                 MCC  90.32 | MCC@val-thr  87.31 (thr 0.960) | PR-AUC  99.27 | val MCC  99.97 | train    14.9s | epochs 11 (best 5, conv 2) | 1.4s/ep | saved
+   >> Random Forest            MCC  85.33 | MCC@val-thr  84.61 (thr 0.530) | PR-AUC  99.36 | val MCC  99.91 | train    47.5s | saved
+   >> Decision Tree            MCC  84.03 | MCC@val-thr  82.18 (thr 0.890) | PR-AUC  93.37 | val MCC  99.16 | train    73.2s | saved
+============================================================================
+A_Neris_s44 (test Neris [1, 2, 9], val Rbot [3, 4, 10, 11], train [5, 6, 7, 8, 12, 13] | seed 44)
+   input (10, 75) | features/flow 74 | train 157,086 [103194, 53892] | val 181,275 [93709, 87566] | test 181,135 [69233, 111902]
+   training rows: conflicting 0 | duplicates 0 removed -> 157,086 [103194, 53892] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  78.39 | MCC@val-thr  78.37 (thr 0.510) | PR-AUC  98.77 | val MCC  99.26 | train    17.3s | epochs 7 (best 1, conv 1) | 2.5s/ep | saved
+   >> BiLSTM-only-v2           MCC  77.82 | MCC@val-thr  78.45 (thr 0.330) | PR-AUC  98.48 | val MCC  98.58 | train    10.8s | epochs 7 (best 1, conv 1) | 1.5s/ep | saved
+   >> CNN-only-v2              MCC  77.45 | MCC@val-thr  69.02 (thr 0.001) | PR-AUC  97.13 | val MCC  87.66 | train    13.9s | epochs 8 (best 2, conv 1) | 1.7s/ep | saved
+   >> v2-concat-fusion         MCC  77.07 | MCC@val-thr  76.74 (thr 0.003) | PR-AUC  96.87 | val MCC  96.13 | train    22.7s | epochs 9 (best 3, conv 2) | 2.5s/ep | saved
+   >> v2-no-attention          MCC  77.15 | MCC@val-thr  77.77 (thr 0.280) | PR-AUC  97.52 | val MCC  99.06 | train    20.5s | epochs 9 (best 3, conv 2) | 2.3s/ep | saved
+   >> v2-no-skip               MCC  77.42 | MCC@val-thr  77.48 (thr 0.021) | PR-AUC  98.16 | val MCC  97.39 | train    17.8s | epochs 7 (best 1, conv 1) | 2.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  78.73 | MCC@val-thr  72.55 (thr 0.001) | PR-AUC  98.49 | val MCC  77.60 | train     8.8s | epochs 7 (best 1, conv 1) | 1.3s/ep | saved
+   >> LSTM                     MCC  74.72 | MCC@val-thr  74.38 (thr 0.540) | PR-AUC  95.45 | val MCC  96.44 | train     4.8s | epochs 7 (best 1, conv 1) | 0.7s/ep | saved
+   >> CNN                      MCC  76.61 | MCC@val-thr  73.78 (thr 0.001) | PR-AUC  98.15 | val MCC  82.65 | train     6.2s | epochs 7 (best 1, conv 1) | 0.9s/ep | saved
+   >> LSTM-CNN                 MCC  76.48 | MCC@val-thr  76.54 (thr 0.480) | PR-AUC  97.03 | val MCC  44.10 | train    11.1s | epochs 11 (best 5, conv 2) | 1.0s/ep | saved
+   >> Random Forest            MCC  76.46 | MCC@val-thr  84.55 (thr 0.060) | PR-AUC  99.20 | val MCC  88.86 | train    19.6s | saved
+   >> Decision Tree            MCC  75.80 | MCC@val-thr  75.79 (thr 0.540) | PR-AUC  92.67 | val MCC  47.53 | train    63.7s | saved
+============================================================================
+A_Rbot_s44 (test Rbot [3, 4, 10, 11], val Virut [5, 13], train [1, 2, 6, 7, 8, 9, 12] | seed 44)
+   input (10, 84) | features/flow 83 | train 260,878 [135988, 124890] | val 77,343 [36439, 40904] | test 181,275 [93709, 87566]
+   training rows: conflicting 0 | duplicates 2 removed -> 260,876 [135987, 124889] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  44.33 | MCC@val-thr  44.32 (thr 0.390) | PR-AUC  87.22 | val MCC  99.82 | train    83.2s | epochs 22 (best 16, conv 1) | 3.8s/ep | saved
+   >> BiLSTM-only-v2           MCC  44.38 | MCC@val-thr  44.39 (thr 0.490) | PR-AUC  94.56 | val MCC  99.84 | train    64.6s | epochs 30 (best 27, conv 1) | 2.2s/ep | saved
+   >> CNN-only-v2              MCC  44.45 | MCC@val-thr  44.45 (thr 0.310) | PR-AUC  89.43 | val MCC  99.80 | train    60.6s | epochs 25 (best 19, conv 4) | 2.4s/ep | saved
+   >> v2-concat-fusion         MCC  44.40 | MCC@val-thr  44.41 (thr 0.530) | PR-AUC  86.08 | val MCC  99.83 | train    74.7s | epochs 21 (best 15, conv 5) | 3.6s/ep | saved
+   >> v2-no-attention          MCC  44.05 | MCC@val-thr  44.05 (thr 0.490) | PR-AUC  82.77 | val MCC  99.75 | train    51.6s | epochs 16 (best 10, conv 1) | 3.2s/ep | saved
+   >> v2-no-skip               MCC  44.40 | MCC@val-thr  44.38 (thr 0.460) | PR-AUC  81.72 | val MCC  99.83 | train    65.0s | epochs 19 (best 13, conv 1) | 3.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  44.15 | MCC@val-thr  44.02 (thr 0.160) | PR-AUC  59.83 | val MCC  99.83 | train    29.4s | epochs 17 (best 11, conv 3) | 1.7s/ep | saved
+   >> LSTM                     MCC  44.15 | MCC@val-thr  43.97 (thr 0.200) | PR-AUC  93.32 | val MCC  99.46 | train     8.3s | epochs 8 (best 2, conv 1) | 1.0s/ep | saved
+   >> CNN                      MCC  44.28 | MCC@val-thr  44.27 (thr 0.430) | PR-AUC  59.65 | val MCC  99.83 | train    36.7s | epochs 30 (best 26, conv 4) | 1.2s/ep | saved
+   >> LSTM-CNN                 MCC  44.31 | MCC@val-thr  44.31 (thr 0.520) | PR-AUC  89.67 | val MCC  99.75 | train    30.8s | epochs 22 (best 16, conv 3) | 1.4s/ep | saved
+   >> Random Forest            MCC  44.39 | MCC@val-thr  39.54 (thr 0.310) | PR-AUC  93.82 | val MCC  99.69 | train    90.0s | saved
+   >> Decision Tree            MCC  43.14 | MCC@val-thr  43.21 (thr 0.580) | PR-AUC  64.77 | val MCC  97.47 | train   108.3s | saved
+============================================================================
+A_Virut_s44 (test Virut [5, 13], val Menti [6], train [1, 2, 3, 4, 7, 8, 9, 10, 11, 12] | seed 44)
+   input (10, 84) | features/flow 83 | train 430,052 [222226, 207826] | val 12,101 [7471, 4630] | test 77,343 [36439, 40904]
+   training rows: conflicting 0 | duplicates 2 removed -> 430,050 [222225, 207825] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.39 | MCC@val-thr  71.26 (thr 0.990) | PR-AUC 100.00 | val MCC  99.84 | train    50.1s | epochs 9 (best 3, conv 1) | 5.6s/ep | saved
+   >> BiLSTM-only-v2           MCC  98.86 | MCC@val-thr  96.84 (thr 0.980) | PR-AUC  99.99 | val MCC  99.88 | train    22.8s | epochs 7 (best 1, conv 1) | 3.3s/ep | saved
+   >> CNN-only-v2              MCC  99.25 | MCC@val-thr  80.43 (thr 0.950) | PR-AUC 100.00 | val MCC  99.84 | train    54.6s | epochs 15 (best 9, conv 2) | 3.6s/ep | saved
+   >> v2-concat-fusion         MCC  79.10 | MCC@val-thr  76.41 (thr 0.880) | PR-AUC  99.95 | val MCC  99.91 | train    49.3s | epochs 9 (best 3, conv 2) | 5.5s/ep | saved
+   >> v2-no-attention          MCC  99.30 | MCC@val-thr  98.59 (thr 0.930) | PR-AUC 100.00 | val MCC  99.90 | train    64.5s | epochs 13 (best 7, conv 2) | 5.0s/ep | saved
+   >> v2-no-skip               MCC  99.67 | MCC@val-thr  99.68 (thr 0.490) | PR-AUC 100.00 | val MCC  99.77 | train    58.8s | epochs 11 (best 5, conv 3) | 5.3s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.66 | MCC@val-thr  99.62 (thr 0.630) | PR-AUC 100.00 | val MCC 100.00 | train    35.4s | epochs 13 (best 7, conv 1) | 2.7s/ep | saved
+   >> LSTM                     MCC  99.46 | MCC@val-thr  99.26 (thr 0.810) | PR-AUC 100.00 | val MCC  99.93 | train    21.4s | epochs 13 (best 7, conv 1) | 1.6s/ep | saved
+   >> CNN                      MCC  99.60 | MCC@val-thr  99.21 (thr 0.990) | PR-AUC 100.00 | val MCC  99.93 | train    44.8s | epochs 22 (best 16, conv 1) | 2.0s/ep | saved
+   >> LSTM-CNN                 MCC  99.42 | MCC@val-thr  98.75 (thr 0.980) | PR-AUC 100.00 | val MCC  99.88 | train    26.8s | epochs 12 (best 6, conv 1) | 2.2s/ep | saved
+   >> Random Forest            MCC  94.12 | MCC@val-thr  92.90 (thr 0.620) | PR-AUC  99.90 | val MCC  99.88 | train    62.2s | saved
+   >> Decision Tree            MCC  93.94 | MCC@val-thr  85.81 (thr 0.998) | PR-AUC  98.70 | val MCC  99.84 | train    76.2s | saved
+============================================================================
+A_Menti_s44 (test Menti [6], val Murlo [8], train [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13] | seed 44)
+   input (10, 84) | features/flow 83 | train 451,268 [208665, 242603] | val 56,127 [50000, 6127] | test 12,101 [7471, 4630]
+   training rows: conflicting 0 | duplicates 1 removed -> 451,267 [208665, 242602] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.65 | MCC@val-thr  98.19 (thr 1.000) | PR-AUC  99.99 | val MCC  86.76 | train    76.9s | epochs 13 (best 7, conv 7) | 5.9s/ep | saved
+   >> BiLSTM-only-v2           MCC  99.70 | MCC@val-thr  99.69 (thr 0.270) | PR-AUC 100.00 | val MCC  77.24 | train    31.0s | epochs 9 (best 3, conv 3) | 3.4s/ep | saved
+   >> CNN-only-v2              MCC  99.74 | MCC@val-thr  99.29 (thr 0.050) | PR-AUC  99.99 | val MCC  76.45 | train    50.6s | epochs 13 (best 7, conv 2) | 3.9s/ep | saved
+   >> v2-concat-fusion         MCC  99.56 | MCC@val-thr  99.60 (thr 1.000) | PR-AUC  99.99 | val MCC  86.79 | train    87.6s | epochs 15 (best 9, conv 9) | 5.8s/ep | saved
+   >> v2-no-attention          MCC  99.25 | MCC@val-thr  96.55 (thr 1.000) | PR-AUC 100.00 | val MCC  84.46 | train    58.2s | epochs 11 (best 5, conv 3) | 5.3s/ep | saved
+   >> v2-no-skip               MCC  99.53 | MCC@val-thr  99.30 (thr 0.120) | PR-AUC 100.00 | val MCC  77.08 | train    74.3s | epochs 13 (best 7, conv 7) | 5.7s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  99.93 | MCC@val-thr  99.83 (thr 0.050) | PR-AUC 100.00 | val MCC  77.22 | train    51.5s | epochs 17 (best 11, conv 11) | 3.0s/ep | saved
+   >> LSTM                     MCC  99.60 | MCC@val-thr  99.36 (thr 0.300) | PR-AUC 100.00 | val MCC  76.05 | train    23.5s | epochs 12 (best 6, conv 6) | 2.0s/ep | saved
+   >> CNN                      MCC  99.77 | MCC@val-thr  97.50 (thr 1.000) | PR-AUC 100.00 | val MCC  80.22 | train    15.6s | epochs 7 (best 1, conv 1) | 2.2s/ep | saved
+   >> LSTM-CNN                 MCC  99.70 | MCC@val-thr  99.53 (thr 1.000) | PR-AUC 100.00 | val MCC  86.32 | train    44.0s | epochs 18 (best 12, conv 12) | 2.4s/ep | saved
+   >> Random Forest            MCC  99.60 | MCC@val-thr  98.02 (thr 0.986) | PR-AUC 100.00 | val MCC  80.15 | train   111.3s | saved
+   >> Decision Tree            MCC  98.48 | MCC@val-thr  98.48 (thr 0.470) | PR-AUC  98.75 | val MCC  71.84 | train   218.0s | saved
+============================================================================
+A_Sogou_s44 (test Sogou [7], val Murlo [8], train [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13] | seed 44)
+   input (10, 84) | features/flow 83 | train 461,637 [214467, 247170] | val 56,127 [50000, 6127] | test 1,732 [1669, 63]
+   training rows: conflicting 0 | duplicates 1 removed -> 461,636 [214467, 247169] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  94.95 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  96.61 | val MCC  84.86 | train    86.7s | epochs 14 (best 8, conv 5) | 6.2s/ep | saved
+   >> BiLSTM-only-v2           MCC  95.85 | MCC@val-thr  96.66 (thr 0.740) | PR-AUC  97.14 | val MCC  77.13 | train    43.1s | epochs 12 (best 6, conv 6) | 3.6s/ep | saved
+   >> CNN-only-v2              MCC  95.06 | MCC@val-thr  17.50 (thr 1.000) | PR-AUC  98.08 | val MCC  85.40 | train    32.0s | epochs 8 (best 2, conv 2) | 4.0s/ep | saved
+   >> v2-concat-fusion         MCC  93.26 | MCC@val-thr  12.37 (thr 1.000) | PR-AUC  97.73 | val MCC  86.17 | train    73.0s | epochs 12 (best 6, conv 6) | 6.1s/ep | saved
+   >> v2-no-attention          MCC  97.50 | MCC@val-thr  48.11 (thr 1.000) | PR-AUC  98.51 | val MCC  88.30 | train   114.2s | epochs 21 (best 15, conv 8) | 5.4s/ep | saved
+   >> v2-no-skip               MCC  84.64 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  95.50 | val MCC  84.75 | train    41.3s | epochs 7 (best 1, conv 1) | 5.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  91.56 | MCC@val-thr  80.82 (thr 0.061) | PR-AUC  94.27 | val MCC  73.21 | train    35.2s | epochs 12 (best 6, conv 2) | 2.9s/ep | saved
+   >> LSTM                     MCC  95.85 | MCC@val-thr  96.66 (thr 0.880) | PR-AUC  97.49 | val MCC  77.21 | train    20.1s | epochs 11 (best 5, conv 5) | 1.8s/ep | saved
+   >> CNN                      MCC  89.31 | MCC@val-thr  49.70 (thr 1.000) | PR-AUC  97.96 | val MCC  82.10 | train    15.9s | epochs 7 (best 1, conv 1) | 2.3s/ep | saved
+   >> LSTM-CNN                 MCC  94.13 | MCC@val-thr   0.00 (thr 1.000) | PR-AUC  97.46 | val MCC  86.31 | train    28.7s | epochs 12 (best 6, conv 5) | 2.4s/ep | saved
+   >> Random Forest            MCC  92.33 | MCC@val-thr   0.00 (thr 0.993) | PR-AUC 100.00 | val MCC  81.87 | train   111.6s | saved
+   >> Decision Tree            MCC  22.63 | MCC@val-thr  44.78 (thr 1.000) | PR-AUC  28.27 | val MCC  88.20 | train    60.1s | saved
+============================================================================
+A_Murlo_s44 (test Murlo [8], val NsisAy [12], train [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13] | seed 44)
+   input (10, 84) | features/flow 83 | train 453,586 [208521, 245065] | val 9,783 [7615, 2168] | test 56,127 [50000, 6127]
+   training rows: conflicting 0 | duplicates 0 removed -> 453,586 [208521, 245065] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  71.68 | MCC@val-thr  75.63 (thr 0.018) | PR-AUC  89.94 | val MCC  95.81 | train    65.7s | epochs 11 (best 5, conv 5) | 6.0s/ep | saved
+   >> BiLSTM-only-v2           MCC  77.95 | MCC@val-thr  75.00 (thr 0.009) | PR-AUC  92.79 | val MCC  93.02 | train    55.5s | epochs 16 (best 10, conv 10) | 3.5s/ep | saved
+   >> CNN-only-v2              MCC  69.54 | MCC@val-thr  67.31 (thr 0.060) | PR-AUC  88.25 | val MCC  93.04 | train    26.7s | epochs 7 (best 1, conv 1) | 3.8s/ep | saved
+   >> v2-concat-fusion         MCC  71.20 | MCC@val-thr  72.45 (thr 0.070) | PR-AUC  91.22 | val MCC  88.02 | train    73.5s | epochs 12 (best 6, conv 1) | 6.1s/ep | saved
+   >> v2-no-attention          MCC  68.98 | MCC@val-thr  65.45 (thr 0.052) | PR-AUC  85.54 | val MCC  87.93 | train    42.2s | epochs 7 (best 1, conv 1) | 6.0s/ep | saved
+   >> v2-no-skip               MCC  70.10 | MCC@val-thr  72.87 (thr 0.080) | PR-AUC  91.39 | val MCC  90.61 | train    43.5s | epochs 7 (best 1, conv 1) | 6.2s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  69.67 | MCC@val-thr  69.53 (thr 0.240) | PR-AUC  61.88 | val MCC  95.50 | train    45.3s | epochs 15 (best 9, conv 9) | 3.0s/ep | saved
+   >> LSTM                     MCC  68.19 | MCC@val-thr  69.16 (thr 0.100) | PR-AUC  85.45 | val MCC  94.41 | train    18.4s | epochs 10 (best 4, conv 4) | 1.8s/ep | saved
+   >> CNN                      MCC  69.77 | MCC@val-thr  69.54 (thr 0.290) | PR-AUC  52.79 | val MCC  96.75 | train    22.3s | epochs 10 (best 4, conv 4) | 2.2s/ep | saved
+   >> LSTM-CNN                 MCC  69.93 | MCC@val-thr  69.97 (thr 0.126) | PR-AUC  91.29 | val MCC  96.42 | train    19.6s | epochs 8 (best 2, conv 2) | 2.4s/ep | saved
+   >> Random Forest            MCC  69.27 | MCC@val-thr  66.01 (thr 0.260) | PR-AUC  88.65 | val MCC  95.22 | train   101.2s | saved
+   >> Decision Tree            MCC  63.90 | MCC@val-thr  68.92 (thr 0.920) | PR-AUC  88.35 | val MCC  71.61 | train    61.4s | saved
+============================================================================
+A_NsisAy_s44 (test NsisAy [12], val Neris [1, 2, 9], train [3, 4, 5, 6, 7, 8, 10, 11, 13] | seed 44)
+   input (10, 84) | features/flow 83 | train 328,578 [189288, 139290] | val 181,135 [69233, 111902] | test 9,783 [7615, 2168]
+   training rows: conflicting 0 | duplicates 0 removed -> 328,578 [189288, 139290] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  53.69 | MCC@val-thr  60.15 (thr 0.070) | PR-AUC  82.99 | val MCC  77.95 | train    45.6s | epochs 9 (best 3, conv 3) | 5.1s/ep | saved
+   >> BiLSTM-only-v2           MCC  58.82 | MCC@val-thr  61.51 (thr 0.270) | PR-AUC  81.08 | val MCC  77.24 | train    40.8s | epochs 15 (best 9, conv 9) | 2.7s/ep | saved
+   >> CNN-only-v2              MCC  79.11 | MCC@val-thr  84.34 (thr 0.090) | PR-AUC  96.37 | val MCC  78.21 | train    25.5s | epochs 8 (best 2, conv 2) | 3.2s/ep | saved
+   >> v2-concat-fusion         MCC  75.12 | MCC@val-thr  72.93 (thr 0.700) | PR-AUC  89.87 | val MCC  76.81 | train    41.2s | epochs 9 (best 3, conv 3) | 4.6s/ep | saved
+   >> v2-no-attention          MCC  48.93 | MCC@val-thr  55.75 (thr 0.020) | PR-AUC  79.40 | val MCC  77.37 | train    96.4s | epochs 23 (best 17, conv 5) | 4.2s/ep | saved
+   >> v2-no-skip               MCC  71.73 | MCC@val-thr  72.49 (thr 0.400) | PR-AUC  91.57 | val MCC  78.07 | train    40.4s | epochs 9 (best 3, conv 3) | 4.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  54.57 | MCC@val-thr  73.91 (thr 0.015) | PR-AUC  89.58 | val MCC  76.81 | train    23.1s | epochs 10 (best 4, conv 3) | 2.3s/ep | saved
+   >> LSTM                     MCC  55.60 | MCC@val-thr  59.36 (thr 0.210) | PR-AUC  78.02 | val MCC  78.21 | train    22.5s | epochs 17 (best 11, conv 11) | 1.3s/ep | saved
+   >> CNN                      MCC  50.31 | MCC@val-thr  61.52 (thr 0.050) | PR-AUC  80.02 | val MCC  76.43 | train    18.3s | epochs 10 (best 4, conv 4) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  41.12 | MCC@val-thr  41.84 (thr 0.290) | PR-AUC  56.33 | val MCC  75.54 | train    16.3s | epochs 9 (best 3, conv 1) | 1.8s/ep | saved
+   >> Random Forest            MCC  23.93 | MCC@val-thr  86.37 (thr 0.042) | PR-AUC  97.88 | val MCC  86.69 | train    77.0s | saved
+   >> Decision Tree            MCC  37.50 | MCC@val-thr  41.12 (thr 0.010) | PR-AUC  40.23 | val MCC  76.48 | train   136.6s | saved
+============================================================================
+B_official_s44 (train [3, 4, 5, 7, 10, 11, 12, 13] (first 80%), val last 20% per class, test [1, 2, 6, 8, 9] | seed 44)
+   input (10, 84) | features/flow 83 | train 216,163 [111545, 104618] | val 53,970 [27887, 26083] | test 249,363 [126704, 122659]
+   training rows: conflicting 0 | duplicates 0 removed -> 216,163 [111545, 104618] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  88.73 | MCC@val-thr  86.01 (thr 0.830) | PR-AUC  99.41 | val MCC  99.94 | train    36.0s | epochs 12 (best 6, conv 1) | 3.0s/ep | saved
+   >> BiLSTM-only-v2           MCC  91.43 | MCC@val-thr  89.95 (thr 0.730) | PR-AUC  99.41 | val MCC  99.87 | train    13.9s | epochs 8 (best 2, conv 1) | 1.7s/ep | saved
+   >> CNN-only-v2              MCC  92.15 | MCC@val-thr  89.92 (thr 0.910) | PR-AUC  99.42 | val MCC  99.96 | train    19.2s | epochs 10 (best 4, conv 2) | 1.9s/ep | saved
+   >> v2-concat-fusion         MCC  84.57 | MCC@val-thr  85.91 (thr 0.350) | PR-AUC  99.32 | val MCC  99.90 | train    21.1s | epochs 7 (best 1, conv 1) | 3.0s/ep | saved
+   >> v2-no-attention          MCC  88.65 | MCC@val-thr  88.33 (thr 0.560) | PR-AUC  99.11 | val MCC  99.93 | train    18.8s | epochs 7 (best 1, conv 1) | 2.7s/ep | saved
+   >> v2-no-skip               MCC  91.09 | MCC@val-thr  89.22 (thr 0.980) | PR-AUC  99.48 | val MCC  99.98 | train    86.3s | epochs 30 (best 27, conv 1) | 2.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  94.16 | MCC@val-thr  93.42 (thr 0.690) | PR-AUC  99.16 | val MCC  99.96 | train    14.5s | epochs 10 (best 4, conv 1) | 1.5s/ep | saved
+   >> LSTM                     MCC  91.79 | MCC@val-thr  90.31 (thr 0.780) | PR-AUC  99.37 | val MCC  99.96 | train     8.0s | epochs 9 (best 3, conv 1) | 0.9s/ep | saved
+   >> CNN                      MCC  92.84 | MCC@val-thr  90.24 (thr 0.920) | PR-AUC  99.24 | val MCC  99.99 | train    12.6s | epochs 12 (best 6, conv 1) | 1.1s/ep | saved
+   >> LSTM-CNN                 MCC  91.58 | MCC@val-thr  88.87 (thr 0.980) | PR-AUC  99.29 | val MCC  99.93 | train    24.0s | epochs 20 (best 14, conv 1) | 1.2s/ep | saved
+   >> Random Forest            MCC  84.84 | MCC@val-thr  84.67 (thr 0.510) | PR-AUC  99.33 | val MCC  99.91 | train    43.9s | saved
+   >> Decision Tree            MCC  83.98 | MCC@val-thr  82.33 (thr 0.890) | PR-AUC  93.33 | val MCC  99.17 | train    71.2s | saved
+A_Neris_noctx (test Neris [1, 2, 9], val Rbot [3, 4, 10, 11], train [5, 6, 7, 8, 12, 13] | NO host context (target flow only))
+   input (1, 72) | features/flow 71 | train 157,086 [103194, 53892] | val 181,275 [93709, 87566] | test 181,135 [69233, 111902]
+   training rows: conflicting 222 | duplicates 71,331 removed -> 85,726 [60033, 25693] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 4, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC  56.63 | MCC@val-thr  53.63 (thr 0.584) | PR-AUC  93.63 | val MCC  96.63 | train    12.3s | epochs 10 (best 4, conv 2) | 1.2s/ep | saved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 4, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 4, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 6, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v1   MCC  53.10 | MCC@val-thr  47.17 (thr 0.677) | PR-AUC  91.53 | val MCC  97.76 | train     7.4s | epochs 12 (best 1, conv 1) | 0.6s/ep | saved
+     CNN: diverged at epoch 3, restored best weights, lr halved
+     CNN: diverged at epoch 3, restored best weights, lr halved
+   >> CNN                      MCC  55.12 | MCC@val-thr  50.00 (thr 0.622) | PR-AUC  91.43 | val MCC  96.42 | train     3.5s | epochs 7 (best 1, conv 1) | 0.5s/ep | saved
+   >> Random Forest            MCC  60.34 | MCC@val-thr  75.72 (thr 0.060) | PR-AUC  96.81 | val MCC  91.34 | train     5.7s | saved
+============================================================================
+A_Rbot_noctx (test Rbot [3, 4, 10, 11], val Virut [5, 13], train [1, 2, 6, 7, 8, 9, 12] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 260,878 [135988, 124890] | val 77,343 [36439, 40904] | test 181,275 [93709, 87566]
+   training rows: conflicting 2,931 | duplicates 75,457 removed -> 185,083 [89771, 95312] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  43.40 | MCC@val-thr  42.29 (thr 0.420) | PR-AUC  74.58 | val MCC  92.82 | train    72.5s | epochs 30 (best 30, conv 25) | 2.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  36.29 | MCC@val-thr  34.87 (thr 0.390) | PR-AUC  69.82 | val MCC  92.71 | train    36.7s | epochs 30 (best 30, conv 17) | 1.2s/ep | saved
+   >> CNN                      MCC  41.90 | MCC@val-thr  42.15 (thr 0.520) | PR-AUC  71.00 | val MCC  93.01 | train    28.4s | epochs 30 (best 29, conv 23) | 0.9s/ep | saved
+   >> Random Forest            MCC  42.52 | MCC@val-thr  44.07 (thr 0.440) | PR-AUC  92.04 | val MCC  95.21 | train    15.4s | saved
+============================================================================
+A_Virut_noctx (test Virut [5, 13], val Menti [6], train [1, 2, 3, 4, 7, 8, 9, 10, 11, 12] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 430,052 [222226, 207826] | val 12,101 [7471, 4630] | test 77,343 [36439, 40904]
+   training rows: conflicting 3,956 | duplicates 198,925 removed -> 230,715 [123403, 107312] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  90.79 | MCC@val-thr  80.20 (thr 0.970) | PR-AUC  98.89 | val MCC  99.28 | train    46.2s | epochs 16 (best 10, conv 6) | 2.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  88.85 | MCC@val-thr  77.75 (thr 0.970) | PR-AUC  98.49 | val MCC  99.37 | train    12.9s | epochs 9 (best 3, conv 3) | 1.4s/ep | saved
+   >> CNN                      MCC  85.72 | MCC@val-thr  82.31 (thr 0.829) | PR-AUC  98.40 | val MCC  98.43 | train     9.5s | epochs 9 (best 3, conv 3) | 1.1s/ep | saved
+   >> Random Forest            MCC  95.04 | MCC@val-thr  92.71 (thr 0.710) | PR-AUC  99.78 | val MCC  98.59 | train    12.8s | saved
+============================================================================
+A_Menti_noctx (test Menti [6], val Murlo [8], train [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 451,268 [208665, 242603] | val 56,127 [50000, 6127] | test 12,101 [7471, 4630]
+   training rows: conflicting 3,915 | duplicates 219,542 removed -> 231,330 [107665, 123665] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  94.08 | MCC@val-thr  99.20 (thr 0.957) | PR-AUC  99.71 | val MCC  90.36 | train    71.0s | epochs 23 (best 17, conv 14) | 3.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  94.76 | MCC@val-thr  98.52 (thr 0.828) | PR-AUC  99.35 | val MCC  75.46 | train    20.1s | epochs 13 (best 7, conv 7) | 1.5s/ep | saved
+     CNN: diverged at epoch 7, restored best weights, lr halved
+   >> CNN                      MCC  95.08 | MCC@val-thr  99.21 (thr 0.895) | PR-AUC  99.75 | val MCC  81.47 | train    11.6s | epochs 10 (best 4, conv 4) | 1.2s/ep | saved
+   >> Random Forest            MCC  96.69 | MCC@val-thr  97.46 (thr 0.580) | PR-AUC  99.25 | val MCC  69.82 | train    19.0s | saved
+============================================================================
+A_Sogou_noctx (test Sogou [7], val Murlo [8], train [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 461,637 [214467, 247170] | val 56,127 [50000, 6127] | test 1,732 [1669, 63]
+   training rows: conflicting 3,964 | duplicates 225,055 removed -> 236,176 [110613, 125563] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  33.31 | MCC@val-thr  54.21 (thr 0.990) | PR-AUC  65.43 | val MCC  96.33 | train    36.4s | epochs 11 (best 5, conv 5) | 3.3s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  34.25 | MCC@val-thr  50.93 (thr 0.816) | PR-AUC  64.64 | val MCC  73.12 | train    17.4s | epochs 11 (best 5, conv 3) | 1.6s/ep | saved
+     CNN: diverged at epoch 7, restored best weights, lr halved
+     CNN: diverged at epoch 13, restored best weights, lr halved
+   >> CNN                      MCC  32.97 | MCC@val-thr  63.53 (thr 0.970) | PR-AUC  58.24 | val MCC  95.88 | train    21.9s | epochs 19 (best 1, conv 1) | 1.2s/ep | saved
+   >> Random Forest            MCC  42.12 | MCC@val-thr  44.02 (thr 0.605) | PR-AUC  61.05 | val MCC  70.12 | train    20.1s | saved
+============================================================================
+A_Murlo_noctx (test Murlo [8], val NsisAy [12], train [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 453,586 [208521, 245065] | val 9,783 [7615, 2168] | test 56,127 [50000, 6127]
+   training rows: conflicting 3,889 | duplicates 223,270 removed -> 229,932 [106254, 123678] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  61.19 | MCC@val-thr  61.43 (thr 0.474) | PR-AUC  86.75 | val MCC  64.05 | train    20.7s | epochs 7 (best 1, conv 1) | 3.0s/ep | saved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 2, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v1   MCC  59.39 | MCC@val-thr  55.20 (thr 0.610) | PR-AUC  88.12 | val MCC  63.51 | train    10.1s | epochs 7 (best 1, conv 1) | 1.4s/ep | saved
+   >> CNN                      MCC   8.14 | MCC@val-thr   7.88 (thr 0.460) | PR-AUC  28.48 | val MCC  51.37 | train    16.4s | epochs 16 (best 10, conv 10) | 1.0s/ep | saved
+   >> Random Forest            MCC  57.31 | MCC@val-thr  54.12 (thr 0.205) | PR-AUC  45.84 | val MCC  66.28 | train     4.5s | saved
+============================================================================
+A_NsisAy_noctx (test NsisAy [12], val Neris [1, 2, 9], train [3, 4, 5, 6, 7, 8, 10, 11, 13] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 328,578 [189288, 139290] | val 181,135 [69233, 111902] | test 9,783 [7615, 2168]
+   training rows: conflicting 496 | duplicates 196,380 removed -> 132,155 [93115, 39040] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  49.31 | MCC@val-thr  64.84 (thr 0.113) | PR-AUC  73.69 | val MCC  74.15 | train    52.3s | epochs 28 (best 22, conv 22) | 1.9s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  47.03 | MCC@val-thr  59.78 (thr 0.140) | PR-AUC  74.62 | val MCC  71.36 | train    16.8s | epochs 17 (best 11, conv 11) | 1.0s/ep | saved
+   >> CNN                      MCC  61.39 | MCC@val-thr  56.24 (thr 0.200) | PR-AUC  75.32 | val MCC  70.19 | train    17.6s | epochs 20 (best 14, conv 14) | 0.9s/ep | saved
+   >> Random Forest            MCC  42.08 | MCC@val-thr  53.83 (thr 0.220) | PR-AUC  72.84 | val MCC  71.19 | train     5.6s | saved
+============================================================================
+B_official_noctx (train [3, 4, 5, 7, 10, 11, 12, 13] (first 80%), val last 20% per class, test [1, 2, 6, 8, 9] | NO host context (target flow only))
+   input (1, 81) | features/flow 80 | train 216,163 [111545, 104618] | val 53,970 [27887, 26083] | test 249,363 [126704, 122659]
+   training rows: conflicting 337 | duplicates 132,081 removed -> 84,052 [50048, 34004] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  65.21 | MCC@val-thr  54.18 (thr 0.790) | PR-AUC  90.18 | val MCC  97.20 | train    14.8s | epochs 12 (best 6, conv 6) | 1.2s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  68.53 | MCC@val-thr  57.55 (thr 0.790) | PR-AUC  92.35 | val MCC  97.21 | train     8.8s | epochs 14 (best 8, conv 3) | 0.6s/ep | saved
+   >> CNN                      MCC  68.46 | MCC@val-thr  54.89 (thr 0.890) | PR-AUC  92.56 | val MCC  97.17 | train     7.8s | epochs 17 (best 11, conv 5) | 0.5s/ep | saved
+   >> Random Forest            MCC  69.70 | MCC@val-thr  62.30 (thr 0.730) | PR-AUC  94.29 | val MCC  98.69 | train     5.5s | saved
+============================================================================
+DESIGN A summary (mean over 7 families of the seed-averaged score)
+                        mcc_mean  vt_mcc_mean  vt_f1_mean  vt_recall_mean  vt_fpr_mean  pr_auc_mean  roc_auc_mean  train_time_s_mean  mean_epoch_time_s_mean  epochs_to_converge_mean
+model                                                                                                                                                                                
+BiLSTM-only-v2            77.827       71.371      74.394          72.658        3.412       95.010        97.722             36.726                   2.884                    3.619
+CNN                       75.985       71.370      74.782          72.203        3.840       85.586        91.064             22.066                   1.805                    2.619
+CNN-only-v2               78.666       63.548      68.757          68.400        7.829       92.549        96.807             44.451                   3.266                    2.619
+Decision Tree             62.121       65.531      68.013          61.653        1.577       73.192        83.219            103.131                     NaN                      NaN
+LSTM                      76.698       74.988      78.529          74.548        1.479       92.370        95.613             18.726                   1.458                    3.429
+LSTM-CNN                  74.730       60.289      64.203          61.246        3.629       90.980        94.526             22.716                   1.956                    3.143
+Parallel-DBLSTM-CNN-v1    77.569       78.916      82.374          81.868        3.832       88.598        89.568             30.551                   2.419                    2.810
+Parallel-DBLSTM-CNN-v2    77.831       65.462      68.663          65.980        2.656       94.445        97.451             67.290                   4.999                    3.667
+Random Forest             71.416       66.303      70.823          73.048        5.825       96.997        98.685             81.996                     NaN                      NaN
+v2-concat-fusion          78.755       66.158      69.501          67.468        2.479       93.926        95.662             61.758                   4.894                    3.190
+v2-no-attention           78.872       67.185      70.013          67.671        3.860       93.750        96.478             56.029                   4.440                    3.143
+v2-no-skip                77.431       65.012      67.929          66.672        4.287       92.487        96.565             62.483                   4.772                    3.905
+
+MCC at validation threshold, per family (seed-averaged):
+model     BiLSTM-only-v2    CNN  CNN-only-v2  Decision Tree   LSTM  LSTM-CNN  Parallel-DBLSTM-CNN-v1  Parallel-DBLSTM-CNN-v2  Random Forest  v2-concat-fusion  v2-no-attention  v2-no-skip
+base                                                                                                                                                                                      
+A_Menti            97.93  98.65        99.45          98.29  99.49     99.73                   99.80                   98.56          97.89             99.23            97.19       99.29
+A_Murlo            71.49  71.38        69.62          68.81  73.95     68.96                   71.85                   73.80          66.23             72.67            68.50       71.74
+A_Neris            78.50  71.84        61.77          75.74  76.39     71.08                   75.70                   76.80          79.63             75.36            73.16       75.78
+A_NsisAy           59.57  67.09        70.87          42.27  53.78     49.34                   72.42                   65.37          86.38             75.61            68.12       61.23
+A_Rbot             44.37  44.10        44.42          43.02  44.09     44.20                   44.23                   44.37          41.15             44.45            44.32       44.41
+A_Sogou            67.70  47.35        20.75          44.78  94.73      0.00                   88.93                    9.23           0.00              4.12            20.16        4.12
+A_Virut            80.04  99.19        77.96          85.81  82.49     88.72                   99.48                   90.10          92.84             91.66            98.84       98.51
+============================================================================
+DESIGN B summary (mean / std over seeds)
+                        mcc_mean  vt_mcc_mean  vt_f1_mean  vt_recall_mean  vt_fpr_mean  pr_auc_mean  roc_auc_mean  train_time_s_mean  mean_epoch_time_s_mean  epochs_to_converge_mean  mcc_std  vt_mcc_std
+model                                                                                                                                                                                                     
+Parallel-DBLSTM-CNN-v2    87.745       85.970      92.212          87.444        2.101       99.292        99.336             25.823                   2.975                    1.000    4.067       2.466
+BiLSTM-only-v2            90.163       88.097      93.596          90.200        2.446       99.331        99.371             15.770                   1.754                    1.000    1.257       1.628
+CNN-only-v2               89.195       86.136      92.059          86.895        1.624       99.309        99.351             21.594                   1.904                    1.667    3.600       4.772
+v2-concat-fusion          86.166       86.686      92.729          88.507        2.302       99.288        99.339             20.806                   2.972                    1.000    3.526       1.041
+v2-no-attention           90.418       88.801      94.043          91.163        2.618       99.242        99.321             22.863                   2.644                    1.333    1.552       1.341
+v2-no-skip                90.011       88.154      93.618          90.117        2.316       99.433        99.472             43.642                   2.819                    1.000    2.768       1.316
+Parallel-DBLSTM-CNN-v1    92.589       90.382      94.919          92.849        2.652       99.161        99.297             20.545                   1.467                    1.333    1.822       3.337
+LSTM                      92.100       90.697      95.145          93.286        2.715       99.329        99.397              7.066                   0.884                    1.000    0.311       0.610
+CNN                       92.175       88.560      93.897          90.919        2.634       99.082        99.257             11.428                   1.068                    1.000    1.950       1.923
+LSTM-CNN                  91.472       89.318      94.324          91.656        2.577       99.266        99.327             15.681                   1.238                    1.333    1.106       2.265
+Random Forest             85.135       84.635      91.111          84.445        0.892       99.348        99.383             44.451                     NaN                      NaN    0.259       0.030
+Decision Tree             83.984       82.304      89.596          82.124        1.158       93.336        93.933             71.031                     NaN                      NaN    0.047       0.117
+
+Ranking by VALIDATION MCC (pick the proposed model from this, not from test):
+                        val_mcc_vt  val_mcc_05  val_pr_auc
+model                                                     
+v2-concat-fusion             92.05       83.20       96.80
+Parallel-DBLSTM-CNN-v2       91.75       85.74       96.35
+v2-no-attention              91.38       82.26       96.28
+Random Forest                91.20       80.79       95.71
+BiLSTM-only-v2               91.17       82.60       93.59
+v2-no-skip                   90.20       83.43       92.84
+LSTM                         89.77       84.84       89.41
+LSTM-CNN                     89.24       82.63       94.92
+CNN                          89.13       85.02       90.81
+CNN-only-v2                  88.68       83.22       91.25
+Parallel-DBLSTM-CNN-v1       86.62       82.88       88.26
+Decision Tree                81.49       77.37       85.03
+
+Host-context ablation (MCC at validation threshold, first seed):
+model         CNN  Parallel-DBLSTM-CNN-v1  Parallel-DBLSTM-CNN-v2  Random Forest
+exp                                                                             
+A_Menti      0.51                    1.17                   -0.02           1.37
+A_Murlo     60.20                   21.45                    8.74          11.94
+A_Neris     26.59                   29.97                   21.98          -2.92
+A_NsisAy    21.69                   20.53                   -3.30          32.18
+A_Rbot       1.65                    9.52                    2.20          -4.02
+A_Sogou     28.81                   38.38                  -26.51         -44.02
+A_Virut     17.22                   21.30                   19.39          -0.02
+B_official  34.09                   29.26                   34.24          22.33
+mean gain per model:
+model
+CNN                       23.84
+Parallel-DBLSTM-CNN-v1    21.45
+Parallel-DBLSTM-CNN-v2     7.09
+Random Forest              2.11
+Name: gain_mcc, dtype: float64
+                    model  mean_gain_mcc  p_value
+0                     CNN        22.3809   0.0156
+1  Parallel-DBLSTM-CNN-v1        20.3319   0.0156
+2  Parallel-DBLSTM-CNN-v2         3.2111   0.6875
+3           Random Forest        -0.7832   0.9375
+
+Design B (first seed), MCC at validation threshold per test scenario:
+scenario                    1      2      6      8      9
+model                                                    
+BiLSTM-only-v2          77.95  99.38  99.65  71.75  91.38
+CNN                     85.90  94.26  99.88  71.16  90.55
+CNN-only-v2             75.84  99.61  99.77  80.76  91.95
+Decision Tree           62.94  97.14  99.16  82.01  87.72
+LSTM                    87.69  99.47  99.81  69.97  94.82
+LSTM-CNN                89.71  99.27  99.70  69.98  94.15
+Parallel-DBLSTM-CNN-v1  74.90  98.17  99.76  70.96  93.73
+Parallel-DBLSTM-CNN-v2  81.14  99.28  99.55  71.04  91.72
+Random Forest           62.15  99.22  99.86  84.62  94.76
+v2-concat-fusion        79.51  99.29  99.65  70.95  91.49
+v2-no-attention         86.02  99.30  99.93  69.83  93.09
+v2-no-skip              80.51  99.40  99.65  73.57  91.59
+
+Mean rank on vt_mcc over 7 families (1 = best):
+model
+Parallel-DBLSTM-CNN-v1    3.57
+v2-concat-fusion          5.07
+Parallel-DBLSTM-CNN-v2    5.57
+LSTM                      5.57
+v2-no-skip                5.64
+CNN                       6.43
+BiLSTM-only-v2            6.57
+CNN-only-v2               6.86
+v2-no-attention           7.57
+Random Forest             7.64
+LSTM-CNN                  8.64
+Decision Tree             8.86
+dtype: float64
+
+Mean rank on mcc over 7 families (1 = best):
+model
+Parallel-DBLSTM-CNN-v2     4.00
+CNN-only-v2                4.14
+Parallel-DBLSTM-CNN-v1     4.57
+BiLSTM-only-v2             5.00
+v2-concat-fusion           5.43
+v2-no-attention            5.57
+v2-no-skip                 5.71
+LSTM                       6.00
+LSTM-CNN                   8.57
+CNN                        8.71
+Random Forest              8.71
+Decision Tree             11.57
+dtype: float64
+
+Mean rank on pr_auc over 7 families (1 = best):
+model
+Random Forest              3.57
+BiLSTM-only-v2             3.86
+v2-no-attention            5.57
+Parallel-DBLSTM-CNN-v2     5.71
+Parallel-DBLSTM-CNN-v1     6.00
+CNN                        6.71
+v2-no-skip                 6.86
+LSTM-CNN                   7.00
+CNN-only-v2                7.14
+LSTM                       7.14
+v2-concat-fusion           7.29
+Decision Tree             11.14
+dtype: float64
+    metric                                                        test  p_value  mean_diff
+0   vt_mcc                                       Friedman (all models)   0.2377        NaN
+1   vt_mcc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.5781    -5.9091
+2   vt_mcc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   0.6875    -5.9077
+3   vt_mcc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   0.8125     1.9145
+4   vt_mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   0.2969    -0.0688
+5   vt_mcc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   0.8125    -9.5256
+6   vt_mcc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.0469     5.1733
+7   vt_mcc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.2969   -13.4541
+8   vt_mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.8125    -0.8405
+9   vt_mcc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.9375    -0.6963
+10  vt_mcc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   0.8125    -1.7225
+11  vt_mcc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.5781     0.4497
+12     mcc                                       Friedman (all models)   0.0006        NaN
+13     mcc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.2969     0.0043
+14     mcc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   0.0156     1.8465
+15     mcc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   0.4688    -0.8349
+16     mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   0.0156    15.7098
+17     mcc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   0.2969     1.1332
+18     mcc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.1094     3.1005
+19     mcc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.9375     0.2620
+20     mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.0156     6.4147
+21     mcc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.9375    -0.9242
+22     mcc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   0.9375    -1.0409
+23     mcc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.6875     0.4005
+24  pr_auc                                       Friedman (all models)   0.0250        NaN
+25  pr_auc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.0312    -0.5648
+26  pr_auc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   0.6875     8.8587
+27  pr_auc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   0.3750     1.8957
+28  pr_auc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   0.0156    21.2530
+29  pr_auc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   0.1562     2.0748
+30  pr_auc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.2969     3.4648
+31  pr_auc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.8125     5.8470
+32  pr_auc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.3750    -2.5521
+33  pr_auc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.5781     0.5187
+34  pr_auc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   0.6875     0.6946
+35  pr_auc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.6875     1.9578
+
+Wall time this session: 21677.2s | results in /kaggle/working/ctu13_v3
+```

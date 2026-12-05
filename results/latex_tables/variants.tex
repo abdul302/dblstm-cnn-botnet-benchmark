@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Exploratory architecture variants of the parallel model (threshold-0.5 MCC and PR-AUC, \%, same protocol and seeds as Tables~\ref{tab:ctu_A}--\ref{tab:cic_B}). These variants were designed after the first test results were seen, so they are reported for completeness and are not used as the proposed model.}
+\label{tab:variants}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{CTU-13} & \multicolumn{4}{c}{CICIDS2017} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Variant & MCC A & PR-AUC A & MCC B & PR-AUC B & MCC A & PR-AUC A & MCC B & PR-AUC B \\
+\midrule
+v1 (proposed, pre-specified) & 77.57 & 88.60 & 92.59 & 99.16 & 16.67 & 44.92 & 94.75 & 99.58 \\
+v2: attention + gated fusion & 77.83 & 94.44 & 87.75 & 99.29 & 14.39 & 46.86 & 95.09 & 99.74 \\
+v2, concatenation fusion & 78.75 & 93.93 & 86.17 & 99.29 & 23.71 & 51.49 & 96.20 & 99.72 \\
+v2, no attention & 78.87 & 93.75 & 90.42 & 99.24 & 20.14 & 49.70 & 97.60 & 99.68 \\
+v2, no target-flow skip & 77.43 & 92.49 & 90.01 & 99.43 & 17.45 & 48.61 & 96.20 & 99.55 \\
+v2, BiLSTM branch only & 77.83 & 95.01 & 90.16 & 99.33 & 16.39 & 46.27 & 96.80 & 99.74 \\
+v2, CNN branch only & 78.67 & 92.55 & 89.19 & 99.31 & 15.14 & 46.03 & 95.58 & 99.57 \\
+v4: quantile input + num. embeddings + EMA & 79.30 & 95.32 & 92.16 & 98.99 & 18.19 & 57.44 & 98.73 & 99.81 \\
+v4, no EMA & 82.10 & 95.39 & 91.27 & 99.17 & 18.85 & 58.64 & 98.39 & 99.77 \\
+v4, no numerical embeddings & 78.76 & 94.29 & 94.93 & 99.48 & 25.66 & 50.53 & 97.89 & 99.73 \\
+v4, no quantile input & 79.87 & 94.91 & 87.87 & 99.17 & 27.45 & 59.69 & 98.79 & 99.80 \\
+\bottomrule
+\end{tabular}
+\end{table*}

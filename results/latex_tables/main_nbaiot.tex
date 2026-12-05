@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{N-BaIoT results under the common metric set.}
+\label{tab:main_nbaiot}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{A: unseen device (mean of 9)} & \multicolumn{3}{c}{B1: Gafgyt $\rightarrow$ Mirai} & \multicolumn{3}{c}{B2: Mirai $\rightarrow$ Gafgyt} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Model & MCC & ROC-AUC & PR-AUC & Train (s) & MCC & ROC-AUC & PR-AUC & MCC & ROC-AUC & PR-AUC \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & 99.85 & \textbf{100.00} & \textbf{100.00} & 42.5 & 80.46 & 99.99 & \textbf{100.00} & 97.99 & 99.93 & 99.96 \\
+LSTM & 99.80 & \textbf{100.00} & \textbf{100.00} & 21.2 & 68.12 & 99.99 & \textbf{100.00} & 98.33 & 99.90 & 99.93 \\
+CNN branch only & 99.75 & 99.97 & 99.93 & 26.7 & 93.43 & \textbf{100.00} & \textbf{100.00} & 98.74 & 99.96 & 99.97 \\
+BiLSTM branch only & \textbf{99.87} & \textbf{100.00} & \textbf{100.00} & 32.3 & \textbf{95.94} & \textbf{100.00} & \textbf{100.00} & 94.05 & \textbf{99.99} & 99.99 \\
+Parallel LSTM--CNN & 99.78 & \textbf{100.00} & \textbf{100.00} & 44.3 & 84.49 & \textbf{100.00} & \textbf{100.00} & 98.58 & 99.94 & 99.96 \\
+Random Forest & 99.69 & \textbf{100.00} & \textbf{100.00} & 237.1 & 35.71 & 99.99 & 99.99 & \textbf{99.13} & 99.95 & 99.95 \\
+Decision Tree & 99.34 & 99.85 & 99.69 & 21.2 & 35.70 & 69.77 & 86.50 & 96.86 & 98.41 & 98.42 \\
+XGBoost & 99.80 & \textbf{100.00} & \textbf{100.00} & 7.7 & 35.72 & \textbf{100.00} & \textbf{100.00} & 98.37 & \textbf{99.99} & \textbf{100.00} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize MCC, ROC-AUC and PR-AUC in \%; MCC at the default threshold 0.5. Train = time of the final training run (GPU for deep models, CPU for trees). Bold = best value in the column. Single seed. CNN branch only and BiLSTM branch only are the two branches of the proposed model trained alone (ablation).}
+\end{table*}

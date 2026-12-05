@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Datasets and large files: never commit data (download from the original sources)
+data/
+datasets/
+*.binetflow
+*.labeled
+*.parquet
+*.pcap
+*.zip
+*.npz
+*.pkl
+*.pt
+*.pth
+# raw dataset CSVs; result CSVs in results/ are kept
+*.csv
+!results/**/*.csv
+
+# Kaggle / OS
+kaggle.json
+.DS_Store
+Thumbs.db

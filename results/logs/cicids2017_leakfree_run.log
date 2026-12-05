@@ -1,0 +1,736 @@
+```
+Device: cuda | AMP: True
+No original CSVs with Source IP + Timestamp found under /kaggle/input
+  downloading https://huggingface.co/datasets/bencorn/CICIDS2017/resolve/main/csvs/GeneratedLabelledFlows.zip
+     284 MB in 3s; extracting
+INPUT MODE: host_seq
+  Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv             rows   225,745 | day Friday | bad timestamps 0
+  Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv         rows   286,467 | day Friday | bad timestamps 0
+  Friday-WorkingHours-Morning.pcap_ISCX.csv                    rows   191,033 | day Friday | bad timestamps 0
+  Monday-WorkingHours.pcap_ISCX.csv                            rows   529,918 | day Monday | bad timestamps 0
+  Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv  rows   288,602 | day Thursday | bad timestamps 0
+  Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv       rows   170,366 | day Thursday | bad timestamps 0
+  Tuesday-WorkingHours.pcap_ISCX.csv                           rows   445,909 | day Tuesday | bad timestamps 0
+  Wednesday-workingHours.pcap_ISCX.csv                         rows   692,703 | day Wednesday | bad timestamps 0
+rows 2,830,743 | dropped (Infiltration/Heartbleed/unknown) 47 | kept 2,830,696
+                       flows  targets
+day       fam                        
+Friday    Benign      414322    60000
+          Bot           1966     1966
+          DDoS        128027    60000
+          PortScan    158930    60000
+Monday    Benign      529918    60000
+Thursday  Benign      456752    60000
+          WebAttack     2180     2180
+Tuesday   Benign      432074    60000
+          BruteForce   13835    13835
+Wednesday Benign      440031    60000
+          DoS         252661    60000
+INPUT MODE: host_seq | labelled flows 2,830,696 | targets 497,981
+y                     0      1
+scen fam                      
+0    Benign      300000      0
+1    DoS              0  60000
+2    DDoS             0  60000
+3    PortScan         0  60000
+4    BruteForce       0  13835
+5    WebAttack        0   2180
+6    Bot              0   1966
+============================================================================
+A_DoS (unseen test family DoS, val family DDoS, train ['PortScan', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -8.63 | MCC@val-thr  31.17 (thr 0.000) | PR-AUC  50.26 | val MCC  38.82 | train    32.7s | epochs 9 (best 3, conv 2) | 3.6s/ep | saved
+   >> BiLSTM-only-v2           MCC   7.36 | MCC@val-thr  19.53 (thr 0.000) | PR-AUC  42.66 | val MCC  22.33 | train    63.9s | epochs 30 (best 30, conv 22) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC  -9.30 | MCC@val-thr  14.80 (thr 0.000) | PR-AUC  35.23 | val MCC  18.40 | train    51.8s | epochs 21 (best 15, conv 15) | 2.5s/ep | saved
+   >> v2-concat-fusion         MCC  -2.64 | MCC@val-thr  23.48 (thr 0.000) | PR-AUC  42.80 | val MCC  28.34 | train    40.2s | epochs 11 (best 5, conv 5) | 3.7s/ep | saved
+   >> v2-no-attention          MCC -10.90 | MCC@val-thr  37.18 (thr 0.000) | PR-AUC  48.56 | val MCC  43.02 | train    23.5s | epochs 7 (best 1, conv 1) | 3.4s/ep | saved
+   >> v2-no-skip               MCC   3.36 | MCC@val-thr  51.09 (thr 0.000) | PR-AUC  70.36 | val MCC  56.55 | train   107.9s | epochs 30 (best 30, conv 25) | 3.6s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -5.44 | MCC@val-thr -28.40 (thr 0.001) | PR-AUC  24.97 | val MCC  43.16 | train    12.6s | epochs 7 (best 1, conv 1) | 1.8s/ep | saved
+   >> LSTM                     MCC   6.73 | MCC@val-thr  29.25 (thr 0.000) | PR-AUC  43.28 | val MCC  27.25 | train    32.6s | epochs 30 (best 28, conv 26) | 1.1s/ep | saved
+   >> CNN                      MCC  -4.14 | MCC@val-thr   4.66 (thr 0.000) | PR-AUC  35.88 | val MCC  52.76 | train    11.3s | epochs 8 (best 2, conv 2) | 1.4s/ep | saved
+   >> LSTM-CNN                 MCC -10.12 | MCC@val-thr   2.11 (thr 0.000) | PR-AUC  33.09 | val MCC  66.40 | train    14.5s | epochs 10 (best 4, conv 4) | 1.5s/ep | saved
+   >> Random Forest            MCC -10.81 | MCC@val-thr  16.68 (thr 0.080) | PR-AUC  67.50 | val MCC  76.39 | train    67.0s | saved
+   >> Decision Tree            MCC  -3.33 | MCC@val-thr   8.54 (thr 1.000) | PR-AUC  42.00 | val MCC  61.25 | train    83.7s | saved
+   >> XGBoost                  MCC  -4.66 | MCC@val-thr  61.78 (thr 0.000) | PR-AUC  66.07 | val MCC  70.98 | train    14.5s | saved
+============================================================================
+A_DDoS (unseen test family DDoS, val family PortScan, train ['DoS', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 5, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 2, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 3, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 6, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 8, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC  94.64 | MCC@val-thr  92.18 (thr 0.001) | PR-AUC  99.63 | val MCC  93.44 | train    51.9s | epochs 14 (best 7, conv 5) | 3.7s/ep | saved
+     BiLSTM-only-v2: diverged at epoch 6, restored best weights, lr halved
+     BiLSTM-only-v2: diverged at epoch 7, restored best weights, lr halved
+   >> BiLSTM-only-v2           MCC  92.31 | MCC@val-thr  90.76 (thr 0.003) | PR-AUC  99.47 | val MCC  92.98 | train    28.2s | epochs 13 (best 5, conv 5) | 2.2s/ep | saved
+     CNN-only-v2: diverged at epoch 12, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 14, restored best weights, lr halved
+   >> CNN-only-v2              MCC  66.24 | MCC@val-thr  75.06 (thr 0.010) | PR-AUC  91.67 | val MCC  95.67 | train    48.0s | epochs 20 (best 11, conv 11) | 2.4s/ep | saved
+   >> v2-concat-fusion         MCC  93.68 | MCC@val-thr  89.90 (thr 0.001) | PR-AUC  99.49 | val MCC  92.31 | train    29.2s | epochs 8 (best 2, conv 2) | 3.7s/ep | saved
+     v2-no-attention: diverged at epoch 4, restored best weights, lr halved
+     v2-no-attention: diverged at epoch 6, restored best weights, lr halved
+     v2-no-attention: diverged at epoch 6, restored best weights, lr halved
+     v2-no-attention: diverged at epoch 9, restored best weights, lr halved
+   >> v2-no-attention          MCC  83.78 | MCC@val-thr  86.41 (thr 0.000) | PR-AUC  98.85 | val MCC  93.13 | train    74.1s | epochs 22 (best 16, conv 2) | 3.4s/ep | saved
+   >> v2-no-skip               MCC  93.84 | MCC@val-thr  94.52 (thr 0.003) | PR-AUC  99.74 | val MCC  95.04 | train    40.1s | epochs 11 (best 5, conv 5) | 3.6s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  88.45 | MCC@val-thr  92.06 (thr 0.000) | PR-AUC  99.68 | val MCC  93.89 | train    39.6s | epochs 22 (best 16, conv 12) | 1.8s/ep | saved
+   >> LSTM                     MCC  84.36 | MCC@val-thr  81.66 (thr 0.150) | PR-AUC  95.16 | val MCC  96.96 | train     8.6s | epochs 8 (best 2, conv 2) | 1.1s/ep | saved
+     CNN: diverged at epoch 5, restored best weights, lr halved
+     CNN: diverged at epoch 6, restored best weights, lr halved
+   >> CNN                      MCC  82.97 | MCC@val-thr  92.83 (thr 0.002) | PR-AUC  99.02 | val MCC  94.67 | train    12.7s | epochs 10 (best 4, conv 4) | 1.3s/ep | saved
+     LSTM-CNN: diverged at epoch 2, restored best weights, lr halved
+     LSTM-CNN: diverged at epoch 3, restored best weights, lr halved
+   >> LSTM-CNN                 MCC  76.39 | MCC@val-thr  89.03 (thr 0.002) | PR-AUC  98.67 | val MCC  93.60 | train    19.1s | epochs 13 (best 7, conv 7) | 1.5s/ep | saved
+   >> Random Forest            MCC  60.17 | MCC@val-thr  87.11 (thr 0.030) | PR-AUC  98.71 | val MCC  44.95 | train   101.2s | saved
+   >> Decision Tree            MCC  27.74 | MCC@val-thr   7.60 (thr 0.020) | PR-AUC  69.35 | val MCC  90.77 | train    60.9s | saved
+   >> XGBoost                  MCC  21.41 | MCC@val-thr  79.30 (thr 0.000) | PR-AUC  98.01 | val MCC  87.03 | train    15.0s | saved
+============================================================================
+A_PortScan (unseen test family PortScan, val family BruteForce, train ['DoS', 'DDoS', 'WebAttack', 'Bot'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 295,386 [171240, 124146] | val 47,943 [34108, 13835] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 294,921 [170775, 124146] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC   7.24 | MCC@val-thr  85.64 (thr 0.000) | PR-AUC  92.60 | val MCC  77.33 | train    59.9s | epochs 14 (best 8, conv 8) | 4.3s/ep | saved
+     BiLSTM-only-v2: diverged at epoch 7, restored best weights, lr halved
+   >> BiLSTM-only-v2           MCC   4.71 | MCC@val-thr  97.92 (thr 0.007) | PR-AUC  95.50 | val MCC  95.09 | train    32.4s | epochs 13 (best 3, conv 3) | 2.5s/ep | saved
+     CNN-only-v2: diverged at epoch 11, restored best weights, lr halved
+   >> CNN-only-v2              MCC   0.01 | MCC@val-thr  94.11 (thr 0.001) | PR-AUC  92.92 | val MCC  90.94 | train    47.1s | epochs 17 (best 6, conv 6) | 2.8s/ep | saved
+   >> v2-concat-fusion         MCC  37.65 | MCC@val-thr  82.97 (thr 0.000) | PR-AUC  89.43 | val MCC  76.01 | train    59.4s | epochs 14 (best 8, conv 8) | 4.2s/ep | saved
+   >> v2-no-attention          MCC  -0.81 | MCC@val-thr  90.28 (thr 0.000) | PR-AUC  80.35 | val MCC  84.05 | train    50.0s | epochs 13 (best 7, conv 7) | 3.8s/ep | saved
+   >> v2-no-skip               MCC  61.37 | MCC@val-thr  77.25 (thr 0.000) | PR-AUC  92.52 | val MCC  71.30 | train    54.4s | epochs 13 (best 7, conv 7) | 4.2s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -0.02 | MCC@val-thr  47.62 (thr 0.000) | PR-AUC  66.35 | val MCC  60.83 | train    52.9s | epochs 25 (best 19, conv 19) | 2.1s/ep | saved
+   >> LSTM                     MCC  -7.54 | MCC@val-thr  56.82 (thr 0.000) | PR-AUC  75.58 | val MCC  49.26 | train    21.6s | epochs 17 (best 11, conv 8) | 1.3s/ep | saved
+     CNN: diverged at epoch 4, restored best weights, lr halved
+   >> CNN                      MCC   2.26 | MCC@val-thr   0.19 (thr 0.012) | PR-AUC  78.80 | val MCC  61.26 | train    20.5s | epochs 14 (best 8, conv 7) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  57.70 | MCC@val-thr  53.27 (thr 0.001) | PR-AUC  93.28 | val MCC  53.79 | train    21.9s | epochs 13 (best 7, conv 7) | 1.7s/ep | saved
+   >> Random Forest            MCC   0.58 | MCC@val-thr -15.36 (thr 0.030) | PR-AUC  42.96 | val MCC  79.43 | train   132.7s | saved
+   >> Decision Tree            MCC  -4.63 | MCC@val-thr  56.38 (thr 0.000) | PR-AUC  66.01 | val MCC  51.63 | train    79.2s | saved
+   >> XGBoost                  MCC  -2.82 | MCC@val-thr  46.25 (thr 0.000) | PR-AUC  64.85 | val MCC  91.72 | train    20.9s | saved
+============================================================================
+A_BruteForce (unseen test family BruteForce, val family WebAttack, train ['DoS', 'DDoS', 'PortScan', 'Bot'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 353,206 [171240, 181966] | val 36,288 [34108, 2180] | test 108,487 [94652, 13835]
+   training rows: conflicting 0 | duplicates 465 removed -> 352,741 [170775, 181966] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 7, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 8, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC   1.71 | MCC@val-thr   8.56 (thr 0.039) | PR-AUC  31.57 | val MCC  75.34 | train    70.6s | epochs 14 (best 6, conv 6) | 5.0s/ep | saved
+     BiLSTM-only-v2: diverged at epoch 4, restored best weights, lr halved
+     BiLSTM-only-v2: diverged at epoch 5, restored best weights, lr halved
+     BiLSTM-only-v2: diverged at epoch 12, restored best weights, lr halved
+   >> BiLSTM-only-v2           MCC  -5.77 | MCC@val-thr  -5.00 (thr 0.030) | PR-AUC  18.96 | val MCC  75.72 | train    52.9s | epochs 18 (best 10, conv 10) | 2.9s/ep | saved
+     CNN-only-v2: diverged at epoch 3, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 6, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 6, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 7, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 8, restored best weights, lr halved
+   >> CNN-only-v2              MCC  -6.28 | MCC@val-thr  -4.38 (thr 0.032) | PR-AUC  32.39 | val MCC  70.28 | train    46.2s | epochs 14 (best 6, conv 6) | 3.3s/ep | saved
+     v2-concat-fusion: diverged at epoch 4, restored best weights, lr halved
+     v2-concat-fusion: diverged at epoch 5, restored best weights, lr halved
+     v2-concat-fusion: diverged at epoch 7, restored best weights, lr halved
+     v2-concat-fusion: diverged at epoch 8, restored best weights, lr halved
+   >> v2-concat-fusion         MCC  27.21 | MCC@val-thr  43.81 (thr 0.040) | PR-AUC  49.92 | val MCC  76.90 | train    70.0s | epochs 14 (best 6, conv 6) | 5.0s/ep | saved
+   >> v2-no-attention          MCC  -6.27 | MCC@val-thr   6.08 (thr 0.001) | PR-AUC  21.35 | val MCC  51.40 | train    31.3s | epochs 7 (best 1, conv 1) | 4.5s/ep | saved
+     v2-no-skip: diverged at epoch 12, restored best weights, lr halved
+   >> v2-no-skip               MCC  -5.83 | MCC@val-thr  -4.51 (thr 0.070) | PR-AUC  26.94 | val MCC  77.57 | train    87.2s | epochs 18 (best 11, conv 11) | 4.8s/ep | saved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 5, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 6, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -6.04 | MCC@val-thr   4.55 (thr 0.090) | PR-AUC  37.88 | val MCC  70.25 | train    29.1s | epochs 12 (best 4, conv 4) | 2.4s/ep | saved
+     LSTM: diverged at epoch 4, restored best weights, lr halved
+   >> LSTM                     MCC  -2.24 | MCC@val-thr  -2.24 (thr 0.500) | PR-AUC  11.62 | val MCC  78.45 | train    44.0s | epochs 30 (best 29, conv 27) | 1.5s/ep | saved
+     CNN: diverged at epoch 5, restored best weights, lr halved
+     CNN: diverged at epoch 6, restored best weights, lr halved
+   >> CNN                      MCC  19.52 | MCC@val-thr  23.37 (thr 0.400) | PR-AUC  43.02 | val MCC  73.56 | train    20.7s | epochs 12 (best 4, conv 4) | 1.7s/ep | saved
+     LSTM-CNN: diverged at epoch 2, restored best weights, lr halved
+     LSTM-CNN: diverged at epoch 4, restored best weights, lr halved
+   >> LSTM-CNN                 MCC   3.44 | MCC@val-thr  34.65 (thr 0.017) | PR-AUC  40.77 | val MCC  74.99 | train    24.0s | epochs 12 (best 6, conv 6) | 2.0s/ep | saved
+   >> Random Forest            MCC  -6.15 | MCC@val-thr  38.28 (thr 0.050) | PR-AUC  30.94 | val MCC  61.42 | train   299.5s | saved
+   >> Decision Tree            MCC  10.91 | MCC@val-thr  12.14 (thr 0.290) | PR-AUC  17.78 | val MCC  54.67 | train   130.7s | saved
+   >> XGBoost                  MCC  -0.55 | MCC@val-thr   5.74 (thr 0.120) | PR-AUC  36.55 | val MCC  76.17 | train    19.4s | saved
+============================================================================
+A_WebAttack (unseen test family WebAttack, val family Bot, train ['DoS', 'DDoS', 'PortScan', 'BruteForce'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 365,075 [171240, 193835] | val 36,074 [34108, 1966] | test 96,832 [94652, 2180]
+   training rows: conflicting 0 | duplicates 465 removed -> 364,610 [170775, 193835] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -1.59 | MCC@val-thr   6.50 (thr 0.000) | PR-AUC  23.49 | val MCC   8.51 | train    57.7s | epochs 11 (best 5, conv 1) | 5.2s/ep | saved
+   >> BiLSTM-only-v2           MCC  -2.01 | MCC@val-thr   6.14 (thr 0.000) | PR-AUC  15.17 | val MCC   7.86 | train    30.7s | epochs 10 (best 4, conv 2) | 3.1s/ep | saved
+   >> CNN-only-v2              MCC   8.60 | MCC@val-thr   7.22 (thr 0.000) | PR-AUC  24.98 | val MCC   9.71 | train    31.2s | epochs 9 (best 3, conv 2) | 3.5s/ep | saved
+   >> v2-concat-fusion         MCC  69.77 | MCC@val-thr   5.48 (thr 0.000) | PR-AUC  82.42 | val MCC   8.39 | train    61.9s | epochs 12 (best 6, conv 6) | 5.2s/ep | saved
+   >> v2-no-attention          MCC  75.77 | MCC@val-thr  12.09 (thr 0.000) | PR-AUC  74.78 | val MCC  16.13 | train    83.5s | epochs 18 (best 12, conv 12) | 4.6s/ep | saved
+   >> v2-no-skip               MCC   0.68 | MCC@val-thr   1.92 (thr 0.000) | PR-AUC  22.93 | val MCC   1.92 | train    74.5s | epochs 15 (best 9, conv 1) | 5.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -1.50 | MCC@val-thr   2.35 (thr 0.000) | PR-AUC  14.19 | val MCC   2.04 | train    27.7s | epochs 11 (best 5, conv 1) | 2.5s/ep | saved
+   >> LSTM                     MCC  44.09 | MCC@val-thr  10.78 (thr 0.000) | PR-AUC  30.80 | val MCC  15.51 | train    34.8s | epochs 23 (best 17, conv 1) | 1.5s/ep | saved
+   >> CNN                      MCC  65.35 | MCC@val-thr   4.64 (thr 0.000) | PR-AUC  87.30 | val MCC   1.83 | train    17.8s | epochs 10 (best 4, conv 1) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  -1.41 | MCC@val-thr   9.38 (thr 0.000) | PR-AUC  24.23 | val MCC   9.05 | train    41.2s | epochs 20 (best 14, conv 1) | 2.1s/ep | saved
+   >> Random Forest            MCC  -2.64 | MCC@val-thr  21.77 (thr 0.005) | PR-AUC  13.54 | val MCC   3.23 | train   295.4s | saved
+   >> Decision Tree            MCC   8.81 | MCC@val-thr   0.00 (thr 0.000) | PR-AUC   3.16 | val MCC   0.00 | train   362.8s | saved
+   >> XGBoost                  MCC  80.88 | MCC@val-thr  16.68 (thr 0.000) | PR-AUC  96.31 | val MCC   9.53 | train    19.8s | saved
+============================================================================
+A_Bot (unseen test family Bot, val family DoS, train ['DDoS', 'PortScan', 'BruteForce', 'WebAttack'] + benign | seed 42)
+   input (10, 56) | features/flow 55 | train 307,255 [171240, 136015] | val 94,108 [34108, 60000] | test 96,618 [94652, 1966]
+   training rows: conflicting 0 | duplicates 465 removed -> 306,790 [170775, 136015] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 3, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 4, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.61 | MCC@val-thr  -5.26 (thr 0.000) | PR-AUC   2.14 | val MCC  83.13 | train    36.0s | epochs 8 (best 2, conv 2) | 4.5s/ep | saved
+     BiLSTM-only-v2: diverged at epoch 6, restored best weights, lr halved
+   >> BiLSTM-only-v2           MCC  -2.51 | MCC@val-thr   0.13 (thr 0.000) | PR-AUC   2.47 | val MCC  84.76 | train    31.3s | epochs 12 (best 5, conv 5) | 2.6s/ep | saved
+   >> CNN-only-v2              MCC  -2.51 | MCC@val-thr   3.70 (thr 0.000) | PR-AUC   3.25 | val MCC  84.90 | train    32.2s | epochs 11 (best 5, conv 5) | 2.9s/ep | saved
+   >> v2-concat-fusion         MCC  -2.54 | MCC@val-thr  -4.65 (thr 0.000) | PR-AUC   2.47 | val MCC  89.39 | train    48.9s | epochs 11 (best 5, conv 5) | 4.4s/ep | saved
+   >> v2-no-attention          MCC  -2.54 | MCC@val-thr  -5.38 (thr 0.000) | PR-AUC   2.36 | val MCC  83.65 | train    31.7s | epochs 8 (best 2, conv 2) | 4.0s/ep | saved
+   >> v2-no-skip               MCC  -2.48 | MCC@val-thr  -3.89 (thr 0.000) | PR-AUC   2.36 | val MCC  90.78 | train    79.2s | epochs 18 (best 12, conv 12) | 4.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -2.67 | MCC@val-thr  -3.26 (thr 0.000) | PR-AUC   1.82 | val MCC  84.59 | train    23.6s | epochs 11 (best 5, conv 5) | 2.1s/ep | saved
+   >> LSTM                     MCC  -2.56 | MCC@val-thr  -4.39 (thr 0.000) | PR-AUC   1.65 | val MCC  82.55 | train    13.2s | epochs 10 (best 4, conv 4) | 1.3s/ep | saved
+   >> CNN                      MCC  -2.48 | MCC@val-thr  -5.17 (thr 0.000) | PR-AUC   1.60 | val MCC  79.05 | train    18.8s | epochs 12 (best 6, conv 6) | 1.6s/ep | saved
+   >> LSTM-CNN                 MCC  -2.61 | MCC@val-thr  -3.86 (thr 0.000) | PR-AUC   1.43 | val MCC  85.40 | train    13.9s | epochs 8 (best 2, conv 2) | 1.7s/ep | saved
+   >> Random Forest            MCC  -2.54 | MCC@val-thr  -0.17 (thr 0.005) | PR-AUC   2.16 | val MCC  77.13 | train    43.2s | saved
+   >> Decision Tree            MCC  -3.80 | MCC@val-thr  -3.80 (thr 0.180) | PR-AUC   1.63 | val MCC  34.13 | train    77.9s | saved
+   >> XGBoost                  MCC  -2.28 | MCC@val-thr  -3.61 (thr 0.000) | PR-AUC   1.63 | val MCC  90.44 | train    21.1s | saved
+============================================================================
+B_temporal (temporal: per day+family first 60% train, next val, last 30% test | seed 42)
+   input (10, 56) | features/flow 55 | train 298,822 [180240, 118582] | val 49,425 [29593, 19832] | test 149,734 [90167, 59567]
+   training rows: conflicting 0 | duplicates 492 removed -> 298,330 [179748, 118582] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  94.75 | MCC@val-thr  97.36 (thr 0.990) | PR-AUC  99.80 | val MCC  99.69 | train    83.3s | epochs 19 (best 13, conv 6) | 4.4s/ep | saved
+   >> BiLSTM-only-v2           MCC  95.02 | MCC@val-thr  96.93 (thr 0.990) | PR-AUC  99.76 | val MCC  99.27 | train    25.1s | epochs 10 (best 4, conv 4) | 2.5s/ep | saved
+   >> CNN-only-v2              MCC  93.37 | MCC@val-thr  95.70 (thr 0.996) | PR-AUC  99.34 | val MCC  99.21 | train    33.6s | epochs 12 (best 6, conv 3) | 2.8s/ep | saved
+   >> v2-concat-fusion         MCC  95.45 | MCC@val-thr  96.80 (thr 0.995) | PR-AUC  99.76 | val MCC  99.14 | train    76.7s | epochs 18 (best 12, conv 4) | 4.3s/ep | saved
+   >> v2-no-attention          MCC  97.52 | MCC@val-thr  98.25 (thr 0.880) | PR-AUC  99.70 | val MCC  99.91 | train   115.2s | epochs 30 (best 28, conv 28) | 3.8s/ep | saved
+   >> v2-no-skip               MCC  98.20 | MCC@val-thr  98.49 (thr 0.980) | PR-AUC  99.70 | val MCC  99.88 | train   123.1s | epochs 30 (best 25, conv 18) | 4.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  94.01 | MCC@val-thr  93.96 (thr 0.993) | PR-AUC  99.49 | val MCC  98.33 | train    33.2s | epochs 16 (best 10, conv 6) | 2.1s/ep | saved
+   >> LSTM                     MCC  93.35 | MCC@val-thr  92.53 (thr 0.995) | PR-AUC  99.27 | val MCC  97.51 | train    15.3s | epochs 12 (best 6, conv 2) | 1.3s/ep | saved
+   >> CNN                      MCC  94.42 | MCC@val-thr  95.38 (thr 0.990) | PR-AUC  99.47 | val MCC  99.59 | train    37.8s | epochs 25 (best 19, conv 18) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  93.41 | MCC@val-thr  94.30 (thr 0.996) | PR-AUC  99.45 | val MCC  97.55 | train    17.3s | epochs 10 (best 4, conv 4) | 1.7s/ep | saved
+   >> Random Forest            MCC  94.30 | MCC@val-thr  89.31 (thr 0.900) | PR-AUC  99.28 | val MCC  96.42 | train   231.0s | saved
+   >> Decision Tree            MCC  89.92 | MCC@val-thr  89.59 (thr 0.890) | PR-AUC  91.34 | val MCC  94.79 | train   237.9s | saved
+   >> XGBoost                  MCC  97.60 | MCC@val-thr  97.63 (thr 0.960) | PR-AUC  99.71 | val MCC  99.92 | train    16.9s | saved
+============================================================================
+A_DoS_s43 (unseen test family DoS, val family DDoS, train ['PortScan', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC   2.14 | MCC@val-thr -21.41 (thr 0.000) | PR-AUC  37.80 | val MCC  37.14 | train    74.1s | epochs 20 (best 14, conv 14) | 3.7s/ep | saved
+   >> BiLSTM-only-v2           MCC  -3.72 | MCC@val-thr  10.00 (thr 0.000) | PR-AUC  40.29 | val MCC  29.60 | train    42.8s | epochs 20 (best 14, conv 14) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC  -7.33 | MCC@val-thr  21.74 (thr 0.000) | PR-AUC  42.44 | val MCC  31.71 | train    24.6s | epochs 10 (best 4, conv 4) | 2.5s/ep | saved
+   >> v2-concat-fusion         MCC   0.05 | MCC@val-thr  23.50 (thr 0.000) | PR-AUC  37.92 | val MCC  29.84 | train    50.6s | epochs 14 (best 8, conv 8) | 3.6s/ep | saved
+   >> v2-no-attention          MCC   3.00 | MCC@val-thr  17.23 (thr 0.000) | PR-AUC  38.64 | val MCC  20.96 | train    46.8s | epochs 14 (best 8, conv 8) | 3.3s/ep | saved
+   >> v2-no-skip               MCC   1.75 | MCC@val-thr  50.00 (thr 0.000) | PR-AUC  51.76 | val MCC  40.13 | train   105.7s | epochs 30 (best 28, conv 26) | 3.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -3.64 | MCC@val-thr -45.75 (thr 0.000) | PR-AUC  28.05 | val MCC  28.03 | train    53.5s | epochs 30 (best 28, conv 28) | 1.8s/ep | saved
+   >> LSTM                     MCC  -1.50 | MCC@val-thr  37.20 (thr 0.000) | PR-AUC  49.92 | val MCC  49.01 | train    32.7s | epochs 30 (best 28, conv 24) | 1.1s/ep | saved
+   >> CNN                      MCC   0.47 | MCC@val-thr -18.59 (thr 0.000) | PR-AUC  32.53 | val MCC  22.03 | train    23.5s | epochs 17 (best 11, conv 11) | 1.4s/ep | saved
+   >> LSTM-CNN                 MCC  -4.57 | MCC@val-thr  -7.61 (thr 0.000) | PR-AUC  31.04 | val MCC  26.99 | train    12.8s | epochs 9 (best 3, conv 3) | 1.4s/ep | saved
+   >> Random Forest            MCC -10.65 | MCC@val-thr  14.92 (thr 0.080) | PR-AUC  64.33 | val MCC  76.61 | train    66.1s | saved
+   >> Decision Tree            MCC  -1.15 | MCC@val-thr   9.93 (thr 1.000) | PR-AUC  42.49 | val MCC  75.04 | train    83.1s | saved
+   >> XGBoost                  MCC  -3.29 | MCC@val-thr  21.19 (thr 0.000) | PR-AUC  63.58 | val MCC  69.52 | train    14.9s | saved
+============================================================================
+A_DDoS_s43 (unseen test family DDoS, val family PortScan, train ['DoS', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 4, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 7, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC  85.19 | MCC@val-thr  90.36 (thr 0.001) | PR-AUC  99.15 | val MCC  93.87 | train    46.7s | epochs 13 (best 5, conv 5) | 3.6s/ep | saved
+   >> BiLSTM-only-v2           MCC  91.83 | MCC@val-thr  77.83 (thr 0.000) | PR-AUC  99.80 | val MCC  84.43 | train    38.0s | epochs 18 (best 12, conv 12) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC  94.72 | MCC@val-thr  95.29 (thr 0.007) | PR-AUC  99.59 | val MCC  95.39 | train    23.5s | epochs 10 (best 4, conv 4) | 2.3s/ep | saved
+   >> v2-concat-fusion         MCC  96.78 | MCC@val-thr  97.05 (thr 0.001) | PR-AUC  99.91 | val MCC  98.03 | train    53.0s | epochs 15 (best 9, conv 7) | 3.5s/ep | saved
+     v2-no-attention: diverged at epoch 3, restored best weights, lr halved
+     v2-no-attention: diverged at epoch 4, restored best weights, lr halved
+   >> v2-no-attention          MCC  93.08 | MCC@val-thr  95.29 (thr 0.004) | PR-AUC  99.62 | val MCC  96.12 | train    32.8s | epochs 10 (best 2, conv 2) | 3.3s/ep | saved
+   >> v2-no-skip               MCC  89.60 | MCC@val-thr  87.43 (thr 0.000) | PR-AUC  99.57 | val MCC  91.63 | train    48.8s | epochs 14 (best 8, conv 8) | 3.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  81.55 | MCC@val-thr  78.40 (thr 0.000) | PR-AUC  98.79 | val MCC  85.23 | train    31.2s | epochs 18 (best 12, conv 12) | 1.7s/ep | saved
+   >> LSTM                     MCC  81.09 | MCC@val-thr  82.18 (thr 0.084) | PR-AUC  98.14 | val MCC  89.45 | train     7.3s | epochs 7 (best 1, conv 1) | 1.0s/ep | saved
+   >> CNN                      MCC  76.35 | MCC@val-thr  85.57 (thr 0.000) | PR-AUC  97.49 | val MCC  93.61 | train    25.3s | epochs 20 (best 14, conv 14) | 1.3s/ep | saved
+   >> LSTM-CNN                 MCC  71.52 | MCC@val-thr  76.25 (thr 0.003) | PR-AUC  95.33 | val MCC  94.04 | train    11.6s | epochs 8 (best 2, conv 2) | 1.5s/ep | saved
+   >> Random Forest            MCC  66.46 | MCC@val-thr  89.34 (thr 0.040) | PR-AUC  98.70 | val MCC  47.29 | train   104.9s | saved
+   >> Decision Tree            MCC  28.67 | MCC@val-thr   8.64 (thr 0.020) | PR-AUC  69.92 | val MCC  90.76 | train    61.0s | saved
+   >> XGBoost                  MCC  48.21 | MCC@val-thr  68.90 (thr 0.000) | PR-AUC  98.47 | val MCC  78.42 | train    15.3s | saved
+============================================================================
+A_PortScan_s43 (unseen test family PortScan, val family BruteForce, train ['DoS', 'DDoS', 'WebAttack', 'Bot'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 295,386 [171240, 124146] | val 47,943 [34108, 13835] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 294,921 [170775, 124146] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC   0.68 | MCC@val-thr  48.76 (thr 0.001) | PR-AUC  87.55 | val MCC  79.75 | train    50.1s | epochs 12 (best 6, conv 6) | 4.2s/ep | saved
+   >> BiLSTM-only-v2           MCC   7.06 | MCC@val-thr  69.53 (thr 0.000) | PR-AUC  86.49 | val MCC  62.96 | train    29.3s | epochs 12 (best 6, conv 6) | 2.4s/ep | saved
+   >> CNN-only-v2              MCC  59.43 | MCC@val-thr  70.69 (thr 0.000) | PR-AUC  93.36 | val MCC  66.89 | train    32.9s | epochs 12 (best 6, conv 6) | 2.7s/ep | saved
+   >> v2-concat-fusion         MCC  -2.71 | MCC@val-thr  83.04 (thr 0.000) | PR-AUC  76.46 | val MCC  73.49 | train    37.8s | epochs 9 (best 3, conv 3) | 4.2s/ep | saved
+   >> v2-no-attention          MCC  -5.78 | MCC@val-thr  85.46 (thr 0.000) | PR-AUC  84.32 | val MCC  73.25 | train    38.5s | epochs 10 (best 4, conv 4) | 3.9s/ep | saved
+   >> v2-no-skip               MCC  -0.34 | MCC@val-thr  62.32 (thr 0.000) | PR-AUC  65.55 | val MCC  55.25 | train    69.7s | epochs 17 (best 11, conv 11) | 4.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC   5.19 | MCC@val-thr  85.34 (thr 0.002) | PR-AUC  92.02 | val MCC  76.91 | train    16.7s | epochs 8 (best 2, conv 2) | 2.1s/ep | saved
+   >> LSTM                     MCC  -3.55 | MCC@val-thr  51.61 (thr 0.000) | PR-AUC  77.78 | val MCC  59.55 | train    29.2s | epochs 23 (best 17, conv 17) | 1.3s/ep | saved
+   >> CNN                      MCC   6.00 | MCC@val-thr  -0.70 (thr 0.004) | PR-AUC  83.79 | val MCC  52.69 | train    24.8s | epochs 17 (best 11, conv 11) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  59.64 | MCC@val-thr  80.58 (thr 0.000) | PR-AUC  92.57 | val MCC  70.65 | train    18.3s | epochs 11 (best 5, conv 5) | 1.7s/ep | saved
+   >> Random Forest            MCC   0.54 | MCC@val-thr -18.75 (thr 0.025) | PR-AUC  41.34 | val MCC  77.39 | train   132.6s | saved
+   >> Decision Tree            MCC  -4.60 | MCC@val-thr  56.39 (thr 0.000) | PR-AUC  66.05 | val MCC  51.63 | train    76.3s | saved
+   >> XGBoost                  MCC  -2.55 | MCC@val-thr  47.59 (thr 0.000) | PR-AUC  65.12 | val MCC  92.18 | train    21.6s | saved
+============================================================================
+A_BruteForce_s43 (unseen test family BruteForce, val family WebAttack, train ['DoS', 'DDoS', 'PortScan', 'Bot'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 353,206 [171240, 181966] | val 36,288 [34108, 2180] | test 108,487 [94652, 13835]
+   training rows: conflicting 0 | duplicates 465 removed -> 352,741 [170775, 181966] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -5.93 | MCC@val-thr  -1.97 (thr 0.910) | PR-AUC  21.58 | val MCC  60.27 | train    35.1s | epochs 7 (best 1, conv 1) | 5.0s/ep | saved
+     BiLSTM-only-v2: diverged at epoch 5, restored best weights, lr halved
+     BiLSTM-only-v2: diverged at epoch 6, restored best weights, lr halved
+   >> BiLSTM-only-v2           MCC  -6.20 | MCC@val-thr  21.42 (thr 0.011) | PR-AUC  34.41 | val MCC  69.76 | train    34.9s | epochs 12 (best 2, conv 2) | 2.9s/ep | saved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 6, restored best weights, lr halved
+   >> CNN-only-v2              MCC  -5.84 | MCC@val-thr   6.06 (thr 0.019) | PR-AUC  21.31 | val MCC  72.14 | train    39.0s | epochs 12 (best 4, conv 4) | 3.3s/ep | saved
+   >> v2-concat-fusion         MCC  -6.25 | MCC@val-thr  -6.60 (thr 0.019) | PR-AUC  24.42 | val MCC  72.71 | train    44.8s | epochs 9 (best 3, conv 3) | 5.0s/ep | saved
+   >> v2-no-attention          MCC  -6.31 | MCC@val-thr  -8.27 (thr 0.020) | PR-AUC  16.24 | val MCC  61.84 | train    31.3s | epochs 7 (best 1, conv 1) | 4.5s/ep | saved
+     v2-no-skip: diverged at epoch 9, restored best weights, lr halved
+     v2-no-skip: diverged at epoch 10, restored best weights, lr halved
+   >> v2-no-skip               MCC  -5.84 | MCC@val-thr  12.03 (thr 0.010) | PR-AUC  36.41 | val MCC  68.54 | train    77.5s | epochs 16 (best 7, conv 7) | 4.8s/ep | saved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 15, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 16, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v1   MCC  15.57 | MCC@val-thr  22.25 (thr 0.040) | PR-AUC  33.18 | val MCC  73.27 | train    53.0s | epochs 22 (best 14, conv 14) | 2.4s/ep | saved
+   >> LSTM                     MCC  -6.23 | MCC@val-thr  -8.26 (thr 0.001) | PR-AUC  18.27 | val MCC  65.79 | train    44.1s | epochs 30 (best 28, conv 28) | 1.5s/ep | saved
+     CNN: diverged at epoch 6, restored best weights, lr halved
+     CNN: diverged at epoch 7, restored best weights, lr halved
+   >> CNN                      MCC  -4.51 | MCC@val-thr   9.97 (thr 0.040) | PR-AUC  42.12 | val MCC  72.24 | train    22.2s | epochs 13 (best 5, conv 5) | 1.7s/ep | saved
+   >> LSTM-CNN                 MCC  -6.26 | MCC@val-thr  -7.09 (thr 0.005) | PR-AUC  16.96 | val MCC  70.65 | train    22.1s | epochs 11 (best 5, conv 5) | 2.0s/ep | saved
+   >> Random Forest            MCC  -6.14 | MCC@val-thr  39.51 (thr 0.055) | PR-AUC  30.94 | val MCC  62.10 | train   301.5s | saved
+   >> Decision Tree            MCC  10.91 | MCC@val-thr  12.13 (thr 0.290) | PR-AUC  17.76 | val MCC  54.68 | train   133.1s | saved
+   >> XGBoost                  MCC   5.91 | MCC@val-thr  21.20 (thr 0.055) | PR-AUC  39.99 | val MCC  80.82 | train    20.3s | saved
+============================================================================
+A_WebAttack_s43 (unseen test family WebAttack, val family Bot, train ['DoS', 'DDoS', 'PortScan', 'BruteForce'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 365,075 [171240, 193835] | val 36,074 [34108, 1966] | test 96,832 [94652, 2180]
+   training rows: conflicting 0 | duplicates 465 removed -> 364,610 [170775, 193835] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.17 | MCC@val-thr  14.16 (thr 0.000) | PR-AUC  23.59 | val MCC  17.58 | train    36.7s | epochs 7 (best 1, conv 1) | 5.2s/ep | saved
+   >> BiLSTM-only-v2           MCC  25.67 | MCC@val-thr  12.06 (thr 0.000) | PR-AUC  25.75 | val MCC  13.69 | train    21.1s | epochs 7 (best 1, conv 1) | 3.0s/ep | saved
+   >> CNN-only-v2              MCC  -2.43 | MCC@val-thr  10.53 (thr 0.000) | PR-AUC  24.92 | val MCC  14.83 | train    37.7s | epochs 11 (best 5, conv 2) | 3.4s/ep | saved
+   >> v2-concat-fusion         MCC  31.98 | MCC@val-thr  10.75 (thr 0.000) | PR-AUC  26.53 | val MCC  16.41 | train    41.1s | epochs 8 (best 2, conv 2) | 5.1s/ep | saved
+   >> v2-no-attention          MCC  57.38 | MCC@val-thr  11.49 (thr 0.000) | PR-AUC  68.13 | val MCC  17.63 | train    78.8s | epochs 17 (best 11, conv 6) | 4.6s/ep | saved
+   >> v2-no-skip               MCC  -1.00 | MCC@val-thr  10.39 (thr 0.000) | PR-AUC  24.35 | val MCC  13.82 | train    79.8s | epochs 16 (best 10, conv 2) | 5.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC   0.88 | MCC@val-thr   4.55 (thr 0.000) | PR-AUC  22.71 | val MCC   2.62 | train    30.2s | epochs 12 (best 6, conv 2) | 2.5s/ep | saved
+   >> LSTM                     MCC   3.97 | MCC@val-thr  11.82 (thr 0.000) | PR-AUC  18.10 | val MCC  17.30 | train    41.6s | epochs 27 (best 21, conv 1) | 1.5s/ep | saved
+   >> CNN                      MCC  14.91 | MCC@val-thr   1.36 (thr 0.000) | PR-AUC  25.24 | val MCC  -0.31 | train    26.7s | epochs 15 (best 9, conv 1) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  27.39 | MCC@val-thr   4.35 (thr 0.000) | PR-AUC  28.88 | val MCC   4.99 | train    34.9s | epochs 17 (best 11, conv 2) | 2.0s/ep | saved
+   >> Random Forest            MCC  -2.65 | MCC@val-thr  21.84 (thr 0.005) | PR-AUC  14.54 | val MCC   2.36 | train   306.1s | saved
+   >> Decision Tree            MCC   8.86 | MCC@val-thr   0.00 (thr 0.000) | PR-AUC   3.16 | val MCC   0.00 | train   358.0s | saved
+   >> XGBoost                  MCC  83.39 | MCC@val-thr  16.18 (thr 0.000) | PR-AUC  95.32 | val MCC  11.96 | train    20.4s | saved
+============================================================================
+A_Bot_s43 (unseen test family Bot, val family DoS, train ['DDoS', 'PortScan', 'BruteForce', 'WebAttack'] + benign | seed 43)
+   input (10, 56) | features/flow 55 | train 307,255 [171240, 136015] | val 94,108 [34108, 60000] | test 96,618 [94652, 1966]
+   training rows: conflicting 0 | duplicates 465 removed -> 306,790 [170775, 136015] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.53 | MCC@val-thr  -4.18 (thr 0.000) | PR-AUC   2.53 | val MCC  88.18 | train    84.7s | epochs 19 (best 13, conv 13) | 4.5s/ep | saved
+   >> BiLSTM-only-v2           MCC  -2.57 | MCC@val-thr  11.42 (thr 0.000) | PR-AUC   3.15 | val MCC  74.89 | train    20.5s | epochs 8 (best 2, conv 2) | 2.6s/ep | saved
+   >> CNN-only-v2              MCC  -2.53 | MCC@val-thr  -3.09 (thr 0.000) | PR-AUC   2.55 | val MCC  88.74 | train    20.2s | epochs 7 (best 1, conv 1) | 2.9s/ep | saved
+   >> v2-concat-fusion         MCC  -2.49 | MCC@val-thr  -3.03 (thr 0.000) | PR-AUC   2.27 | val MCC  88.41 | train    30.7s | epochs 7 (best 1, conv 1) | 4.4s/ep | saved
+   >> v2-no-attention          MCC  -2.53 | MCC@val-thr  -0.09 (thr 0.000) | PR-AUC   2.59 | val MCC  88.97 | train    27.6s | epochs 7 (best 1, conv 1) | 3.9s/ep | saved
+     v2-no-skip: diverged at epoch 7, restored best weights, lr halved
+   >> v2-no-skip               MCC  -2.54 | MCC@val-thr  -3.80 (thr 0.000) | PR-AUC   1.99 | val MCC  85.69 | train    56.7s | epochs 13 (best 4, conv 4) | 4.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -2.54 | MCC@val-thr   0.29 (thr 0.000) | PR-AUC   2.10 | val MCC  82.22 | train    16.9s | epochs 8 (best 2, conv 2) | 2.1s/ep | saved
+   >> LSTM                     MCC  -2.53 | MCC@val-thr  -4.93 (thr 0.000) | PR-AUC   1.50 | val MCC  81.29 | train    14.6s | epochs 11 (best 5, conv 5) | 1.3s/ep | saved
+   >> CNN                      MCC  -2.51 | MCC@val-thr  -3.59 (thr 0.000) | PR-AUC   1.90 | val MCC  74.79 | train    20.3s | epochs 13 (best 7, conv 7) | 1.6s/ep | saved
+   >> LSTM-CNN                 MCC  -2.48 | MCC@val-thr  -2.39 (thr 0.000) | PR-AUC   2.17 | val MCC  74.86 | train    12.3s | epochs 7 (best 1, conv 1) | 1.8s/ep | saved
+   >> Random Forest            MCC  -2.73 | MCC@val-thr  -0.22 (thr 0.004) | PR-AUC   2.34 | val MCC  74.62 | train    42.4s | saved
+   >> Decision Tree            MCC  -3.77 | MCC@val-thr  -3.77 (thr 0.180) | PR-AUC   1.63 | val MCC  27.37 | train    77.4s | saved
+   >> XGBoost                  MCC  -2.35 | MCC@val-thr  -3.55 (thr 0.001) | PR-AUC   1.66 | val MCC  90.67 | train    21.8s | saved
+============================================================================
+B_temporal_s43 (temporal: per day+family first 60% train, next val, last 30% test | seed 43)
+   input (10, 56) | features/flow 55 | train 298,822 [180240, 118582] | val 49,425 [29593, 19832] | test 149,734 [90167, 59567]
+   training rows: conflicting 0 | duplicates 492 removed -> 298,330 [179748, 118582] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  95.23 | MCC@val-thr  97.80 (thr 0.980) | PR-AUC  99.68 | val MCC  99.87 | train    52.6s | epochs 12 (best 6, conv 6) | 4.4s/ep | saved
+   >> BiLSTM-only-v2           MCC  97.43 | MCC@val-thr  97.60 (thr 0.960) | PR-AUC  99.74 | val MCC  99.81 | train    27.1s | epochs 11 (best 5, conv 5) | 2.5s/ep | saved
+   >> CNN-only-v2              MCC  95.07 | MCC@val-thr  97.43 (thr 0.990) | PR-AUC  99.67 | val MCC  99.83 | train    59.1s | epochs 21 (best 15, conv 13) | 2.8s/ep | saved
+   >> v2-concat-fusion         MCC  95.58 | MCC@val-thr  98.33 (thr 0.980) | PR-AUC  99.70 | val MCC  99.78 | train    63.0s | epochs 15 (best 9, conv 9) | 4.2s/ep | saved
+   >> v2-no-attention          MCC  98.23 | MCC@val-thr  98.32 (thr 0.820) | PR-AUC  99.73 | val MCC  99.01 | train    26.6s | epochs 7 (best 1, conv 1) | 3.8s/ep | saved
+   >> v2-no-skip               MCC  92.72 | MCC@val-thr  83.29 (thr 1.000) | PR-AUC  99.32 | val MCC  98.58 | train    37.0s | epochs 9 (best 3, conv 3) | 4.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  94.20 | MCC@val-thr  95.13 (thr 0.990) | PR-AUC  99.55 | val MCC  99.57 | train    24.8s | epochs 12 (best 6, conv 5) | 2.1s/ep | saved
+   >> LSTM                     MCC  95.47 | MCC@val-thr  95.91 (thr 0.620) | PR-AUC  99.73 | val MCC  96.49 | train    11.4s | epochs 9 (best 3, conv 3) | 1.3s/ep | saved
+   >> CNN                      MCC  95.00 | MCC@val-thr  87.68 (thr 0.997) | PR-AUC  99.53 | val MCC  99.38 | train    35.9s | epochs 24 (best 18, conv 9) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  92.93 | MCC@val-thr  95.13 (thr 0.994) | PR-AUC  99.30 | val MCC  99.51 | train    21.8s | epochs 13 (best 7, conv 6) | 1.7s/ep | saved
+   >> Random Forest            MCC  94.31 | MCC@val-thr  88.64 (thr 0.910) | PR-AUC  99.25 | val MCC  95.69 | train   222.1s | saved
+   >> Decision Tree            MCC  89.96 | MCC@val-thr  89.07 (thr 0.700) | PR-AUC  91.37 | val MCC  94.85 | train   245.5s | saved
+   >> XGBoost                  MCC  97.85 | MCC@val-thr  97.51 (thr 0.970) | PR-AUC  99.69 | val MCC  99.92 | train    17.5s | saved
+============================================================================
+A_DoS_s44 (unseen test family DoS, val family DDoS, train ['PortScan', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC   1.27 | MCC@val-thr  18.64 (thr 0.000) | PR-AUC  40.00 | val MCC  22.10 | train   109.7s | epochs 30 (best 25, conv 25) | 3.7s/ep | saved
+   >> BiLSTM-only-v2           MCC   0.91 | MCC@val-thr  21.65 (thr 0.000) | PR-AUC  40.86 | val MCC  27.20 | train    55.1s | epochs 26 (best 20, conv 20) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC -11.10 | MCC@val-thr  40.38 (thr 0.000) | PR-AUC  42.17 | val MCC  48.59 | train    27.2s | epochs 11 (best 5, conv 3) | 2.5s/ep | saved
+   >> v2-concat-fusion         MCC  -8.60 | MCC@val-thr  -3.34 (thr 0.000) | PR-AUC  39.00 | val MCC  33.12 | train   108.2s | epochs 30 (best 27, conv 18) | 3.6s/ep | saved
+   >> v2-no-attention          MCC  -0.81 | MCC@val-thr  15.94 (thr 0.000) | PR-AUC  43.54 | val MCC  22.25 | train    86.4s | epochs 26 (best 20, conv 20) | 3.3s/ep | saved
+   >> v2-no-skip               MCC  -6.76 | MCC@val-thr  29.87 (thr 0.000) | PR-AUC  47.43 | val MCC  36.30 | train    98.5s | epochs 28 (best 22, conv 22) | 3.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC -10.16 | MCC@val-thr -30.90 (thr 0.000) | PR-AUC  30.35 | val MCC  21.10 | train    24.7s | epochs 14 (best 8, conv 3) | 1.8s/ep | saved
+   >> LSTM                     MCC  -2.31 | MCC@val-thr -26.94 (thr 0.000) | PR-AUC  31.47 | val MCC   2.00 | train    32.3s | epochs 30 (best 29, conv 27) | 1.1s/ep | saved
+   >> CNN                      MCC  -6.88 | MCC@val-thr -14.29 (thr 0.001) | PR-AUC  28.73 | val MCC  45.82 | train     9.5s | epochs 7 (best 1, conv 1) | 1.4s/ep | saved
+   >> LSTM-CNN                 MCC -10.46 | MCC@val-thr -19.52 (thr 0.000) | PR-AUC  28.44 | val MCC  37.28 | train    17.4s | epochs 12 (best 6, conv 6) | 1.4s/ep | saved
+   >> Random Forest            MCC -10.70 | MCC@val-thr  18.63 (thr 0.070) | PR-AUC  66.31 | val MCC  76.33 | train    65.1s | saved
+   >> Decision Tree            MCC   0.33 | MCC@val-thr  11.45 (thr 1.000) | PR-AUC  42.97 | val MCC  61.64 | train    82.4s | saved
+   >> XGBoost                  MCC  -2.17 | MCC@val-thr  60.68 (thr 0.000) | PR-AUC  63.48 | val MCC  69.25 | train    14.9s | saved
+============================================================================
+A_DDoS_s44 (unseen test family DDoS, val family PortScan, train ['DoS', 'BruteForce', 'WebAttack', 'Bot'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 248,756 [170775, 77981] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  99.56 | MCC@val-thr  94.23 (thr 0.002) | PR-AUC  99.95 | val MCC  95.39 | train    50.9s | epochs 14 (best 8, conv 8) | 3.6s/ep | saved
+   >> BiLSTM-only-v2           MCC  95.29 | MCC@val-thr  98.02 (thr 0.003) | PR-AUC  99.92 | val MCC  98.37 | train    21.5s | epochs 10 (best 4, conv 4) | 2.1s/ep | saved
+   >> CNN-only-v2              MCC  98.89 | MCC@val-thr  97.32 (thr 0.003) | PR-AUC  99.93 | val MCC  98.25 | train    31.0s | epochs 13 (best 7, conv 5) | 2.4s/ep | saved
+   >> v2-concat-fusion         MCC  84.88 | MCC@val-thr  90.30 (thr 0.000) | PR-AUC  97.17 | val MCC  96.99 | train    46.8s | epochs 13 (best 7, conv 7) | 3.6s/ep | saved
+   >> v2-no-attention          MCC  94.76 | MCC@val-thr  91.62 (thr 0.002) | PR-AUC  99.83 | val MCC  93.07 | train    29.9s | epochs 9 (best 3, conv 3) | 3.3s/ep | saved
+   >> v2-no-skip               MCC  97.59 | MCC@val-thr  96.29 (thr 0.002) | PR-AUC  99.92 | val MCC  96.17 | train    59.9s | epochs 17 (best 11, conv 11) | 3.5s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  84.68 | MCC@val-thr  80.99 (thr 0.000) | PR-AUC  98.06 | val MCC  90.26 | train    31.4s | epochs 18 (best 12, conv 11) | 1.7s/ep | saved
+     LSTM: diverged at epoch 4, restored best weights, lr halved
+     LSTM: diverged at epoch 7, restored best weights, lr halved
+   >> LSTM                     MCC  73.91 | MCC@val-thr  75.03 (thr 0.440) | PR-AUC  97.43 | val MCC  98.74 | train    13.6s | epochs 13 (best 2, conv 2) | 1.0s/ep | saved
+     CNN: diverged at epoch 6, restored best weights, lr halved
+     CNN: diverged at epoch 9, restored best weights, lr halved
+   >> CNN                      MCC  72.15 | MCC@val-thr  90.25 (thr 0.003) | PR-AUC  98.11 | val MCC  92.66 | train    18.7s | epochs 15 (best 4, conv 4) | 1.2s/ep | saved
+     LSTM-CNN: diverged at epoch 2, restored best weights, lr halved
+     LSTM-CNN: diverged at epoch 4, restored best weights, lr halved
+   >> LSTM-CNN                 MCC  87.50 | MCC@val-thr  85.84 (thr 0.010) | PR-AUC  98.46 | val MCC  90.41 | train    14.4s | epochs 10 (best 1, conv 1) | 1.4s/ep | saved
+   >> Random Forest            MCC  61.04 | MCC@val-thr  90.87 (thr 0.050) | PR-AUC  98.59 | val MCC  48.61 | train   102.0s | saved
+   >> Decision Tree            MCC  28.70 | MCC@val-thr   8.65 (thr 0.020) | PR-AUC  69.94 | val MCC  90.77 | train    61.7s | saved
+   >> XGBoost                  MCC  46.75 | MCC@val-thr  83.29 (thr 0.000) | PR-AUC  98.13 | val MCC  90.93 | train    15.3s | saved
+============================================================================
+A_PortScan_s44 (unseen test family PortScan, val family BruteForce, train ['DoS', 'DDoS', 'WebAttack', 'Bot'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 295,386 [171240, 124146] | val 47,943 [34108, 13835] | test 154,652 [94652, 60000]
+   training rows: conflicting 0 | duplicates 465 removed -> 294,921 [170775, 124146] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -0.37 | MCC@val-thr  78.20 (thr 0.000) | PR-AUC  85.17 | val MCC  66.94 | train    38.1s | epochs 9 (best 3, conv 3) | 4.2s/ep | saved
+   >> BiLSTM-only-v2           MCC  -1.20 | MCC@val-thr  87.11 (thr 0.000) | PR-AUC  74.11 | val MCC  82.23 | train    24.6s | epochs 10 (best 4, conv 4) | 2.5s/ep | saved
+   >> CNN-only-v2              MCC   1.78 | MCC@val-thr  76.38 (thr 0.000) | PR-AUC  77.81 | val MCC  71.09 | train    38.1s | epochs 14 (best 8, conv 8) | 2.7s/ep | saved
+   >> v2-concat-fusion         MCC  -1.15 | MCC@val-thr  83.61 (thr 0.000) | PR-AUC  92.82 | val MCC  64.67 | train    54.5s | epochs 13 (best 7, conv 4) | 4.2s/ep | saved
+   >> v2-no-attention          MCC   0.70 | MCC@val-thr  70.08 (thr 0.001) | PR-AUC  72.18 | val MCC  84.01 | train    41.8s | epochs 11 (best 5, conv 5) | 3.8s/ep | saved
+   >> v2-no-skip               MCC  -0.61 | MCC@val-thr  82.22 (thr 0.000) | PR-AUC  82.02 | val MCC  63.17 | train    53.2s | epochs 13 (best 7, conv 7) | 4.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC   3.29 | MCC@val-thr  71.56 (thr 0.000) | PR-AUC  93.15 | val MCC  63.59 | train    16.5s | epochs 8 (best 2, conv 2) | 2.1s/ep | saved
+   >> LSTM                     MCC  -1.74 | MCC@val-thr  84.26 (thr 0.000) | PR-AUC  85.51 | val MCC  72.83 | train    17.6s | epochs 14 (best 8, conv 8) | 1.3s/ep | saved
+   >> CNN                      MCC  61.18 | MCC@val-thr  88.97 (thr 0.001) | PR-AUC  96.03 | val MCC  67.91 | train    20.1s | epochs 14 (best 8, conv 8) | 1.4s/ep | saved
+   >> LSTM-CNN                 MCC  -1.45 | MCC@val-thr  -8.07 (thr 0.029) | PR-AUC  32.85 | val MCC  51.30 | train    13.8s | epochs 8 (best 2, conv 2) | 1.7s/ep | saved
+   >> Random Forest            MCC   0.73 | MCC@val-thr -13.79 (thr 0.020) | PR-AUC  44.27 | val MCC  78.34 | train   129.9s | saved
+   >> Decision Tree            MCC  -5.20 | MCC@val-thr  56.26 (thr 0.000) | PR-AUC  65.76 | val MCC  51.64 | train    75.9s | saved
+   >> XGBoost                  MCC  -2.13 | MCC@val-thr  47.60 (thr 0.000) | PR-AUC  67.67 | val MCC  91.90 | train    21.6s | saved
+============================================================================
+A_BruteForce_s44 (unseen test family BruteForce, val family WebAttack, train ['DoS', 'DDoS', 'PortScan', 'Bot'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 353,206 [171240, 181966] | val 36,288 [34108, 2180] | test 108,487 [94652, 13835]
+   training rows: conflicting 0 | duplicates 465 removed -> 352,741 [170775, 181966] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -5.46 | MCC@val-thr  -6.67 (thr 0.003) | PR-AUC  20.15 | val MCC  50.59 | train    69.8s | epochs 14 (best 8, conv 8) | 5.0s/ep | saved
+   >> BiLSTM-only-v2           MCC  -6.31 | MCC@val-thr  16.98 (thr 0.003) | PR-AUC  24.61 | val MCC  49.53 | train    20.5s | epochs 7 (best 1, conv 1) | 2.9s/ep | saved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 7, restored best weights, lr halved
+   >> CNN-only-v2              MCC  -5.79 | MCC@val-thr   7.56 (thr 0.018) | PR-AUC  28.84 | val MCC  73.12 | train    42.3s | epochs 13 (best 3, conv 3) | 3.3s/ep | saved
+   >> v2-concat-fusion         MCC  -5.74 | MCC@val-thr   5.63 (thr 0.004) | PR-AUC  34.20 | val MCC  74.98 | train    60.0s | epochs 12 (best 6, conv 6) | 5.0s/ep | saved
+   >> v2-no-attention          MCC  -6.18 | MCC@val-thr -11.46 (thr 0.000) | PR-AUC  17.17 | val MCC  48.83 | train    62.3s | epochs 14 (best 8, conv 8) | 4.4s/ep | saved
+   >> v2-no-skip               MCC  -7.21 | MCC@val-thr   6.59 (thr 0.001) | PR-AUC  23.52 | val MCC  59.66 | train    48.0s | epochs 10 (best 4, conv 4) | 4.8s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -0.55 | MCC@val-thr  40.97 (thr 0.006) | PR-AUC  37.36 | val MCC  53.33 | train    29.2s | epochs 12 (best 6, conv 6) | 2.4s/ep | saved
+   >> LSTM                     MCC  -5.74 | MCC@val-thr  12.06 (thr 0.000) | PR-AUC  21.75 | val MCC  46.67 | train    17.6s | epochs 12 (best 6, conv 6) | 1.5s/ep | saved
+   >> CNN                      MCC  -0.53 | MCC@val-thr  39.81 (thr 0.006) | PR-AUC  33.52 | val MCC  70.20 | train    20.5s | epochs 12 (best 6, conv 6) | 1.7s/ep | saved
+     LSTM-CNN: diverged at epoch 14, restored best weights, lr halved
+     LSTM-CNN: diverged at epoch 15, restored best weights, lr halved
+   >> LSTM-CNN                 MCC  -5.07 | MCC@val-thr  -5.07 (thr 0.490) | PR-AUC  26.84 | val MCC  79.96 | train    42.0s | epochs 21 (best 13, conv 13) | 2.0s/ep | saved
+   >> Random Forest            MCC  -6.09 | MCC@val-thr  35.87 (thr 0.025) | PR-AUC  30.45 | val MCC  53.59 | train   306.6s | saved
+   >> Decision Tree            MCC   9.93 | MCC@val-thr  11.15 (thr 0.290) | PR-AUC  17.33 | val MCC  54.68 | train   132.2s | saved
+   >> XGBoost                  MCC   0.13 | MCC@val-thr   8.92 (thr 0.070) | PR-AUC  37.99 | val MCC  83.88 | train    20.3s | saved
+============================================================================
+A_WebAttack_s44 (unseen test family WebAttack, val family Bot, train ['DoS', 'DDoS', 'PortScan', 'BruteForce'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 365,075 [171240, 193835] | val 36,074 [34108, 1966] | test 96,832 [94652, 2180]
+   training rows: conflicting 0 | duplicates 465 removed -> 364,610 [170775, 193835] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -1.60 | MCC@val-thr  12.21 (thr 0.000) | PR-AUC  23.90 | val MCC  17.28 | train    68.0s | epochs 13 (best 7, conv 2) | 5.2s/ep | saved
+   >> BiLSTM-only-v2           MCC   2.59 | MCC@val-thr  20.43 (thr 0.000) | PR-AUC  25.67 | val MCC  16.27 | train    39.4s | epochs 13 (best 7, conv 1) | 3.0s/ep | saved
+   >> CNN-only-v2              MCC  -1.51 | MCC@val-thr  13.30 (thr 0.000) | PR-AUC  13.15 | val MCC  18.58 | train    41.2s | epochs 12 (best 6, conv 2) | 3.4s/ep | saved
+   >> v2-concat-fusion         MCC  19.40 | MCC@val-thr  13.59 (thr 0.000) | PR-AUC  25.64 | val MCC  19.86 | train    41.5s | epochs 8 (best 2, conv 2) | 5.2s/ep | saved
+   >> v2-no-attention          MCC  -1.38 | MCC@val-thr  14.21 (thr 0.000) | PR-AUC  23.28 | val MCC  21.49 | train    55.9s | epochs 12 (best 6, conv 2) | 4.7s/ep | saved
+   >> v2-no-skip               MCC   1.02 | MCC@val-thr   2.37 (thr 0.000) | PR-AUC  25.00 | val MCC   3.27 | train    60.5s | epochs 12 (best 6, conv 1) | 5.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  55.86 | MCC@val-thr   0.98 (thr 0.000) | PR-AUC  26.55 | val MCC   0.15 | train    20.1s | epochs 8 (best 2, conv 2) | 2.5s/ep | saved
+   >> LSTM                     MCC   2.22 | MCC@val-thr  11.61 (thr 0.000) | PR-AUC  22.00 | val MCC   4.17 | train    21.4s | epochs 14 (best 8, conv 1) | 1.5s/ep | saved
+   >> CNN                      MCC  64.22 | MCC@val-thr   3.91 (thr 0.000) | PR-AUC  57.22 | val MCC   2.84 | train    14.2s | epochs 8 (best 2, conv 2) | 1.8s/ep | saved
+   >> LSTM-CNN                 MCC  -1.43 | MCC@val-thr   4.17 (thr 0.000) | PR-AUC  22.75 | val MCC   6.00 | train    28.8s | epochs 14 (best 8, conv 2) | 2.1s/ep | saved
+   >> Random Forest            MCC  -2.64 | MCC@val-thr  21.65 (thr 0.005) | PR-AUC  13.26 | val MCC   3.06 | train   300.7s | saved
+   >> Decision Tree            MCC   8.89 | MCC@val-thr   0.00 (thr 0.000) | PR-AUC   3.49 | val MCC   0.00 | train   355.4s | saved
+   >> XGBoost                  MCC  92.16 | MCC@val-thr  14.87 (thr 0.000) | PR-AUC  96.26 | val MCC   6.80 | train    20.4s | saved
+============================================================================
+A_Bot_s44 (unseen test family Bot, val family DoS, train ['DDoS', 'PortScan', 'BruteForce', 'WebAttack'] + benign | seed 44)
+   input (10, 56) | features/flow 55 | train 307,255 [171240, 136015] | val 94,108 [34108, 60000] | test 96,618 [94652, 1966]
+   training rows: conflicting 0 | duplicates 465 removed -> 306,790 [170775, 136015] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.48 | MCC@val-thr  -1.60 (thr 0.000) | PR-AUC   2.36 | val MCC  86.45 | train    31.1s | epochs 7 (best 1, conv 1) | 4.4s/ep | saved
+   >> BiLSTM-only-v2           MCC  -2.52 | MCC@val-thr  -3.55 (thr 0.000) | PR-AUC   3.60 | val MCC  87.52 | train    28.4s | epochs 11 (best 5, conv 5) | 2.6s/ep | saved
+     CNN-only-v2: diverged at epoch 4, restored best weights, lr halved
+     CNN-only-v2: diverged at epoch 5, restored best weights, lr halved
+   >> CNN-only-v2              MCC  -2.55 | MCC@val-thr  -1.81 (thr 0.000) | PR-AUC   2.11 | val MCC  80.65 | train    32.0s | epochs 11 (best 1, conv 1) | 2.9s/ep | saved
+   >> v2-concat-fusion         MCC  -2.45 | MCC@val-thr  -3.29 (thr 0.000) | PR-AUC   3.98 | val MCC  77.31 | train    96.5s | epochs 22 (best 16, conv 16) | 4.4s/ep | saved
+   >> v2-no-attention          MCC  -2.48 | MCC@val-thr  -0.91 (thr 0.000) | PR-AUC   2.73 | val MCC  79.44 | train    63.8s | epochs 16 (best 10, conv 10) | 4.0s/ep | saved
+     v2-no-skip: diverged at epoch 6, restored best weights, lr halved
+     v2-no-skip: diverged at epoch 10, restored best weights, lr halved
+   >> v2-no-skip               MCC  -2.55 | MCC@val-thr  -4.99 (thr 0.000) | PR-AUC   2.58 | val MCC  85.59 | train    69.5s | epochs 16 (best 5, conv 5) | 4.3s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -2.85 | MCC@val-thr  -4.27 (thr 0.000) | PR-AUC   1.44 | val MCC  81.16 | train    31.9s | epochs 15 (best 9, conv 9) | 2.1s/ep | saved
+   >> LSTM                     MCC  -1.81 | MCC@val-thr   7.79 (thr 0.000) | PR-AUC   2.42 | val MCC  77.89 | train    32.8s | epochs 25 (best 19, conv 19) | 1.3s/ep | saved
+   >> CNN                      MCC  -2.50 | MCC@val-thr  -3.22 (thr 0.000) | PR-AUC   1.46 | val MCC  84.52 | train    13.9s | epochs 9 (best 3, conv 3) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  -1.91 | MCC@val-thr  -3.37 (thr 0.000) | PR-AUC   2.29 | val MCC  80.19 | train    19.4s | epochs 11 (best 5, conv 5) | 1.8s/ep | saved
+   >> Random Forest            MCC  -2.54 | MCC@val-thr  -0.48 (thr 0.002) | PR-AUC   2.35 | val MCC  75.69 | train    42.6s | saved
+   >> Decision Tree            MCC  -3.77 | MCC@val-thr  -3.77 (thr 0.180) | PR-AUC   1.63 | val MCC  27.46 | train    77.0s | saved
+   >> XGBoost                  MCC  -2.23 | MCC@val-thr  -3.61 (thr 0.000) | PR-AUC   1.62 | val MCC  90.22 | train    21.7s | saved
+============================================================================
+B_temporal_s44 (temporal: per day+family first 60% train, next val, last 30% test | seed 44)
+   input (10, 56) | features/flow 55 | train 298,822 [180240, 118582] | val 49,425 [29593, 19832] | test 149,734 [90167, 59567]
+   training rows: conflicting 0 | duplicates 492 removed -> 298,330 [179748, 118582] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  95.28 | MCC@val-thr  97.97 (thr 0.990) | PR-AUC  99.74 | val MCC  99.81 | train    60.4s | epochs 14 (best 8, conv 4) | 4.3s/ep | saved
+   >> BiLSTM-only-v2           MCC  97.94 | MCC@val-thr  97.85 (thr 0.980) | PR-AUC  99.72 | val MCC  99.91 | train    60.0s | epochs 24 (best 18, conv 18) | 2.5s/ep | saved
+   >> CNN-only-v2              MCC  98.30 | MCC@val-thr  98.27 (thr 0.750) | PR-AUC  99.69 | val MCC  99.89 | train    72.6s | epochs 26 (best 20, conv 15) | 2.8s/ep | saved
+   >> v2-concat-fusion         MCC  97.58 | MCC@val-thr  98.00 (thr 0.990) | PR-AUC  99.70 | val MCC  99.91 | train   126.7s | epochs 30 (best 27, conv 15) | 4.2s/ep | saved
+   >> v2-no-attention          MCC  97.04 | MCC@val-thr  97.73 (thr 0.990) | PR-AUC  99.61 | val MCC  99.95 | train   114.4s | epochs 30 (best 30, conv 25) | 3.8s/ep | saved
+   >> v2-no-skip               MCC  97.67 | MCC@val-thr  97.35 (thr 0.970) | PR-AUC  99.61 | val MCC  99.86 | train   123.5s | epochs 30 (best 30, conv 25) | 4.1s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  96.04 | MCC@val-thr  97.98 (thr 0.850) | PR-AUC  99.71 | val MCC  99.76 | train    29.5s | epochs 14 (best 8, conv 8) | 2.1s/ep | saved
+   >> LSTM                     MCC  93.53 | MCC@val-thr  85.41 (thr 0.999) | PR-AUC  99.37 | val MCC  98.74 | train    30.4s | epochs 24 (best 18, conv 14) | 1.3s/ep | saved
+   >> CNN                      MCC  94.37 | MCC@val-thr  86.38 (thr 0.999) | PR-AUC  99.63 | val MCC  99.49 | train    29.7s | epochs 20 (best 14, conv 9) | 1.5s/ep | saved
+   >> LSTM-CNN                 MCC  95.14 | MCC@val-thr  95.78 (thr 0.997) | PR-AUC  99.59 | val MCC  99.69 | train    39.0s | epochs 23 (best 17, conv 17) | 1.7s/ep | saved
+   >> Random Forest            MCC  94.33 | MCC@val-thr  90.45 (thr 0.880) | PR-AUC  99.36 | val MCC  97.43 | train   225.4s | saved
+   >> Decision Tree            MCC  89.80 | MCC@val-thr  88.87 (thr 0.700) | PR-AUC  91.18 | val MCC  94.83 | train   244.5s | saved
+   >> XGBoost                  MCC  97.48 | MCC@val-thr  97.42 (thr 0.960) | PR-AUC  99.71 | val MCC  99.92 | train    17.5s | saved
+============================================================================
+A_DoS_noctx (unseen test family DoS, val family DDoS, train ['PortScan', 'BruteForce', 'WebAttack', 'Bot'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 17,458 | duplicates 77,549 removed -> 171,618 [158015, 13603] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -1.25 | MCC@val-thr  46.17 (thr 0.000) | PR-AUC  52.23 | val MCC  51.92 | train    26.7s | epochs 11 (best 5, conv 5) | 2.4s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC   9.00 | MCC@val-thr  31.73 (thr 0.000) | PR-AUC  47.13 | val MCC  32.93 | train    15.5s | epochs 13 (best 7, conv 7) | 1.2s/ep | saved
+   >> CNN                      MCC   7.19 | MCC@val-thr   7.64 (thr 0.910) | PR-AUC  54.49 | val MCC  44.54 | train    12.7s | epochs 14 (best 8, conv 8) | 0.9s/ep | saved
+   >> Random Forest            MCC   6.84 | MCC@val-thr  59.99 (thr 0.005) | PR-AUC  69.58 | val MCC  61.18 | train    16.3s | saved
+   >> XGBoost                  MCC   8.33 | MCC@val-thr  56.67 (thr 0.000) | PR-AUC  73.35 | val MCC  67.58 | train     1.7s | saved
+============================================================================
+A_DDoS_noctx (unseen test family DDoS, val family PortScan, train ['DoS', 'BruteForce', 'WebAttack', 'Bot'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 249,221 [171240, 77981] | val 94,108 [34108, 60000] | test 154,652 [94652, 60000]
+   training rows: conflicting 59 | duplicates 31,976 removed -> 217,235 [158064, 59171] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  24.09 | MCC@val-thr  26.69 (thr 0.032) | PR-AUC  67.70 | val MCC  86.92 | train    42.7s | epochs 14 (best 8, conv 8) | 3.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  66.40 | MCC@val-thr  63.67 (thr 0.230) | PR-AUC  91.61 | val MCC  90.30 | train    10.8s | epochs 7 (best 1, conv 1) | 1.5s/ep | saved
+   >> CNN                      MCC  68.44 | MCC@val-thr  50.60 (thr 0.035) | PR-AUC  83.36 | val MCC  86.67 | train    10.3s | epochs 9 (best 3, conv 1) | 1.1s/ep | saved
+   >> Random Forest            MCC  67.82 | MCC@val-thr  68.72 (thr 0.004) | PR-AUC  95.01 | val MCC  76.96 | train     9.2s | saved
+   >> XGBoost                  MCC  23.59 | MCC@val-thr  50.81 (thr 0.001) | PR-AUC  86.60 | val MCC  89.51 | train     2.1s | saved
+============================================================================
+A_PortScan_noctx (unseen test family PortScan, val family BruteForce, train ['DoS', 'DDoS', 'WebAttack', 'Bot'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 295,386 [171240, 124146] | val 47,943 [34108, 13835] | test 154,652 [94652, 60000]
+   training rows: conflicting 59 | duplicates 27,294 removed -> 268,082 [158066, 110016] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -4.80 | MCC@val-thr  72.12 (thr 0.027) | PR-AUC  66.75 | val MCC  64.30 | train    28.2s | epochs 7 (best 1, conv 1) | 4.0s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -2.10 | MCC@val-thr  38.40 (thr 0.017) | PR-AUC  65.51 | val MCC  66.39 | train    14.7s | epochs 8 (best 2, conv 2) | 1.8s/ep | saved
+   >> CNN                      MCC   0.88 | MCC@val-thr  65.23 (thr 0.000) | PR-AUC  61.27 | val MCC  53.93 | train    23.4s | epochs 17 (best 11, conv 11) | 1.4s/ep | saved
+   >> Random Forest            MCC  -0.60 | MCC@val-thr  56.08 (thr 0.005) | PR-AUC  58.22 | val MCC  79.04 | train    39.1s | saved
+   >> XGBoost                  MCC  -4.76 | MCC@val-thr  76.67 (thr 0.000) | PR-AUC  72.38 | val MCC  71.26 | train     2.4s | saved
+============================================================================
+A_BruteForce_noctx (unseen test family BruteForce, val family WebAttack, train ['DoS', 'DDoS', 'PortScan', 'Bot'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 353,206 [171240, 181966] | val 36,288 [34108, 2180] | test 108,487 [94652, 13835]
+   training rows: conflicting 17,487 | duplicates 86,393 removed -> 266,753 [158009, 108744] (validation/test untouched)
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 12, restored best weights, lr halved
+     Parallel-DBLSTM-CNN-v2: diverged at epoch 13, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v2   MCC  -6.08 | MCC@val-thr  -6.11 (thr 0.470) | PR-AUC  19.69 | val MCC  65.06 | train    69.5s | epochs 19 (best 11, conv 11) | 3.7s/ep | saved
+     Parallel-DBLSTM-CNN-v1: diverged at epoch 13, restored best weights, lr halved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -5.96 | MCC@val-thr  -5.95 (thr 0.510) | PR-AUC  14.82 | val MCC  66.62 | train    49.7s | epochs 27 (best 21, conv 21) | 1.8s/ep | saved
+     CNN: diverged at epoch 9, restored best weights, lr halved
+     CNN: diverged at epoch 10, restored best weights, lr halved
+   >> CNN                      MCC  -6.06 | MCC@val-thr  -5.83 (thr 0.660) | PR-AUC  17.85 | val MCC  66.89 | train    38.4s | epochs 29 (best 23, conv 15) | 1.3s/ep | saved
+   >> Random Forest            MCC  -3.64 | MCC@val-thr  -8.51 (thr 0.140) | PR-AUC  25.24 | val MCC  64.58 | train    38.3s | saved
+   >> XGBoost                  MCC  -5.43 | MCC@val-thr  -3.91 (thr 0.630) | PR-AUC  25.30 | val MCC  74.29 | train     1.9s | saved
+============================================================================
+A_WebAttack_noctx (unseen test family WebAttack, val family Bot, train ['DoS', 'DDoS', 'PortScan', 'BruteForce'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 365,075 [171240, 193835] | val 36,074 [34108, 1966] | test 96,832 [94652, 2180]
+   training rows: conflicting 17,457 | duplicates 90,543 removed -> 274,476 [158013, 116463] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.59 | MCC@val-thr  15.78 (thr 0.000) | PR-AUC   8.31 | val MCC  20.91 | train    37.5s | epochs 10 (best 4, conv 2) | 3.8s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  52.47 | MCC@val-thr  17.32 (thr 0.000) | PR-AUC  20.13 | val MCC  24.55 | train    37.2s | epochs 20 (best 14, conv 7) | 1.9s/ep | saved
+   >> CNN                      MCC  -2.26 | MCC@val-thr  23.83 (thr 0.001) | PR-AUC   7.04 | val MCC  18.61 | train    15.1s | epochs 11 (best 5, conv 3) | 1.4s/ep | saved
+   >> Random Forest            MCC   0.19 | MCC@val-thr  14.18 (thr 0.001) | PR-AUC  14.04 | val MCC  21.25 | train    25.3s | saved
+   >> XGBoost                  MCC  42.69 | MCC@val-thr  20.45 (thr 0.000) | PR-AUC  38.23 | val MCC  31.73 | train     2.4s | saved
+============================================================================
+A_Bot_noctx (unseen test family Bot, val family DoS, train ['DDoS', 'PortScan', 'BruteForce', 'WebAttack'] + benign | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 307,255 [171240, 136015] | val 94,108 [34108, 60000] | test 96,618 [94652, 1966]
+   training rows: conflicting 17,428 | duplicates 77,024 removed -> 230,181 [158018, 72163] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  -2.56 | MCC@val-thr  13.48 (thr 0.000) | PR-AUC   5.40 | val MCC  60.50 | train    28.9s | epochs 9 (best 3, conv 3) | 3.2s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  -3.02 | MCC@val-thr  12.93 (thr 0.000) | PR-AUC   4.22 | val MCC  46.50 | train    37.5s | epochs 23 (best 17, conv 17) | 1.6s/ep | saved
+   >> CNN                      MCC  -2.56 | MCC@val-thr  -5.15 (thr 0.018) | PR-AUC   3.00 | val MCC  53.97 | train     9.5s | epochs 8 (best 2, conv 2) | 1.2s/ep | saved
+   >> Random Forest            MCC  -1.89 | MCC@val-thr  -3.43 (thr 0.010) | PR-AUC   3.03 | val MCC  65.70 | train    27.8s | saved
+   >> XGBoost                  MCC  -2.58 | MCC@val-thr  15.70 (thr 0.000) | PR-AUC   5.37 | val MCC  85.25 | train     1.3s | saved
+============================================================================
+B_temporal_noctx (temporal: per day+family first 60% train, next val, last 30% test | NO host context (target flow only))
+   input (1, 53) | features/flow 52 | train 298,822 [180240, 118582] | val 49,425 [29593, 19832] | test 149,734 [90167, 59567]
+   training rows: conflicting 13,058 | duplicates 59,518 removed -> 239,242 [166142, 73100] (validation/test untouched)
+   >> Parallel-DBLSTM-CNN-v2   MCC  84.15 | MCC@val-thr  87.30 (thr 0.430) | PR-AUC  96.93 | val MCC  89.51 | train    68.4s | epochs 21 (best 15, conv 15) | 3.3s/ep | saved
+   >> Parallel-DBLSTM-CNN-v1   MCC  82.62 | MCC@val-thr  87.81 (thr 0.110) | PR-AUC  96.33 | val MCC  90.59 | train    19.7s | epochs 12 (best 6, conv 3) | 1.6s/ep | saved
+   >> CNN                      MCC  81.58 | MCC@val-thr  85.42 (thr 0.120) | PR-AUC  96.85 | val MCC  89.66 | train    22.9s | epochs 19 (best 13, conv 4) | 1.2s/ep | saved
+   >> Random Forest            MCC  93.24 | MCC@val-thr  93.24 (thr 0.500) | PR-AUC  98.90 | val MCC  97.03 | train    32.7s | saved
+   >> XGBoost                  MCC  94.11 | MCC@val-thr  95.46 (thr 0.770) | PR-AUC  99.50 | val MCC  99.63 | train     2.0s | saved
+============================================================================
+DESIGN A summary (mean over the families of the seed-averaged score)
+                        mcc_mean  vt_mcc_mean  vt_f1_mean  vt_recall_mean  vt_fpr_mean  pr_auc_mean  roc_auc_mean  train_time_s_mean  mean_epoch_time_s_mean  epochs_to_converge_mean
+model                                                                                                                                                                                
+BiLSTM-only-v2            16.385       36.244      45.498          74.027       33.077       46.272        82.212             34.192                   2.547                    6.611
+CNN                       24.546       22.221      31.291          46.845       25.749       52.432        75.696             18.975                   1.524                    5.389
+CNN-only-v2               15.139       34.714      43.430          68.780       31.883       46.033        81.273             35.907                   2.868                    4.889
+Decision Tree              6.305       13.774      21.473          39.463       28.533       33.448        54.733            131.583                     NaN                      NaN
+LSTM                      14.368       28.072      39.415          62.766       31.079       43.466        76.061             25.532                   1.286                   11.500
+LSTM-CNN                  18.657       21.258      30.495          46.177       23.890       42.782        72.059             21.245                   1.733                    4.111
+Parallel-DBLSTM-CNN-v1    16.670       23.296      37.524          57.055       34.346       44.925        73.335             30.040                   2.116                    7.500
+Parallel-DBLSTM-CNN-v2    14.392       29.974      40.013          62.316       30.211       46.857        80.798             55.750                   4.375                    6.167
+Random Forest              6.846       24.871      31.509          51.088       17.134       42.402        79.091            157.747                     NaN                      NaN
+XGBoost                   19.656       32.744      39.509          56.916       20.401       60.707        83.426             18.839                     NaN                      NaN
+v2-concat-fusion          23.713       35.123      44.749          68.052       31.294       51.493        82.765             54.166                   4.331                    6.056
+v2-no-attention           20.137       33.736      43.311          67.529       30.487       49.695        80.929             49.447                   3.928                    5.278
+v2-no-skip                17.446       35.950      44.085          67.945       32.154       48.608        83.709             70.627                   4.237                    9.389
+
+MCC at validation threshold, per family (seed-averaged):
+model         BiLSTM-only-v2    CNN  CNN-only-v2  Decision Tree   LSTM  LSTM-CNN  Parallel-DBLSTM-CNN-v1  Parallel-DBLSTM-CNN-v2  Random Forest  XGBoost  v2-concat-fusion  v2-no-attention  v2-no-skip
+base                                                                                                                                                                                                   
+A_Bot                   2.67  -3.99        -0.40          -3.78  -0.51     -3.21                   -2.41                   -3.68          -0.29    -3.59             -3.65            -2.13       -4.23
+A_BruteForce           11.13  24.39         3.08          11.81   0.52      7.50                   22.59                   -0.03          37.89    11.95             14.28            -4.55        4.70
+A_DDoS                 88.87  89.55        89.22           8.30  79.62     83.70                   83.81                   92.26          89.11    77.17             92.42            91.11       92.75
+A_DoS                  17.06  -9.41        25.64           9.97  13.17     -8.34                  -35.02                    9.47          16.74    47.89             14.55            23.45       43.65
+A_PortScan             84.86  29.49        80.39          56.34  64.23     41.92                   68.17                   70.87         -15.97    47.14             83.21            81.94       73.93
+A_WebAttack            12.88   3.30        10.35           0.00  11.40      5.97                    2.63                   10.96          21.75    15.91              9.94            12.59        4.89
+============================================================================
+DESIGN B summary (mean / std over seeds)
+                        mcc_mean  vt_mcc_mean  vt_f1_mean  vt_recall_mean  vt_fpr_mean  pr_auc_mean  roc_auc_mean  train_time_s_mean  mean_epoch_time_s_mean  epochs_to_converge_mean  mcc_std  vt_mcc_std
+model                                                                                                                                                                                                     
+Parallel-DBLSTM-CNN-v2    95.087       97.710      98.598          97.417        0.124       99.740        99.781             65.449                   4.362                    5.333    0.289       0.316
+BiLSTM-only-v2            96.798       97.461      98.445          97.217        0.190       99.741        99.791             37.393                   2.491                    9.000    1.561       0.473
+CNN-only-v2               95.578       97.133      98.235          96.778        0.165       99.567        99.638             55.110                   2.803                   10.333    2.505       1.313
+v2-concat-fusion          96.205       97.713      98.603          97.607        0.244       99.723        99.764             88.815                   4.228                    9.333    1.196       0.804
+v2-no-attention           97.598       98.101      98.839          97.829        0.084       99.676        99.723             85.402                   3.816                   18.000    0.598       0.325
+v2-no-skip                96.197       93.044      95.242          91.383        0.039       99.545        99.586             94.539                   4.110                   15.333    3.026       8.463
+Parallel-DBLSTM-CNN-v1    94.751       95.689      97.309          95.097        0.223       99.583        99.650             29.167                   2.082                    6.333    1.121       2.067
+LSTM                      94.116       91.286      94.316          90.665        0.905       99.457        99.598             19.004                   1.267                    6.333    1.179       5.362
+CNN                       94.597       89.813      93.194          87.555        0.124       99.543        99.579             34.449                   1.497                   12.000    0.351       4.869
+LSTM-CNN                  93.827       95.071      96.915          94.277        0.183       99.446        99.540             26.073                   1.703                    9.000    1.162       0.739
+Random Forest             94.311       89.466      93.085          87.432        0.276       99.296        99.494            226.141                     NaN                      NaN    0.018       0.916
+Decision Tree             89.893       89.176      93.512          94.307        4.885       91.298        95.777            242.651                     NaN                      NaN    0.080       0.373
+XGBoost                   97.643       97.518      98.474          97.055        0.042       99.700        99.728             17.321                     NaN                      NaN    0.188       0.102
+
+Ranking by VALIDATION MCC (pick the proposed model from this, not from test):
+                        val_mcc_vt  val_mcc_05  val_pr_auc
+model                                                     
+XGBoost                      75.34       22.87       79.48
+CNN-only-v2                  68.04       35.85       70.08
+v2-concat-fusion             67.43       28.73       68.07
+Parallel-DBLSTM-CNN-v2       66.26       35.38       69.77
+v2-no-skip                   66.22       32.34       69.07
+v2-no-attention              65.62       31.52       68.28
+BiLSTM-only-v2               65.44       32.89       68.19
+LSTM-CNN                     65.11       31.26       70.16
+CNN                          63.84       31.17       70.33
+Parallel-DBLSTM-CNN-v1       62.39       22.01       69.11
+Random Forest                62.29        8.46       67.97
+LSTM                         62.26       25.67       67.63
+Decision Tree                55.36       24.09       61.57
+
+Host-context ablation (MCC at validation threshold, first seed):
+model           CNN  Parallel-DBLSTM-CNN-v1  Parallel-DBLSTM-CNN-v2  Random Forest  XGBoost
+exp                                                                                        
+A_Bot         -0.02                  -16.18                  -18.74           3.26   -19.31
+A_BruteForce  29.20                   10.50                   14.67          46.79     9.65
+A_DDoS        42.23                   28.39                   65.48          18.39    28.49
+A_DoS         -2.99                  -60.13                  -15.00         -43.31     5.12
+A_PortScan   -65.04                    9.22                   13.52         -71.44   -30.42
+A_WebAttack  -19.19                  -14.97                   -9.28           7.59    -3.77
+B_temporal     9.96                    6.14                   10.06          -3.93     2.17
+mean gain per model:
+model
+CNN                      -0.83
+Parallel-DBLSTM-CNN-v1   -5.29
+Parallel-DBLSTM-CNN-v2    8.67
+Random Forest            -6.09
+XGBoost                  -1.15
+Name: gain_mcc, dtype: float64
+                    model  mean_gain_mcc  p_value
+0                     CNN        -2.6330   0.8438
+1  Parallel-DBLSTM-CNN-v1        -7.1967   0.6875
+2  Parallel-DBLSTM-CNN-v2         8.4432   1.0000
+3           Random Forest        -6.4549   1.0000
+4                 XGBoost        -1.7067   1.0000
+
+Design B (first seed): detection rate (recall %, threshold 0.5) per attack family, FPR on benign:
+                 model  Benign FPR  DoS recall  DDoS recall  PortScan recall  BruteForce recall  WebAttack recall  Bot recall
+Parallel-DBLSTM-CNN-v2        3.03       97.08        99.97            99.92              99.54             98.93       16.61
+        BiLSTM-only-v2        2.85       97.47        99.92            99.91              98.77             99.08       16.44
+           CNN-only-v2        3.08       92.25        99.94            99.91              98.60             97.40       16.61
+      v2-concat-fusion        2.90       99.04        99.96            99.92              99.83            100.00       16.61
+       v2-no-attention        0.70       96.57       100.00            99.95              99.40            100.00       16.61
+            v2-no-skip        0.49       98.43        99.90           100.00              99.16             97.71       16.61
+Parallel-DBLSTM-CNN-v1        3.13       94.76        99.96            99.94              98.92            100.00       15.93
+                  LSTM        3.27       92.74        99.92            99.97              99.33            100.00       16.61
+                   CNN        2.49       93.26        99.98            99.93              99.23             99.69       15.42
+              LSTM-CNN        3.35       93.77        99.99            99.91              98.12             97.10       16.61
+         Random Forest        3.13       96.42        99.92            99.93              97.45             96.03       15.76
+         Decision Tree        5.16       89.68        99.87            99.76              95.57             94.20       16.78
+               XGBoost        0.70       96.86        99.95           100.00              99.69             98.93       16.61
+
+Mean rank on vt_mcc over 6 families (1 = best):
+model
+BiLSTM-only-v2             4.17
+Random Forest              5.00
+v2-concat-fusion           5.33
+CNN-only-v2                5.50
+v2-no-attention            5.50
+XGBoost                    6.33
+v2-no-skip                 6.67
+Parallel-DBLSTM-CNN-v2     7.83
+LSTM                       7.83
+Parallel-DBLSTM-CNN-v1     8.33
+CNN                        9.00
+LSTM-CNN                   9.33
+Decision Tree             10.17
+dtype: float64
+
+Mean rank on mcc over 6 families (1 = best):
+model
+v2-concat-fusion           4.67
+CNN                        5.00
+BiLSTM-only-v2             6.00
+XGBoost                    6.17
+LSTM                       6.33
+v2-no-skip                 6.50
+LSTM-CNN                   6.50
+v2-no-attention            7.00
+Parallel-DBLSTM-CNN-v2     7.50
+Parallel-DBLSTM-CNN-v1     7.50
+CNN-only-v2                8.00
+Decision Tree              8.50
+Random Forest             11.33
+dtype: float64
+
+Mean rank on pr_auc over 6 families (1 = best):
+model
+v2-concat-fusion           4.50
+v2-no-skip                 4.83
+Parallel-DBLSTM-CNN-v2     5.17
+BiLSTM-only-v2             5.67
+v2-no-attention            5.83
+CNN                        6.17
+XGBoost                    6.33
+CNN-only-v2                7.33
+Random Forest              7.50
+Parallel-DBLSTM-CNN-v1     8.17
+LSTM-CNN                   8.67
+LSTM                       9.50
+Decision Tree             11.33
+dtype: float64
+    metric                                                        test  p_value  mean_diff
+0   vt_mcc                                       Friedman (all models)   0.1568        NaN
+1   vt_mcc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.0938    -6.2704
+2   vt_mcc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   0.3125     7.7523
+3   vt_mcc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   0.1562    -4.7399
+4   vt_mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   0.4375    16.2002
+5   vt_mcc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   1.0000     1.9019
+6   vt_mcc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.2188     8.7159
+7   vt_mcc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.4375     6.6774
+8   vt_mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.5625     5.1025
+9   vt_mcc                 Wilcoxon: Parallel-DBLSTM-CNN-v2 vs XGBoost   0.8438    -2.7704
+10  vt_mcc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.1562    -5.1497
+11  vt_mcc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   0.3125    -3.7621
+12  vt_mcc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.5625    -5.9759
+13     mcc                                       Friedman (all models)   0.3208        NaN
+14     mcc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.2188    -1.9928
+15     mcc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   0.4375   -10.1538
+16     mcc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   1.0000    -0.7471
+17     mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   1.0000     8.0873
+18     mcc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   1.0000     0.0240
+19     mcc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.6875    -4.2650
+20     mcc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.8438    -2.2776
+21     mcc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.0312     7.5460
+22     mcc                 Wilcoxon: Parallel-DBLSTM-CNN-v2 vs XGBoost   1.0000    -5.2642
+23     mcc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.3125    -9.3210
+24     mcc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   0.5625    -5.7450
+25     mcc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.3125    -3.0536
+26  pr_auc                                       Friedman (all models)   0.0877        NaN
+27  pr_auc          Wilcoxon: Parallel-DBLSTM-CNN-v2 vs BiLSTM-only-v2   0.6875     0.5856
+28  pr_auc                     Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN   1.0000    -5.5742
+29  pr_auc             Wilcoxon: Parallel-DBLSTM-CNN-v2 vs CNN-only-v2   0.5625     0.8239
+30  pr_auc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Decision Tree   0.0312    13.4098
+31  pr_auc                    Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM   0.0312     3.3913
+32  pr_auc                Wilcoxon: Parallel-DBLSTM-CNN-v2 vs LSTM-CNN   0.4375     4.0759
+33  pr_auc  Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Parallel-DBLSTM-CNN-v1   0.3125     1.9324
+34  pr_auc           Wilcoxon: Parallel-DBLSTM-CNN-v2 vs Random Forest   0.6875     4.4554
+35  pr_auc                 Wilcoxon: Parallel-DBLSTM-CNN-v2 vs XGBoost   0.6875   -13.8501
+36  pr_auc        Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-concat-fusion   0.8438    -4.6352
+37  pr_auc         Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-attention   1.0000    -2.8376
+38  pr_auc              Wilcoxon: Parallel-DBLSTM-CNN-v2 vs v2-no-skip   0.4375    -1.7501
+
+Wall time this session: 24979.6s | results in /kaggle/working/cicids2017
+```

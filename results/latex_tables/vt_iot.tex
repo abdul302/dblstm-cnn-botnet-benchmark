@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{IoT-23: metrics at the decision threshold chosen on the validation data (\%).}
+\label{tab:vt_iot}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{A: unseen malware family} & \multicolumn{4}{c}{B: temporal split} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & MCC & F1 & Recall & FPR & MCC & F1 & Recall & FPR \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & 61.78 & 83.01 & 84.62 & 25.47 & 75.78 & 94.35 & 99.93 & 35.45 \\
+LSTM & 62.35 & 85.43 & 85.93 & 26.72 & \textbf{75.87} & \textbf{94.37} & 99.93 & 35.31 \\
+CNN (3-layer) & 61.98 & 82.72 & 84.15 & 23.97 & 75.86 & \textbf{94.37} & 99.95 & 35.42 \\
+CNN$\rightarrow$LSTM (serial) & 62.75 & 83.54 & 85.86 & 26.82 & 75.84 & 94.36 & 99.95 & 35.42 \\
+Random Forest & 51.81 & 68.31 & 69.19 & \textbf{21.41} & 75.32 & 94.27 & 98.82 & 32.27 \\
+Decision Tree & 56.97 & \textbf{85.87} & \textbf{87.13} & 32.78 & 74.87 & 94.16 & \textbf{99.96} & 36.83 \\
+XGBoost & \textbf{65.24} & 83.50 & 85.43 & 23.11 & 75.35 & 93.92 & 94.57 & \textbf{20.29} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize The threshold maximising validation MCC is applied to the test data.}
+\end{table*}

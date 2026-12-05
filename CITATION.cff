@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Parallel DBLSTM-CNN botnet detection: leakage-free cross-device and cross-family benchmark"
+authors:
+  - family-names: Ahmad
+    given-names: Abdul Waheed
+  - family-names: Uddin
+    given-names: Jamal
+  - family-names: Akbar
+    given-names: Sadia
+  - family-names: Akbar
+    given-names: Muhammad Naveed
+license: MIT
+preferred-citation:
+  type: article
+  title: "Do Parallel BiLSTM-CNN Detectors Generalise to Unseen Botnets? A Leakage-Free Cross-Device and Cross-Family Evaluation on N-BaIoT, CTU-13, CICIDS2017 and IoT-23"
+  authors:
+    - family-names: Ahmad
+      given-names: Abdul Waheed
+    - family-names: Uddin
+      given-names: Jamal
+    - family-names: Akbar
+      given-names: Sadia
+    - family-names: Akbar
+      given-names: Muhammad Naveed
+  journal: "Under review"
+  year: 2026

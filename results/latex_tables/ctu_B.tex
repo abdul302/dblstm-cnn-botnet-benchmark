@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{CTU-13, design B (official CTU-13 split, scenarios 1, 2, 6, 8, 9 as test): mean over 3 seeds.}
+\label{tab:ctu_B}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
+\midrule
+\textbf{Parallel DBLSTM--CNN (proposed)} & -- & -- & -- & -- & \underline{92.59$\pm$1.8} & -- & 99.30 & 99.16 & 20.5 & -- \\
+LSTM & -- & -- & -- & -- & 92.10$\pm$0.3 & -- & 99.40 & 99.33 & 7.1 & -- \\
+CNN (3-layer) & -- & -- & -- & -- & 92.17$\pm$1.9 & -- & 99.26 & 99.08 & 11.4 & -- \\
+CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 91.47$\pm$1.1 & -- & 99.33 & 99.27 & 15.7 & -- \\
+Random Forest & -- & -- & -- & -- & 85.14$\pm$0.3 & -- & 99.38 & 99.35 & 44.5 & -- \\
+Decision Tree & -- & -- & -- & -- & 83.98$\pm$0.0 & -- & 93.93 & 93.34 & 71.0 & -- \\
+XGBoost & 94.39 & 97.61 & 90.82 & 94.09 & 88.98$\pm$0.0 & 2.16 & \underline{99.47} & \underline{99.41} & 11.7 & 12.03 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
+\end{table*}

@@ -106,7 +106,7 @@ open(os.path.join(T, "avg_summary.tex"), "w").write("\n".join(lines))
 p = lambda m, d, c: nb[(nb.m == m) & (nb.d == d)][c].mean()
 q = lambda m, d, c: io[(io.m == m) & (io.design == d)].groupby("base")[c].mean().mean()
 rows = [
- ("N-BaIoT", r"Soe et al.\ \cite{soe2020}", "ANN / J48 / NB", r"random ($\approx$2/3 train)", r"Acc $\approx$99"),
+ ("N-BaIoT", r"Soe et al.\ \cite{soe2020}", "J48 / NB sub-engines", r"random ($\approx$2/3 train)", r"Acc $\approx$99"),
  ("", r"Saied et al.\ \cite{saied2023}", "Random Forest", "random 80/20", "Acc 99.999"),
  ("", r"Naeem et al.\ \cite{naeem2025}", "attention CNN--BiLSTM", "not stated", r"Acc $\approx$99"),
  ("", r"\textbf{This work}", "DBLSTM--CNN", "unseen device (A)",

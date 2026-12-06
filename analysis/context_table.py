@@ -49,11 +49,11 @@ def cell(ds, des, model, met):
     return s
 
 L = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-     r"\caption{Host-context ablation (RQ2): change when the ten-flow host history is added to the target-flow "
-     r"features (with context minus without context, percentage points), at one threshold ($\tau=0.5$) and for "
-     r"seed 42 in both arms, because the no-context runs exist for one seed only. Design A: mean over held-out "
+     r"\caption{Host-history ablation (RQ2): change when the ten-flow host history is added to the target-flow "
+     r"features (with minus without history, percentage points), at one threshold ($\tau=0.5$) and for "
+     r"seed 42 in both arms, because the runs without history exist for one seed only. Design A: mean over held-out "
      r"families, with the number of families that improve; $^{*}$ = Wilcoxon $p<0.05$ over families. "
-     r"Design B: one test set. -- = per-family no-context runs not kept (CTU-13 XGBoost).}",
+     r"Design B: one test set. -- = per-family runs without history not kept (CTU-13 XGBoost).}",
      r"\label{tab:context}", r"\begin{adjustbox}{max width=\textwidth}",
      r"\begin{tabular}{l" + "r" * len(cols) + "}", r"\toprule",
      " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{ds}}}" for ds in DS) + r" \\",

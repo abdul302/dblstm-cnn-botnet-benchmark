@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{IoT-23, design B (temporal split): mean over three seeds, $\tau=0.5$; s.d.\ of MCC over seeds in brackets. Bold = best value in the column.}
+\label{tab:iot_full_B}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Inf. (ms/1k) \\
+\midrule
+DBLSTM--CNN (proposed) & 91.06 & 89.39 & 99.92 & 94.36 & 75.84 (0.0) & 35.32 & 92.77 & 97.00 & 0.55 \\
+LSTM & 91.07 & 89.40 & 99.92 & 94.37 & 75.86 (0.1) & 35.28 & 93.20 & 97.29 & \textbf{0.22} \\
+CNN & \textbf{91.07} & 89.39 & \textbf{99.94} & \textbf{94.37} & \textbf{75.88 (0.0)} & 35.33 & 93.84 & 97.51 & 0.64 \\
+CNN$\rightarrow$LSTM & 91.07 & 89.39 & 99.93 & 94.37 & 75.85 (0.0) & 35.34 & 92.12 & 96.62 & 0.62 \\
+RF & 91.03 & 90.93 & 97.77 & 94.22 & 75.23 (0.0) & 29.05 & 95.52 & 97.97 & 14.87 \\
+DT & 87.46 & \textbf{95.54} & 87.33 & 91.25 & 70.17 (0.0) & \textbf{12.14} & 95.90 & 98.35 & 0.31 \\
+XGBoost & 90.52 & 94.95 & 92.25 & 93.58 & 75.62 (0.0) & 14.62 & \textbf{96.66} & \textbf{98.83} & 8.85 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize All values in \% except inference time (ms per 1{,}000 flows; GPU for deep models, CPU for trees).}
+\end{table}

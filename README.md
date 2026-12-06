@@ -41,6 +41,9 @@ analysis/
   cross_dataset.py          36-block cross-dataset comparison (Friedman, Nemenyi CD, Wilcoxon-Holm)
   extra_tables.py           FPR table, cross-dataset averages, comparison with published results, confusion matrices
   convergence.py            epochs / best epoch / seconds per epoch of the deep models (from CSVs and logs)
+  appendix_tables.py        test-set prevalence, per-family MCC with seed s.d., full IoT-23 metric tables (from CSVs and logs)
+  branch_ablation.py        RQ3: DBLSTM-CNN vs its BiLSTM-only and CNN-only branches (N-BaIoT, CTU-13, CICIDS2017 reruns)
+  rerun_tables.py           CTU-13 / CICIDS2017 reruns: full metric tables, calibration (ECE, Brier, Platt) tables, reliability plots
 results/              per-run result CSVs, run logs, LaTeX tables, cross-dataset summary and CD diagrams
 tools/inspect_datasets.py   prints the folder / column layout of the Kaggle inputs
 ```
@@ -90,6 +93,10 @@ python make_tables.py       # -> results/latex_tables/*.tex
 python cross_dataset.py     # -> results/cross_dataset/ (summary CSVs, cd_mcc.png, cd_pr_auc.png)
 python extra_tables.py      # -> results/latex_tables/{fpr_summary,avg_summary,compare_lit}.tex, results/figures/confusion*.pdf
 python convergence.py       # -> results/latex_tables/convergence.tex
+python appendix_tables.py   # -> results/latex_tables/{prevalence,perfam_*,iot_full_*}.tex
+python branch_ablation.py   # -> results/latex_tables/branch_ablation.tex
+python rerun_tables.py      # -> results/latex_tables/{ctu,cic}_{full_A,full_B,calib}.tex
+                            #    (reliability plots need the unzipped rerun folders: rerun_tables.py ctu_dirs -- cic_dirs)
 ```
 
 Confusion matrices for CTU-13 and CICIDS2017 are reconstructed from the logged test-set sizes and the

@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{N-BaIoT design B, mean over three seeds: MCC at the default threshold, at the threshold that maximises validation MCC, and after Platt scaling fitted on the validation data; expected calibration error (ECE, 15 bins) before and after Platt scaling. All in \%. Validation data are a held-out attack type of the training family (B1: Gafgyt UDP; B2: Mirai UDP-plain), never the test family. Bold = best in the column.}
+\label{tab:nbaiot_thr}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{B1: Gafgyt$\rightarrow$Mirai} & \multicolumn{5}{c}{B2: Mirai$\rightarrow$Gafgyt} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Model & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & ECE Platt & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & ECE Platt \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & 75.7 & 98.1 & 80.4 & 13.3 & 11.9 & 94.6 & 89.4 & 90.1 & 3.2 & 8.4 \\
+LSTM & 80.7 & 96.6 & 80.6 & 10.3 & 10.9 & 96.4 & 99.0 & 99.0 & 2.0 & 0.4 \\
+CNN branch only & 84.5 & 99.8 & 85.4 & 9.3 & 10.2 & 96.9 & 99.0 & 98.7 & 1.9 & 0.8 \\
+BiLSTM branch only & \textbf{93.5} & 99.8 & 95.3 & 9.0 & 8.6 & 96.1 & 99.2 & 99.3 & 2.3 & \textbf{0.3} \\
+Parallel LSTM--CNN & 87.7 & 99.8 & 91.9 & \textbf{6.8} & 5.6 & \textbf{98.9} & 94.9 & 96.1 & \textbf{0.7} & 3.0 \\
+Random Forest & 35.7 & 77.8 & 35.7 & 45.1 & 37.5 & 98.7 & 93.2 & \textbf{99.5} & 1.2 & 0.4 \\
+Decision Tree & 35.7 & 35.7 & 35.7 & 46.9 & 52.1 & 96.9 & 96.9 & 96.9 & 1.6 & 1.6 \\
+XGBoost & 35.7 & \textbf{99.9} & \textbf{99.9} & 40.1 & \textbf{5.1} & 98.4 & \textbf{99.6} & 99.1 & 1.0 & 0.5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

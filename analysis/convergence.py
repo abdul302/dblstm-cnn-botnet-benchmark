@@ -7,7 +7,7 @@ LOGS = {"CTU-13": os.path.join(R, "logs", "ctu13_v3_run.log"), "CICIDS2017": os.
 MAP = {"Parallel-DBLSTM-CNN": "DBLSTM-CNN", "Parallel-DBLSTM-CNN-v1": "DBLSTM-CNN", "LSTM": "LSTM", "CNN": "CNN",
        "LSTM-CNN": "CNN-LSTM"}
 rows = []
-for ds, f in [("N-BaIoT", "nbaiot_crossdevice_results_with_xgb.csv"), ("IoT-23", "iot23_results.csv")]:
+for ds, f in [("N-BaIoT", "nbaiot_results.csv"), ("IoT-23", "iot23_results.csv")]:
     d = pd.read_csv(os.path.join(R, f))
     if "ctx" in d: d = d[d.ctx == "seq"]
     d = d[d.model.isin(MAP)]

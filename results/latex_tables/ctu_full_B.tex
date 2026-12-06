@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CTU-13 design B (official split), complete metric set at $\tau=0.5$ from the rerun with saved per-run files: mean over three seeds (MCC with s.d.). Bold = best in the column (lowest for FPR). XGBoost ran on CPU here; see the text.}
+\label{tab:ctu_full_B}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & FPR & MCC & ROC-AUC & PR-AUC \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & \textbf{96.29} & 97.03 & \textbf{95.37} & \textbf{96.19} & 2.82 & \textbf{92.59$\pm$1.8} & 99.30 & 99.16 \\
+BiLSTM branch only & 95.95 & 97.02 & 94.67 & 95.83 & 2.81 & 91.93$\pm$1.1 & \textbf{99.41} & 99.34 \\
+CNN branch only & 96.06 & 97.04 & 94.90 & 95.95 & 2.81 & 92.15$\pm$1.6 & 99.33 & 99.17 \\
+LSTM & 96.04 & 97.05 & 94.83 & 95.93 & 2.79 & 92.10$\pm$0.3 & 99.40 & 99.33 \\
+CNN (3-layer) & 96.07 & 96.99 & 94.96 & 95.96 & 2.85 & 92.17$\pm$2.0 & 99.26 & 99.08 \\
+CNN$\rightarrow$LSTM (serial) & 95.72 & 97.08 & 94.13 & 95.58 & 2.74 & 91.47$\pm$1.1 & 99.33 & 99.27 \\
+Random Forest & 92.20 & \textbf{98.68} & 85.29 & 91.50 & \textbf{1.10} & 85.14$\pm$0.3 & 99.38 & \textbf{99.35} \\
+Decision Tree & 91.75 & 96.92 & 85.95 & 91.11 & 2.64 & 83.98$\pm$0.0 & 93.93 & 93.34 \\
+XGBoost & 94.43 & 97.65 & 90.86 & 94.13 & 2.12 & 89.05$\pm$0.4 & 99.37 & 99.28 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

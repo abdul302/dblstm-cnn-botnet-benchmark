@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CTU-13, recalibration on validation data (three seeds; design A: mean over the seven held-out families). MCC at the default threshold, at the threshold that maximises validation MCC, and after Platt scaling fitted on the validation data; expected calibration error (ECE, 15 bins) and Brier score of the raw probabilities and ECE after Platt scaling. All in \%. In design A the validation data are another botnet family. Bold = best in the column (lowest for ECE and Brier).}
+\label{tab:ctu_calib}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{A: unseen family} & \multicolumn{6}{c}{B: official split} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Model & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & Brier & ECE Platt & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & Brier & ECE Platt \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & \textbf{77.6} & \textbf{78.9} & 71.9 & \textbf{9.4} & 9.1 & 12.0 & \textbf{92.6} & 90.4 & 89.9 & \textbf{3.5} & \textbf{3.3} & 4.9 \\
+BiLSTM branch only & 75.9 & 68.9 & 68.8 & 9.7 & 9.4 & 11.5 & 91.9 & 88.5 & 89.0 & 3.7 & 3.5 & 5.2 \\
+CNN branch only & 75.5 & 72.8 & 70.2 & 10.1 & 9.8 & 14.2 & 92.2 & 90.0 & \textbf{91.1} & 3.6 & 3.4 & \textbf{4.3} \\
+LSTM & 76.7 & 75.0 & 71.8 & 9.9 & 9.6 & 12.2 & 92.1 & \textbf{90.7} & 90.8 & 3.6 & 3.4 & 4.4 \\
+CNN (3-layer) & 76.0 & 71.4 & \textbf{73.1} & 9.9 & 9.6 & 11.2 & 92.2 & 88.6 & 88.9 & 3.6 & 3.4 & 5.4 \\
+CNN$\rightarrow$LSTM (serial) & 74.7 & 60.3 & 67.8 & 10.5 & 10.3 & 12.1 & 91.5 & 89.3 & 88.7 & 3.9 & 3.8 & 5.3 \\
+Random Forest & 71.4 & 66.3 & 66.9 & 11.1 & \textbf{8.2} & 10.2 & 85.1 & 84.6 & 84.6 & 7.9 & 5.2 & 7.4 \\
+Decision Tree & 62.1 & 65.5 & 66.2 & 11.6 & 11.4 & 11.6 & 84.0 & 82.3 & 82.2 & 6.9 & 7.0 & 8.2 \\
+XGBoost & 75.6 & 64.5 & 68.5 & 9.8 & 9.3 & \textbf{10.0} & 89.1 & 85.5 & 86.4 & 4.6 & 4.4 & 6.4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

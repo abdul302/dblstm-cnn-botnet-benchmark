@@ -2,22 +2,23 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{False positive rate (\%, benign test flows flagged as botnet) of every model. N-BaIoT and IoT-23 at $\tau=0.5$; CTU-13 and CICIDS2017 at the validation-chosen threshold (the only threshold for which the FPR of all models was kept). Bold = lowest value in the column.}
+\caption{False positive rate (\%, benign test flows flagged as botnet) of every model, grouped by decision threshold. Left: default threshold $\tau=0.5$ (N-BaIoT, IoT-23). Right: threshold that maximises validation MCC (IoT-23, CTU-13, CICIDS2017; for CTU-13 and CICIDS2017 this is the only threshold at which the FPR of every model was kept). Values in the two groups are not comparable with each other; IoT-23 is given at both thresholds. Bold = lowest value in the column.}
 \label{tab:fpr}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{lrrrrr|rrrrrr}
 \toprule
- & \multicolumn{3}{c}{N-BaIoT ($\tau=0.5$)} & \multicolumn{2}{c}{IoT-23 ($\tau=0.5$)} & \multicolumn{2}{c}{CTU-13 (val.\ $\tau$)} & \multicolumn{2}{c}{CICIDS2017 (val.\ $\tau$)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-Model & A & B1 & B2 & A & B & A & B & A & B \\
+ & \multicolumn{5}{c|}{Default threshold $\tau=0.5$} & \multicolumn{6}{c}{Validation-chosen threshold} \\
+ & \multicolumn{3}{c}{N-BaIoT} & \multicolumn{2}{c|}{IoT-23} & \multicolumn{2}{c}{IoT-23} & \multicolumn{2}{c}{CTU-13} & \multicolumn{2}{c}{CICIDS2017} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Model & A & B1 & B2 & A & B & A & B & A & B & A & B \\
 \midrule
-\textbf{DBLSTM--CNN (proposed)} & \textbf{0.10} & 0.03 & \textbf{0.00} & 23.75 & 35.32 & 3.83 & 2.65 & 34.35 & 0.22 \\
-LSTM & 0.13 & 0.02 & 0.03 & 23.45 & 35.28 & \textbf{1.48} & 2.71 & 31.08 & 0.91 \\
-CNN & 0.21 & 0.01 & 0.00 & 21.68 & 35.33 & 3.84 & 2.63 & 25.75 & 0.12 \\
-CNN--LSTM$^{a}$ & 0.19 & 0.02 & \textbf{0.00} & 22.00 & 35.34 & 3.63 & 2.58 & 23.89 & 0.18 \\
-Random Forest & 0.29 & 0.01 & \textbf{0.00} & 21.19 & 29.05 & 5.83 & \textbf{0.89} & \textbf{17.13} & 0.28 \\
-Decision Tree & 0.62 & 0.03 & 0.00 & 24.04 & \textbf{12.14} & 1.58 & 1.16 & 28.53 & 4.88 \\
-XGBoost & 0.19 & \textbf{0.00} & \textbf{0.00} & \textbf{20.90} & 14.62 & 6.92 & 1.72 & 20.40 & \textbf{0.04} \\
+\textbf{DBLSTM--CNN (proposed)} & \textbf{0.10} & 0.03 & 0.01 & 23.75 & 35.32 & 25.47 & 35.45 & 3.83 & 2.65 & 34.35 & 0.22 \\
+LSTM & 0.13 & 0.02 & 0.01 & 23.45 & 35.28 & 26.72 & 35.31 & \textbf{1.48} & 2.71 & 31.08 & 0.91 \\
+CNN & 0.21 & 0.02 & 0.01 & 21.68 & 35.33 & 23.97 & 35.42 & 3.84 & 2.63 & 25.75 & 0.12 \\
+CNN--LSTM$^{a}$ & 0.19 & 0.02 & 0.00 & 22.00 & 35.34 & 26.82 & 35.42 & 3.63 & 2.58 & 23.89 & 0.18 \\
+Random Forest & 0.29 & 0.02 & \textbf{0.00} & 21.19 & 29.05 & \textbf{21.41} & 32.27 & 5.83 & \textbf{0.89} & \textbf{17.13} & 0.28 \\
+Decision Tree & 0.62 & 0.03 & 0.00 & 24.04 & \textbf{12.14} & 32.78 & 36.83 & 1.58 & 1.16 & 28.53 & 4.88 \\
+XGBoost & 0.19 & \textbf{0.00} & \textbf{0.00} & \textbf{20.90} & 14.62 & 23.11 & \textbf{20.29} & 6.92 & 1.72 & 20.40 & \textbf{0.04} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

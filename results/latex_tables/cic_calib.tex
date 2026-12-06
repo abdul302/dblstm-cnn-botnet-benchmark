@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CICIDS2017, recalibration on validation data (three seeds; design A: mean over the six held-out families). MCC at the default threshold, at the threshold that maximises validation MCC, and after Platt scaling fitted on the validation data; expected calibration error (ECE, 15 bins) and Brier score of the raw probabilities and ECE after Platt scaling. All in \%. In design A the validation data are another attack family. Bold = best in the column (lowest for ECE and Brier).}
+\label{tab:cic_calib}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{A: unseen attack family} & \multicolumn{6}{c}{B: temporal split} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Model & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & Brier & ECE Platt & MCC $\tau{=}0.5$ & MCC val.\ $\tau$ & MCC Platt & ECE & Brier & ECE Platt \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & 16.7 & 23.3 & 24.3 & 17.4 & 16.7 & 18.1 & 94.8 & 95.7 & 92.7 & 2.1 & 2.1 & 3.9 \\
+BiLSTM branch only & 12.6 & 33.2 & 21.3 & 19.3 & 19.0 & 18.9 & 95.4 & 88.9 & 89.6 & 2.1 & 2.1 & 5.1 \\
+CNN branch only & 19.5 & 27.4 & 25.9 & 17.0 & \textbf{16.5} & \textbf{15.1} & \textbf{96.2} & \textbf{97.4} & 96.9 & 1.4 & \textbf{1.4} & 2.4 \\
+LSTM & 14.4 & 28.1 & 23.3 & 18.4 & 18.1 & 19.7 & 94.1 & 91.3 & 90.9 & 2.2 & 2.5 & 3.9 \\
+CNN (3-layer) & \textbf{24.5} & 22.2 & 24.7 & 17.7 & 17.2 & 16.8 & 94.6 & 89.8 & 90.7 & 2.2 & 2.3 & 4.3 \\
+CNN$\rightarrow$LSTM (serial) & 18.7 & 21.3 & 18.5 & \textbf{16.9} & 16.6 & 18.0 & 93.8 & 95.1 & 94.7 & 2.6 & 2.7 & 3.1 \\
+Random Forest & 6.8 & 24.9 & 6.2 & 19.5 & 18.1 & 21.3 & 94.3 & 89.5 & 89.1 & 2.5 & 2.4 & 3.6 \\
+Decision Tree & 6.3 & 13.8 & 0.2 & 23.5 & 23.4 & 27.8 & 89.9 & 89.2 & 89.4 & 4.7 & 4.7 & 2.4 \\
+XGBoost & 18.8 & \textbf{33.6} & \textbf{26.3} & 20.3 & 19.1 & 15.6 & 96.0 & \textbf{97.4} & \textbf{97.5} & \textbf{1.3} & \textbf{1.4} & \textbf{1.0} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -2,20 +2,20 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{N-BaIoT, design B1: trained on Gafgyt (and benign), tested on the unseen Mirai family. Threshold 0.5.}
+\caption{N-BaIoT, design B1: trained on Gafgyt (and benign), tested on the unseen Mirai family. Threshold 0.5; mean over three seeds (MCC: mean$\pm$s.d.).}
 \label{tab:nbaiot_B1}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}
 \toprule
 Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
 \midrule
-\textbf{DBLSTM--CNN (proposed)} & 91.58 & 99.99 & 89.17 & 94.27 & 80.46 & 0.03 & 99.99 & 100.00 & 13.5 & 0.44 \\
-LSTM & 84.08 & 99.99 & 79.50 & 88.58 & 68.12 & 0.02 & 99.99 & 100.00 & 8.3 & 0.14 \\
-CNN branch only & 97.56 & 100.00 & 96.86 & 98.40 & 93.43 & 0.01 & \underline{100.00} & \underline{100.00} & 13.9 & 0.30 \\
-BiLSTM branch only & \underline{98.53} & 100.00 & \underline{98.11} & \underline{99.04} & \underline{95.94} & 0.01 & 100.00 & 100.00 & 11.7 & 0.18 \\
-Parallel LSTM--CNN & 93.62 & 99.99 & 91.79 & 95.72 & 84.49 & 0.02 & 100.00 & 100.00 & 11.5 & 0.41 \\
-Random Forest & 53.07 & 99.99 & 39.57 & 56.70 & 35.71 & 0.01 & 99.99 & 99.99 & 61.8 & 4.20 \\
-Decision Tree & 53.07 & 99.98 & 39.57 & 56.70 & 35.70 & 0.03 & 69.77 & 86.50 & 17.7 & 0.10 \\
-XGBoost & 53.07 & \underline{100.00} & 39.57 & 56.71 & 35.72 & \underline{0.00} & 100.00 & 100.00 & 4.2 & 1.70 \\
+\textbf{DBLSTM--CNN (proposed)} & 88.69 & 99.99 & 85.44 & 92.08 & 75.66$\pm$7.0 & 0.03 & 99.98 & 99.99 & 13.7 & 0.46 \\
+LSTM & 91.01 & 100.00 & 88.43 & 93.69 & 80.70$\pm$13.6 & 0.02 & 99.99 & 100.00 & 8.8 & 0.13 \\
+CNN branch only & 93.57 & 99.99 & 91.72 & 95.66 & 84.55$\pm$4.9 & 0.02 & 99.99 & 100.00 & 13.5 & 0.31 \\
+BiLSTM branch only & \textbf{97.57} & 100.00 & \textbf{96.87} & \textbf{98.40} & \textbf{93.54$\pm$3.2} & 0.01 & 100.00 & 100.00 & 13.8 & 0.17 \\
+Parallel LSTM--CNN & 94.96 & 99.99 & 93.52 & 96.62 & 87.72$\pm$7.3 & 0.02 & 100.00 & 100.00 & 11.8 & 0.42 \\
+Random Forest & 53.07 & 99.99 & 39.57 & 56.71 & 35.70$\pm$0.0 & 0.02 & 99.96 & 99.98 & 287.8 & 4.63 \\
+Decision Tree & 53.06 & 99.98 & 39.57 & 56.70 & 35.70$\pm$0.0 & 0.03 & 69.77 & 86.50 & 17.1 & 0.08 \\
+XGBoost & 53.07 & \textbf{100.00} & 39.57 & 56.70 & 35.72$\pm$0.0 & \textbf{0.00} & \textbf{100.00} & \textbf{100.00} & 4.2 & 1.72 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table}

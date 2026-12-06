@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Branch ablation of the pre-specified DBLSTM--CNN (RQ3): the dual-branch model against its own BiLSTM and CNN branches trained alone with the same protocol, tuning budget and three seeds (MCC at $\tau=0.5$ and PR-AUC, \%). Design B: mean$\pm$s.d.\ over seeds; design A: mean over held-out families of the seed means. Bold = best in the column.}
+\label{tab:branch}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{N-BaIoT} & \multicolumn{3}{c}{CTU-13} & \multicolumn{3}{c}{CICIDS2017} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Model & B1 & B2 & A MCC & A PR-AUC & B MCC & A MCC & A PR-AUC & B MCC \\
+\midrule
+\textbf{DBLSTM--CNN (dual-branch)} & 75.7$\pm$7.0 & 94.6$\pm$2.0 & \textbf{77.6} & 88.6 & \textbf{92.6$\pm$1.8} & 16.7 & 44.9 & 94.8$\pm$1.1 \\
+BiLSTM branch only & \textbf{93.5$\pm$3.2} & 96.1$\pm$1.9 & 75.9 & \textbf{92.3} & 91.9$\pm$1.1 & 12.6 & 44.7 & 95.4$\pm$2.1 \\
+CNN branch only & 84.5$\pm$4.9 & \textbf{96.9$\pm$1.8} & 75.5 & 85.3 & 92.2$\pm$1.6 & \textbf{19.5} & \textbf{51.3} & \textbf{96.2$\pm$1.1} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

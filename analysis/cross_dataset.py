@@ -34,10 +34,10 @@ for _, r in io.iterrows():
     if r["model"] in NAME:
         rows.append({"dataset": "IoT-23", "block": r["base"], "seed": r["exp"], "model": NAME[r["model"]], "mcc": r["mcc"],
                      "pr_auc": r["pr_auc"], "train_s": r["train_time_s"]})
-nb = pd.read_csv(R + "nbaiot_crossdevice_results_with_xgb.csv")
+nb = pd.read_csv(R + "nbaiot_results.csv")
 for _, r in nb.iterrows():
     if r["model"] in NAME:
-        rows.append({"dataset": "N-BaIoT", "block": r["exp"], "seed": r["exp"], "model": NAME[r["model"]], "mcc": r["mcc"],
+        rows.append({"dataset": "N-BaIoT", "block": r["base"], "seed": r["exp"], "model": NAME[r["model"]], "mcc": r["mcc"],
                      "pr_auc": r["pr_auc"], "train_s": r["train_time_s"]})
 d = pd.DataFrame(rows).drop_duplicates(["dataset", "seed", "model"], keep="first")
 B = d.groupby(["dataset", "block", "model"])[["mcc", "pr_auc", "train_s"]].mean().reset_index()

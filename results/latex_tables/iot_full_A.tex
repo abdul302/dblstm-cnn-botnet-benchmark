@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{IoT-23, design A (unseen malware family): mean over the nine families of the 3-seed mean, $\tau=0.5$; s.d.\ of the family-averaged MCC over seeds in brackets. Bold = best value in the column.}
+\label{tab:iot_full_A}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Inf. (ms/1k) \\
+\midrule
+DBLSTM--CNN (proposed) & \textbf{71.03} & 91.33 & \textbf{72.51} & \textbf{72.89} & \textbf{50.93 (13.0)} & 23.75 & 91.24 & 95.74 & 1.11 \\
+LSTM & 67.80 & 92.64 & 67.43 & 67.68 & 47.08 (14.8) & 23.45 & 87.88 & 94.43 & 0.34 \\
+CNN & 58.34 & 89.92 & 55.04 & 58.45 & 35.56 (0.9) & 21.68 & 90.87 & 95.68 & 1.46 \\
+CNN$\rightarrow$LSTM & 66.54 & 88.55 & 67.06 & 67.19 & 46.63 (5.8) & 22.00 & 90.82 & 95.59 & 0.92 \\
+RF & 64.24 & \textbf{92.98} & 64.85 & 64.55 & 45.78 (0.7) & 21.19 & 89.70 & 95.28 & 10.48 \\
+DT & 58.92 & 87.19 & 55.90 & 59.04 & 28.96 (1.8) & 24.04 & 76.82 & 89.85 & \textbf{0.34} \\
+XGBoost & 67.42 & 92.90 & 68.12 & 70.60 & 47.30 (0.3) & \textbf{20.90} & \textbf{91.61} & \textbf{96.24} & 8.52 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize All values in \% except inference time (ms per 1{,}000 flows; GPU for deep models, CPU for trees).}
+\end{table}

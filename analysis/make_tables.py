@@ -117,7 +117,7 @@ def table(tab, order, names, caption, label, note="", std=False):
                 s += rf"$\pm${r['mcc_std']:.1f}"
             full = tab.loc[[x for x in order if x in tab.index], c].notna().all() if c in best else False
             if full and not np.isnan(v) and abs(v - best[c]) < 1e-9:
-                s = rf"\underline{{{s}}}"
+                s = rf"\textbf{{{s}}}"
             cells.append(s)
         lines.append(names.get(m, m) + " & " + " & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -137,24 +137,27 @@ def write(name, text):
 # ---------------------------------------------------------------------------
 # N-BaIoT
 # ---------------------------------------------------------------------------
-nb_path = os.path.join(R, "nbaiot_crossdevice_results_with_xgb.csv")
+nb_path = os.path.join(R, "nbaiot_results.csv")   # design A (1 seed) + design B (3 seeds)
 if not os.path.exists(nb_path):
     nb_path = os.path.join(R, "nbaiot_crossdevice_results.csv")
 nb = pd.read_csv(nb_path)
 NB_ORDER = ["Parallel-DBLSTM-CNN", "LSTM", "CNN", "BiLSTM-only", "LSTM-CNN",
             "Random Forest", "Decision Tree", "XGBoost"]
 nbA = nb[nb.design == "A"].groupby("model")[COLS].mean()
+def nbB(e):                       # design B: mean over the three seeds, plus s.d. of MCC
+    d = nb[nb.base == e]; t = d.groupby("model")[COLS].mean(); t["mcc_std"] = d.groupby("model").mcc.std(); return t
 write("nbaiot_A.tex", table(nbA, NB_ORDER, NB_NAMES,
       "N-BaIoT, design A (leave-one-device-out): mean over the nine unseen test devices, threshold 0.5. "
-      "Underlined = best value in the column.", "tab:nbaiot_A",
+      "Bold = best value in the column.", "tab:nbaiot_A",
       "Acc, Prec, Rec, F1, MCC, FPR, ROC-AUC and PR-AUC in \\%. Train = final training time on a Tesla P100/T4 GPU "
       "(trees on CPU); Inf. = inference time in ms per 1000 flows. CNN branch only and BiLSTM branch only are "
       "the two branches of the proposed model trained alone (ablation)."))
 for e, cap in [("B1_gafgyt_to_mirai", "trained on Gafgyt (and benign), tested on the unseen Mirai family"),
                ("B2_mirai_to_gafgyt", "trained on Mirai (and benign), tested on the unseen Gafgyt family")]:
-    t = nb[nb.exp == e].set_index("model")[COLS]
+    t = nbB(e)
     write(f"nbaiot_{e.split('_')[0]}.tex", table(t, NB_ORDER, NB_NAMES,
-          f"N-BaIoT, design {e.split('_')[0]}: {cap}. Threshold 0.5.", f"tab:nbaiot_{e.split('_')[0]}"))
+          f"N-BaIoT, design {e.split('_')[0]}: {cap}. Threshold 0.5; mean over three seeds (MCC: mean$\\pm$s.d.).",
+          f"tab:nbaiot_{e.split('_')[0]}", std=True))
 
 # per-device MCC
 P = nb[nb.design == "A"].pivot(index="exp", columns="model", values="mcc")[[m for m in NB_ORDER if m in set(nb.model)]]
@@ -268,13 +271,13 @@ VTC = [("vt_mcc", "MCC", False), ("vt_f1", "F1", False), ("vt_recall", "Recall",
 NOTE = ("MCC, ROC-AUC and PR-AUC in \\%; MCC at the default threshold 0.5. Train = time of the final training run "
         "(GPU for deep models, CPU for trees). Bold = best value in the column.")
 
-nbB1 = nb[nb.exp == "B1_gafgyt_to_mirai"].set_index("model")[COLS]
-nbB2 = nb[nb.exp == "B2_mirai_to_gafgyt"].set_index("model")[COLS]
+nbB1 = nbB("B1_gafgyt_to_mirai")
+nbB2 = nbB("B2_mirai_to_gafgyt")
 write("main_nbaiot.tex", compact(
     [("A: unseen device (mean of 9)", nbA, MAINC), ("B1: Gafgyt $\\rightarrow$ Mirai", nbB1, MAINC[:3]),
      ("B2: Mirai $\\rightarrow$ Gafgyt", nbB2, MAINC[:3])],
     NB_ORDER, NB_NAMES, "N-BaIoT results under the common metric set.", "tab:main_nbaiot",
-    NOTE + " Single seed. CNN branch only and BiLSTM branch only are the two branches of the proposed model "
+    NOTE + " Design A: one seed, mean of 9 devices. Design B: mean$\pm$s.d.\ over 3 seeds. CNN branch only and BiLSTM branch only are the two branches of the proposed model "
     "trained alone (ablation)."))
 for ds, title, lab, da, db in [("ctu13", "CTU-13", "ctu", "A: unseen family (mean of 7)", "B: official split"),
                                ("cicids2017", "CICIDS2017", "cic", "A: unseen attack family (mean of 6)",

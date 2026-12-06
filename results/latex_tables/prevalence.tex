@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Size of the test sets and share of botnet or attack flows (prevalence). For design A the range over the held-out devices or families is given. PR-AUC and precision depend on this share.}
+\label{tab:prev}
+\begin{tabular}{llrr}
+\toprule
+Dataset & Test setting & Test flows & Botnet share (\%) \\
+\midrule
+N-BaIoT & A: 9 unseen devices & 49,948--104,410 & 10.8--81.7 \\
+ & B1: Gafgyt$\rightarrow$Mirai & 338,227 & 77.7 \\
+ & B2: Mirai$\rightarrow$Gafgyt & 199,099 & 50.2 \\
+\midrule
+CTU-13 & A: 7 unseen families & 1,732--181,275 & 3.6--61.8 \\
+ & B: official split & 249,363 & 49.2 \\
+\midrule
+CICIDS2017 & A: 6 unseen families & 96,618--154,652 & 2.0--38.8 \\
+ & B: temporal split & 149,734 & 39.8 \\
+\midrule
+IoT-23 & A: 9 unseen families & 10,992--184,560 & 49.3--96.6 \\
+ & B: temporal split & 123,593 & 74.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

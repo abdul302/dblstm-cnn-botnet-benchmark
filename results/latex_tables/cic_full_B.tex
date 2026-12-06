@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CICIDS2017 design B (temporal split), complete metric set at $\tau=0.5$ from the rerun with saved per-run files: mean over three seeds (MCC with s.d.). Bold = best in the column (lowest for FPR). XGBoost ran on CPU here; see the text.}
+\label{tab:cic_full_B}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Acc & Prec & Rec & F1 & FPR & MCC & ROC-AUC & PR-AUC \\
+\midrule
+\textbf{DBLSTM--CNN (proposed)} & 97.47 & 95.91 & 97.82 & 96.85 & 2.76 & 94.75$\pm$1.1 & 99.65 & 99.58 \\
+BiLSTM branch only & 97.80 & 96.35 & 98.21 & 97.27 & 2.48 & 95.44$\pm$2.1 & 99.52 & 99.37 \\
+CNN branch only & \textbf{98.17} & \textbf{97.15} & \textbf{98.30} & \textbf{97.72} & 1.91 & \textbf{96.20$\pm$1.1} & 99.56 & 99.59 \\
+LSTM & 97.16 & 95.26 & 97.72 & 96.47 & 3.21 & 94.12$\pm$1.2 & 99.60 & 99.46 \\
+CNN (3-layer) & 97.40 & 95.83 & 97.71 & 96.76 & 2.81 & 94.60$\pm$0.4 & 99.58 & 99.54 \\
+CNN$\rightarrow$LSTM (serial) & 97.04 & 96.04 & 96.55 & 96.29 & 2.64 & 93.83$\pm$1.2 & 99.54 & 99.45 \\
+Random Forest & 97.25 & 95.39 & 97.82 & 96.59 & 3.12 & 94.31$\pm$0.0 & 99.49 & 99.30 \\
+Decision Tree & 95.11 & 92.35 & 95.62 & 93.96 & 5.23 & 89.89$\pm$0.1 & 95.78 & 91.30 \\
+XGBoost & 98.08 & 97.14 & 98.07 & 97.60 & \textbf{1.91} & 96.01$\pm$0.3 & \textbf{99.77} & \textbf{99.72} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

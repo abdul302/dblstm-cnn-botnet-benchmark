@@ -3,7 +3,7 @@
 #   tables/avg_summary.tex   cross-dataset average results (36 test blocks)
 #   tables/compare_lit.tex   this work vs. results reported by earlier studies
 #   figures/confusion.pdf    pooled confusion matrices, DBLSTM-CNN vs. XGBoost
-import os, re, numpy as np, pandas as pd
+import os, glob, re, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", "results"); T = os.path.join(R, "latex_tables")
 F = os.path.join(R, "figures"); CD = os.path.join(R, "cross_dataset"); os.makedirs(F, exist_ok=True)
@@ -17,7 +17,7 @@ IO = {"Parallel-DBLSTM-CNN-v1": "DBLSTM-CNN", "LSTM": "LSTM", "CNN": "CNN", "LST
 VT = {"DBLSTM--CNN (proposed)": "DBLSTM-CNN", "LSTM": "LSTM", "CNN (3-layer)": "CNN",
       r"CNN$\rightarrow$LSTM (serial)": "CNN-LSTM", "Random Forest": "RF", "Decision Tree": "DT", "XGBoost": "XGBoost"}
 
-nb = pd.read_csv(os.path.join(R, "nbaiot_crossdevice_results_with_xgb.csv")); nb["m"] = nb.model.map(NB)
+nb = pd.read_csv(os.path.join(R, "nbaiot_results.csv")); nb["m"] = nb.model.map(NB)
 nb["d"] = nb.exp.str.split("_").str[0]; nb = nb.dropna(subset=["m"])
 io = pd.read_csv(os.path.join(R, "iot23_results.csv")); io = io[io.ctx == "seq"].copy(); io["m"] = io.model.map(IO)
 
@@ -41,18 +41,23 @@ for d in ["A", "B1", "B2"]:
     cols.append(nb[nb.d == d].groupby("m").fpr.mean())
 for d in ["A", "B"]:
     cols.append(io[io.design == d].groupby(["m", "base"]).fpr.mean().groupby("m").mean())
+for d in ["A", "B"]:
+    cols.append(io[io.design == d].groupby(["m", "base"]).vt_fpr.mean().groupby("m").mean())
 for src in (ctu, cic):
     cols.append(pd.Series({k: v[3] for k, v in src.items()})); cols.append(pd.Series({k: v[7] for k, v in src.items()}))
 M = pd.concat(cols, axis=1).reindex(MODELS)
 lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-         r"\caption{False positive rate (\%, benign test flows flagged as botnet) of every model. N-BaIoT and IoT-23 at "
-         r"$\tau=0.5$; CTU-13 and CICIDS2017 at the validation-chosen threshold (the only threshold for which the FPR "
-         r"of all models was kept). Bold = lowest value in the column.}", r"\label{tab:fpr}",
-         r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{lrrrrrrrrr}", r"\toprule",
-         r" & \multicolumn{3}{c}{N-BaIoT ($\tau=0.5$)} & \multicolumn{2}{c}{IoT-23 ($\tau=0.5$)} & "
-         r"\multicolumn{2}{c}{CTU-13 (val.\ $\tau$)} & \multicolumn{2}{c}{CICIDS2017 (val.\ $\tau$)} \\",
-         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
-         r"Model & A & B1 & B2 & A & B & A & B & A & B \\", r"\midrule"]
+         r"\caption{False positive rate (\%, benign test flows flagged as botnet) of every model, grouped by decision "
+         r"threshold. Left: default threshold $\tau=0.5$ (N-BaIoT, IoT-23). Right: threshold that maximises validation MCC "
+         r"(IoT-23, CTU-13, CICIDS2017; for CTU-13 and CICIDS2017 this is the only threshold at which the FPR of every model "
+         r"was kept). Values in the two groups are not comparable with each other; IoT-23 is given at both thresholds. "
+         r"Bold = lowest value in the column.}", r"\label{tab:fpr}",
+         r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{lrrrrr|rrrrrr}", r"\toprule",
+         r" & \multicolumn{5}{c|}{Default threshold $\tau=0.5$} & \multicolumn{6}{c}{Validation-chosen threshold} \\",
+         r" & \multicolumn{3}{c}{N-BaIoT} & \multicolumn{2}{c|}{IoT-23} & \multicolumn{2}{c}{IoT-23} & "
+         r"\multicolumn{2}{c}{CTU-13} & \multicolumn{2}{c}{CICIDS2017} \\",
+         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}",
+         r"Model & A & B1 & B2 & A & B & A & B & A & B & A & B \\", r"\midrule"]
 for m in MODELS:
     row = [LATEX[m]] + ["--" if pd.isna(v) else fmt(v, abs(v - M.iloc[:, j].min()) < 1e-9) for j, v in enumerate(M.loc[m])]
     lines.append(" & ".join(row) + r" \\")
@@ -78,7 +83,9 @@ S = pd.DataFrame({"N-BaIoT": per["N-BaIoT"], "CTU-13": per["CTU-13"], "CICIDS201
 best_hi = ["N-BaIoT", "CTU-13", "CICIDS2017", "IoT-23", "mean", "eq", "pr"]; best_lo = ["rank", "prr", "t"]
 lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
          r"\caption{Average results over all 36 held-out test settings of the four datasets (MCC at $\tau=0.5$ and "
-         r"PR-AUC in \%; rank 1 = best). Equal-weight = mean of the four dataset means. Bold = best value in the column.}",
+         r"PR-AUC in \%; rank 1 = best). Equal-weight = mean of the four dataset means. Bold = best value in the column. "
+         r"N-BaIoT blocks are single-seed runs, and on N-BaIoT the CNN column is the convolutional branch of the proposed "
+         r"model trained alone (Section~\ref{sec:baselines}); the 36 blocks are not independent (Section~\ref{sec:crossdataset}).}",
          r"\label{tab:avg}", r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{lrrrrrrrrrr}", r"\toprule",
          r" & \multicolumn{4}{c}{Mean MCC per dataset} & \multicolumn{3}{c}{MCC over 36 tests} & "
          r"\multicolumn{2}{c}{PR-AUC} & \\", r"\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}",
@@ -117,8 +124,8 @@ rows = [
  ("", "", "", "temporal (B)", f"Acc {q('DBLSTM-CNN','B','accuracy'):.2f}, MCC {q('DBLSTM-CNN','B','mcc'):.2f}"),
  ("CICIDS2017", r"Ahmad et al.\ \cite{ahmad2026icr}", r"LSTM$\rightarrow$CNN", "pre-set partitions", "Acc 97.5 (with CICIDS2018, NSL-KDD)"),
  ("", r"Zhang et al.\ \cite{zhang2025}", r"CNN$\rightarrow$BiLSTM$\rightarrow$Transformer", "by capture date", "Acc 99.80"),
- ("", r"\textbf{This work}", "DBLSTM--CNN", "temporal (B)", f"MCC 94.81, F1 {cic['DBLSTM-CNN'][5]:.2f}$^{{b}}$"),
- ("", "", "", "unseen attack family (A)", f"MCC 16.70, F1 {cic['DBLSTM-CNN'][1]:.2f}$^{{b}}$"),
+ ("", r"\textbf{This work}", "DBLSTM--CNN", "temporal (B)", f"MCC 94.75, F1 {cic['DBLSTM-CNN'][5]:.2f}$^{{b}}$"),
+ ("", "", "", "unseen attack family (A)", f"MCC 16.67, F1 {cic['DBLSTM-CNN'][1]:.2f}$^{{b}}$"),
 ]
 lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
          r"\caption{Results of this work next to those reported by earlier studies on the same datasets (\%). Earlier "
@@ -143,7 +150,7 @@ for i, (m, lab) in enumerate([("DBLSTM-CNN", "DBLSTM-CNN"), ("XGBoost", "XGBoost
     for j, (title, d) in enumerate(panels):
         s = d[d.m == m][["tn", "fp", "fn", "tp"]].sum()
         cm = np.array([[s.tn, s.fp], [s.fn, s.tp]], float); pct = cm / cm.sum(axis=1, keepdims=True) * 100
-        a = ax[i, j]; a.imshow(pct, cmap="Purples" if i == 0 else "Greys", vmin=0, vmax=100)
+        a = ax[i, j]; a.imshow(pct, cmap="Blues", vmin=0, vmax=100)
         for r in range(2):
             for c in range(2):
                 a.text(c, r, f"{pct[r, c]:.1f}%\n({int(cm[r, c]):,})", ha="center", va="center", fontsize=7,
@@ -173,12 +180,25 @@ cases[("DBLSTM-CNN", T_CTU_B)] = (ctu["DBLSTM-CNN"][6], ctu["DBLSTM-CNN"][7], N_
 cases[("DBLSTM-CNN", T_CIC_B)] = (cic["DBLSTM-CNN"][6], cic["DBLSTM-CNN"][7], N_CIC, P_CIC)
 cases[("XGBoost", T_CTU_B)] = (xg.vt_recall.mean(), xg.vt_fpr.mean(), N_CTU, P_CTU)
 cases[("XGBoost", T_CIC_B)] = (cic["XGBoost"][6], cic["XGBoost"][7], N_CIC, P_CIC)
+# CTU-13 / CICIDS2017: if the rerun with saved per-run files is present, use its real confusion counts instead
+for _pre, _TA, _TB in [("ctu13", T_CTU_A, T_CTU_B), ("cicids", T_CIC_A, T_CIC_B)]:
+    _rr = sorted(glob.glob(os.path.join(R, f"{_pre}_rerun_*results.csv")))
+    if len(_rr) < 2: continue                      # need both the deep and the trees file
+    rr = pd.concat([pd.read_csv(f) for f in _rr]); rr = rr[rr.ctx == "seq"]
+    for m, mm in [("DBLSTM-CNN", "Parallel-DBLSTM-CNN-v1"), ("XGBoost", "XGBoost")]:
+        a = rr[(rr.model == mm) & (rr.design == "A")].groupby("base")[["vt_recall", "vt_fpr"]].mean().mean()
+        cases[(m, _TA)] = (a.vt_recall, a.vt_fpr, None, None)
+        b = rr[(rr.model == mm) & (rr.design == "B")][["vt_tn", "vt_fp", "vt_fn", "vt_tp"]].mean()
+        cases[(m, _TB)] = (100 * b.vt_tp / (b.vt_tp + b.vt_fn), 100 * b.vt_fp / (b.vt_fp + b.vt_tn),
+                           b.vt_tn + b.vt_fp, b.vt_tp + b.vt_fn)
+print("confusion_vt cases:", {(k[0], k[1].split(chr(10))[0]): tuple(round(float(x), 2) if x is not None else None for x in v)
+                              for k, v in cases.items()})
 fig, ax = plt.subplots(2, 4, figsize=(9.2, 4.6))
 for i, m in enumerate(["DBLSTM-CNN", "XGBoost"]):
     for j, t in enumerate([T_CTU_A, T_CTU_B, T_CIC_A, T_CIC_B]):
         rec, fpr, N, P = cases[(m, t)]
         pct = np.array([[100 - fpr, fpr], [100 - rec, rec]]); a = ax[i, j]
-        a.imshow(pct, cmap="Purples" if i == 0 else "Greys", vmin=0, vmax=100)
+        a.imshow(pct, cmap="Blues", vmin=0, vmax=100)
         for r in range(2):
             for c in range(2):
                 txt = f"{pct[r, c]:.1f}%"

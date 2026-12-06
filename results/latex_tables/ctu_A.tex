@@ -8,14 +8,14 @@
 \toprule
 Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
 \midrule
-\textbf{DBLSTM--CNN (proposed)} & -- & -- & -- & -- & \textbf{77.57} & -- & 89.57 & 88.60 & 30.6 & -- \\
-LSTM & -- & -- & -- & -- & 76.70 & -- & 95.61 & 92.37 & 18.7 & -- \\
-CNN (3-layer) & -- & -- & -- & -- & 75.98 & -- & 91.06 & 85.59 & 22.1 & -- \\
-CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 74.73 & -- & 94.53 & 90.98 & 22.7 & -- \\
-Random Forest & -- & -- & -- & -- & 71.42 & -- & \textbf{98.69} & \textbf{97.00} & 82.0 & -- \\
-Decision Tree & -- & -- & -- & -- & 62.12 & -- & 83.22 & 73.19 & 103.1 & -- \\
-XGBoost & 90.29 & 94.38 & 74.59 & 78.53 & 76.66 & 0.99 & 90.51 & 90.96 & 16.9 & 11.36 \\
+\textbf{DBLSTM--CNN (proposed)} & \textbf{90.46} & 93.90 & \textbf{76.06} & \textbf{79.90} & \textbf{77.57} & 1.07 & 89.57 & 88.60 & 32.3 & 1.00 \\
+LSTM & 90.09 & 93.67 & 75.33 & 79.06 & 76.70 & 1.17 & 95.61 & 92.37 & 19.9 & 0.60 \\
+CNN (3-layer) & 90.02 & 92.71 & 74.97 & 78.32 & 75.98 & 1.21 & 91.06 & 85.59 & 23.0 & 1.03 \\
+CNN$\rightarrow$LSTM (serial) & 89.37 & 93.12 & 73.09 & 77.51 & 74.73 & 1.12 & 94.53 & 90.98 & 24.0 & 0.83 \\
+Random Forest & 88.91 & \textbf{94.24} & 69.38 & 73.08 & 71.42 & 1.07 & \textbf{98.69} & \textbf{97.00} & 109.4 & 22.58 \\
+Decision Tree & 88.07 & 80.82 & 62.67 & 65.25 & 62.12 & 2.33 & 83.22 & 73.19 & 139.6 & 0.72 \\
+XGBoost & 90.11 & 94.08 & 73.93 & 77.09 & 75.65 & \textbf{1.00} & 90.71 & 91.50 & 107.2 & 5.90 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
+\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows.}
 \end{table}

@@ -32,23 +32,23 @@ ORDER = ["Parallel-DBLSTM-CNN", "LSTM", "CNN", "BiLSTM-only", "LSTM-CNN", "Rando
 NAMES = {"Parallel-DBLSTM-CNN": r"\textbf{DBLSTM--CNN (proposed)}", "CNN": "CNN branch only", "BiLSTM-only": "BiLSTM branch only",
          "LSTM-CNN": "Parallel LSTM--CNN"}
 cols = [("mcc_05", "MCC $\\tau{=}0.5$", 1), ("mcc_vt", "MCC val.\\ $\\tau$", 1), ("mcc_platt", "MCC Platt", 1),
-        ("ece_raw", "ECE", -1), ("ece_platt", "ECE Platt", -1)]
+        ("ece_raw", "ECE", -1), ("brier_raw", "Brier", -1), ("ece_platt", "ECE Platt", -1)]
 L = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
      r"\caption{N-BaIoT design B, mean over three seeds: MCC at the default threshold, at the threshold that maximises "
      r"validation MCC, and after Platt scaling fitted on the validation data; expected calibration error (ECE, 15 bins) "
-     r"before and after Platt scaling. All in \%. Validation data are a held-out attack type of the training family "
-     r"(B1: Gafgyt UDP; B2: Mirai UDP-plain), never the test family. Bold = best in the column.}", r"\label{tab:nbaiot_thr}",
-     r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{l" + "r" * 10 + "}", r"\toprule",
-     r" & \multicolumn{5}{c}{B1: Gafgyt$\rightarrow$Mirai} & \multicolumn{5}{c}{B2: Mirai$\rightarrow$Gafgyt} \\",
-     r"\cmidrule(lr){2-6}\cmidrule(lr){7-11}", "Model & " + " & ".join(h for _, h, _ in cols) * 1 + " & " + " & ".join(h for _, h, _ in cols) + r" \\", r"\midrule"]
-for m in ORDER:
-    cells = []
-    for b in ["B1", "B2"]:
+     r"and Brier score of the raw probabilities and ECE after Platt scaling. All in \%. Validation data are a held-out "
+     r"attack type of the training family (B1: Gafgyt UDP; B2: Mirai UDP-plain), never the test family. Bold = best in "
+     r"the column within each panel.}", r"\label{tab:nbaiot_thr}",
+     r"\begin{tabular}{l" + "r" * len(cols) + "}", r"\toprule", "Model & " + " & ".join(h for _, h, _ in cols) + r" \\"]
+for b, title in [("B1", r"B1: Gafgyt$\rightarrow$Mirai"), ("B2", r"B2: Mirai$\rightarrow$Gafgyt")]:
+    L += [r"\midrule", rf"\multicolumn{{{1 + len(cols)}}}{{l}}{{\emph{{{title}}}}} \\"]
+    for m in ORDER:
+        cells = []
         for c, _, sgn in cols:
             v = G.loc[(b, m), c]; col = G.loc[b][c]
             best = col.max() if sgn > 0 else col.min()
-            s = f"{v:.1f}"; cells.append(r"\textbf{" + s + "}" if round(v, 1) == round(best, 1) else s)
-    L.append(NAMES.get(m, m) + " & " + " & ".join(cells) + r" \\")
-L += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}", ""]
+            s_ = f"{v:.1f}"; cells.append(r"\textbf{" + s_ + "}" if round(v, 1) == round(best, 1) else s_)
+        L.append(NAMES.get(m, m) + " & " + " & ".join(cells) + r" \\")
+L += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 open(os.path.join(T, "nbaiot_thr.tex"), "w").write("\n".join(L))
 print(G.round(2).to_string())

@@ -35,35 +35,38 @@ def fmt(v, best):
     s = f"{v:.2f}"
     return r"\textbf{" + s + "}" if best else s
 
-# ---------- FPR summary
-cols = []
-for d in ["A", "B1", "B2"]:
-    cols.append(nb[nb.d == d].groupby("m").fpr.mean())
-for d in ["A", "B"]:
-    cols.append(io[io.design == d].groupby(["m", "base"]).fpr.mean().groupby("m").mean())
-for d in ["A", "B"]:
-    cols.append(io[io.design == d].groupby(["m", "base"]).vt_fpr.mean().groupby("m").mean())
-for src in (ctu, cic):
-    cols.append(pd.Series({k: v[3] for k, v in src.items()})); cols.append(pd.Series({k: v[7] for k, v in src.items()}))
-M = pd.concat(cols, axis=1).reindex(MODELS)
-lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-         r"\caption{False positive rate (\%, benign test flows flagged as botnet) of every model, grouped by decision "
-         r"threshold. Left: default threshold $\tau=0.5$ (N-BaIoT, IoT-23). Right: threshold that maximises validation MCC "
-         r"(IoT-23, CTU-13, CICIDS2017; for CTU-13 and CICIDS2017 this is the only threshold at which the FPR of every model "
-         r"was kept). Values in the two groups are not comparable with each other; IoT-23 is given at both thresholds. "
-         r"Bold = lowest value in the column.}", r"\label{tab:fpr}",
-         r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{lrrrrr|rrrrrr}", r"\toprule",
-         r" & \multicolumn{5}{c|}{Default threshold $\tau=0.5$} & \multicolumn{6}{c}{Validation-chosen threshold} \\",
-         r" & \multicolumn{3}{c}{N-BaIoT} & \multicolumn{2}{c|}{IoT-23} & \multicolumn{2}{c}{IoT-23} & "
-         r"\multicolumn{2}{c}{CTU-13} & \multicolumn{2}{c}{CICIDS2017} \\",
-         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}",
-         r"Model & A & B1 & B2 & A & B & A & B & A & B & A & B \\", r"\midrule"]
-for m in MODELS:
-    row = [LATEX[m]] + ["--" if pd.isna(v) else fmt(v, abs(v - M.iloc[:, j].min()) < 1e-9) for j, v in enumerate(M.loc[m])]
-    lines.append(" & ".join(row) + r" \\")
-lines += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}",
+# ---------- FPR summary: rows = dataset/design, columns = models; two panels (tau = 0.5, validation threshold)
+def rr_load(pre):
+    d = pd.concat([pd.read_csv(os.path.join(R, f"{pre}_rerun_{p}_results.csv")) for p in ("deep", "trees")])
+    d = d[d.ctx == "seq"].copy(); d["m"] = d.model.map(IO); return d.dropna(subset=["m"])
+ctr, cir = rr_load("ctu13"), rr_load("cicids")
+def famavg(df, design, col):   # mean over held-out families (or seeds) of the seed mean
+    return df[df.design == design].groupby(["m", "base"])[col].mean().groupby("m").mean()
+P05 = [("N-BaIoT A", nb[nb.d == "A"].groupby("m").fpr.mean()), ("N-BaIoT B1", nb[nb.d == "B1"].groupby("m").fpr.mean()),
+       ("N-BaIoT B2", nb[nb.d == "B2"].groupby("m").fpr.mean()),
+       ("CTU-13 A", famavg(ctr, "A", "fpr")), ("CTU-13 B", famavg(ctr, "B", "fpr")),
+       ("CICIDS2017 A", famavg(cir, "A", "fpr")), ("CICIDS2017 B", famavg(cir, "B", "fpr")),
+       ("IoT-23 A", famavg(io, "A", "fpr")), ("IoT-23 B", famavg(io, "B", "fpr"))]
+PVT = [("CTU-13 A", famavg(ctr, "A", "vt_fpr")), ("CTU-13 B", famavg(ctr, "B", "vt_fpr")),
+       ("CICIDS2017 A", famavg(cir, "A", "vt_fpr")), ("CICIDS2017 B", famavg(cir, "B", "vt_fpr")),
+       ("IoT-23 A", famavg(io, "A", "vt_fpr")), ("IoT-23 B", famavg(io, "B", "vt_fpr"))]
+HDR = {"DBLSTM-CNN": r"\textbf{DBLSTM--CNN}", "LSTM": "LSTM", "CNN": "CNN", "CNN-LSTM": r"CNN--LSTM$^{a}$",
+       "RF": "RF", "DT": "DT", "XGBoost": "XGBoost"}
+lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+         r"\caption{False positive rate (\%, benign test flows flagged as botnet) of every model. Top: default threshold "
+         r"$\tau=0.5$; bottom: threshold that maximises validation MCC (not run for N-BaIoT design A). Design A: mean over "
+         r"held-out devices or families; design B: mean over seeds. Bold = lowest value in the row.}", r"\label{tab:fpr}",
+         r"\begin{tabular}{l" + "r" * len(MODELS) + "}", r"\toprule",
+         "Test setting & " + " & ".join(HDR[m] for m in MODELS) + r" \\"]
+for title, rows in [(r"Default threshold $\tau=0.5$", P05), ("Validation-chosen threshold", PVT)]:
+    lines += [r"\midrule", rf"\multicolumn{{{1 + len(MODELS)}}}{{l}}{{\emph{{{title}}}}} \\"]
+    for name, ser in rows:
+        ser = ser.reindex(MODELS); b = ser.min()
+        lines.append(name + " & " + " & ".join("--" if pd.isna(v) else fmt(v, abs(v - b) < 1e-9) for v in ser) + r" \\")
+lines += [r"\bottomrule", r"\end{tabular}",
           r"\par\smallskip\parbox{\linewidth}{\scriptsize $^{a}$On N-BaIoT the CNN--LSTM baseline is the parallel "
-          r"CNN $\Vert$ unidirectional LSTM (Section~\ref{sec:baselines}); elsewhere it is the serial CNN$\rightarrow$LSTM.}",
+          r"CNN $\Vert$ unidirectional LSTM and the CNN is the convolutional branch of the proposed model "
+          r"(Section~\ref{sec:baselines}); elsewhere they are the serial CNN$\rightarrow$LSTM and the three-layer CNN.}",
           r"\end{table}", ""]
 open(os.path.join(T, "fpr_summary.tex"), "w").write("\n".join(lines))
 
@@ -84,7 +87,7 @@ best_hi = ["N-BaIoT", "CTU-13", "CICIDS2017", "IoT-23", "mean", "eq", "pr"]; bes
 lines = [r"\begin{table}[!htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
          r"\caption{Average results over all 36 held-out test settings of the four datasets (MCC at $\tau=0.5$ and "
          r"PR-AUC in \%; rank 1 = best). Equal-weight = mean of the four dataset means. Bold = best value in the column. "
-         r"N-BaIoT blocks are single-seed runs, and on N-BaIoT the CNN column is the convolutional branch of the proposed "
+         r"The nine N-BaIoT device blocks are single-seed runs (B1 and B2: three seeds), and on N-BaIoT the CNN column is the convolutional branch of the proposed "
          r"model trained alone (Section~\ref{sec:baselines}); the 36 blocks are not independent (Section~\ref{sec:crossdataset}).}",
          r"\label{tab:avg}", r"\begin{adjustbox}{max width=\textwidth}", r"\begin{tabular}{lrrrrrrrrrr}", r"\toprule",
          r" & \multicolumn{4}{c}{Mean MCC per dataset} & \multicolumn{3}{c}{MCC over 36 tests} & "
@@ -106,7 +109,6 @@ rows = [
  ("N-BaIoT", r"Soe et al.\ \cite{soe2020}", "ANN / J48 / NB", r"random ($\approx$2/3 train)", r"Acc $\approx$99"),
  ("", r"Saied et al.\ \cite{saied2023}", "Random Forest", "random 80/20", "Acc 99.999"),
  ("", r"Naeem et al.\ \cite{naeem2025}", "attention CNN--BiLSTM", "not stated", r"Acc $\approx$99"),
- ("", r"Borah et al.\ \cite{borah2024}", "CNN--LSTM", "not stated", "Acc 88.5--90.9 (per device)"),
  ("", r"\textbf{This work}", "DBLSTM--CNN", "unseen device (A)",
       f"Acc {p('DBLSTM-CNN','A','accuracy'):.2f}, MCC {p('DBLSTM-CNN','A','mcc'):.2f}"),
  ("", "", "", r"unseen family (Gafgyt$\rightarrow$Mirai)",
@@ -161,7 +163,7 @@ for i, (m, lab) in enumerate([("DBLSTM-CNN", "DBLSTM-CNN"), ("XGBoost", "XGBoost
         if i == 1: a.set_xlabel("predicted")
         if j == 0: a.set_ylabel(f"{lab}\ntrue", fontsize=8, fontweight="bold")
 fig.tight_layout(); fig.savefig(os.path.join(F, "confusion.pdf")); fig.savefig(os.path.join(F, "confusion.png"), dpi=200)
-print(M.round(2).to_string()); print(S.round(2).to_string())
+print(S.round(2).to_string())
 
 # ---------- CTU-13 B and CICIDS2017 B confusion matrices at the validation threshold (mean over 3 seeds).
 # The per-run counts of these runs were not kept, but both test sets are fixed (logged class counts), so the

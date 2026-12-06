@@ -10,13 +10,13 @@
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
 Model & MCC & ROC-AUC & PR-AUC & Train (s) & MCC & ROC-AUC & PR-AUC & Train (s) \\
 \midrule
-\textbf{DBLSTM--CNN (proposed)} & 16.67 & 73.33 & 44.92 & 30.0 & 94.75$\pm$1.1 & 99.65 & 99.58 & 29.2 \\
-LSTM & 14.37 & 76.06 & 43.47 & 25.5 & 94.12$\pm$1.2 & 99.60 & 99.46 & 19.0 \\
-CNN (3-layer) & \textbf{24.55} & 75.70 & 52.43 & 19.0 & 94.60$\pm$0.4 & 99.58 & 99.54 & 34.4 \\
-CNN$\rightarrow$LSTM (serial) & 18.66 & 72.06 & 42.78 & 21.2 & 93.83$\pm$1.2 & 99.54 & 99.45 & 26.1 \\
-Random Forest & 6.85 & 79.09 & 42.40 & 157.7 & 94.31$\pm$0.0 & 99.49 & 99.30 & 226.1 \\
-Decision Tree & 6.30 & 54.73 & 33.45 & 131.6 & 89.89$\pm$0.1 & 95.78 & 91.30 & 242.7 \\
-XGBoost & 19.66 & \textbf{83.43} & \textbf{60.71} & 18.8 & \textbf{97.64$\pm$0.2} & \textbf{99.73} & \textbf{99.70} & 17.3 \\
+\textbf{DBLSTM--CNN (proposed)} & 16.67 & 73.34 & 44.93 & 28.2 & 94.75$\pm$1.1 & 99.65 & 99.58 & 27.2 \\
+LSTM & 14.37 & 76.06 & 43.47 & 23.9 & 94.12$\pm$1.2 & 99.60 & 99.46 & 17.8 \\
+CNN (3-layer) & \textbf{24.55} & 75.70 & 52.43 & 17.6 & 94.60$\pm$0.4 & 99.58 & 99.54 & 32.5 \\
+CNN$\rightarrow$LSTM (serial) & 18.66 & 72.06 & 42.78 & 19.7 & 93.83$\pm$1.2 & 99.54 & 99.45 & 24.0 \\
+Random Forest & 6.85 & 79.09 & 42.40 & 191.2 & 94.31$\pm$0.0 & 99.49 & 99.30 & 271.2 \\
+Decision Tree & 6.30 & 54.73 & 33.45 & 156.9 & 89.89$\pm$0.1 & 95.78 & 91.30 & 283.8 \\
+XGBoost & 18.79 & \textbf{84.41} & \textbf{60.78} & 79.3 & \textbf{96.01$\pm$0.3} & \textbf{99.77} & \textbf{99.72} & 56.3 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \par\smallskip\parbox{\textwidth}{\scriptsize MCC, ROC-AUC and PR-AUC in \%; MCC at the default threshold 0.5. Train = time of the final training run (GPU for deep models, CPU for trees). Bold = best value in the column. Design A: mean over families of the 3-seed mean. Design B: mean$\pm$s.d. over 3 seeds.}

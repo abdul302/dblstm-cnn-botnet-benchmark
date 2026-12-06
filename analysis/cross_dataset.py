@@ -1,34 +1,24 @@
 # Cross-dataset comparison (same protocol for every model; no selection of datasets or families).
 # Blocks = every held-out test setting: CTU-13 (7 families + official split), CICIDS2017 (6 + temporal),
 # N-BaIoT (9 devices + 2 cross-family), IoT-23 (9 families + temporal). Score per block = mean over seeds
-# (N-BaIoT: 1 seed). Metrics at threshold 0.5: MCC; threshold-free: PR-AUC.
+# (N-BaIoT: design A 1 seed, B1/B2 3 seeds). Metrics at threshold 0.5: MCC; threshold-free: PR-AUC.
 # Models common to all four datasets: proposed Parallel DBLSTM-CNN (v1), LSTM, CNN, RF, DT, XGBoost.
 # (N-BaIoT "CNN" is the CNN-branch model of that script; noted in the paper.)
 import re, os, sys, numpy as np, pandas as pd
 from scipy.stats import friedmanchisquare, wilcoxon, rankdata
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", "results") + os.sep
 H = R + "logs" + os.sep; OUT = os.path.join(HERE, "..", "results", "cross_dataset"); os.makedirs(OUT, exist_ok=True)
-LOGS = {"CTU-13": H + "ctu13_v3_run.log", "CICIDS2017": H + "cicids2017_leakfree_run.log",
-        }
 NAME = {"Parallel-DBLSTM-CNN-v1": "DBLSTM-CNN", "Parallel-DBLSTM-CNN": "DBLSTM-CNN", "LSTM": "LSTM", "CNN": "CNN",
         "Random Forest": "RF", "Decision Tree": "DT", "XGBoost": "XGBoost"}
 rows = []
-for ds, p in LOGS.items():
-    exp = None
-    for line in open(p, encoding="latin1"):
-        m = re.match(r"^((?:A|B)_[A-Za-z0-9_]+) \(", line)
-        if m: exp = m.group(1); continue
-        m = re.match(r"^\s+>> (.+?)\s+MCC\s+(-?[\d.]+) \|.*PR-AUC\s+([\d.]+) \|.*train\s+([\d.]+)s", line)
-        if m and exp and not exp.endswith("_noctx"):
-            name = m.group(1).strip()
-            if name not in NAME: continue
-            base = re.sub(r"_s\d+$", "", exp)
-            rows.append({"dataset": ds, "block": base, "seed": exp, "model": NAME[name], "mcc": float(m.group(2)),
-                         "pr_auc": float(m.group(3)), "train_s": float(m.group(4))})
-x = pd.read_csv(R + "ctu13_xgboost_results.csv"); x = x[x.ctx == "seq"]
-for _, r in x.iterrows():
-    rows.append({"dataset": "CTU-13", "block": r["base"], "seed": r["exp"], "model": "XGBoost", "mcc": r["mcc"],
-                 "pr_auc": r["pr_auc"], "train_s": r["train_time_s"]})
+# CTU-13 and CICIDS2017: three-seed reruns with saved per-run files (they reproduce the logged deep, RF and DT
+# values exactly; XGBoost is the CPU rerun)
+for ds, pre in [("CTU-13", "ctu13"), ("CICIDS2017", "cicids")]:
+    x = pd.concat([pd.read_csv(R + f"{pre}_rerun_{p}_results.csv") for p in ("deep", "trees")]); x = x[x.ctx == "seq"]
+    for _, r in x.iterrows():
+        if r["model"] in NAME:
+            rows.append({"dataset": ds, "block": r["base"], "seed": r["exp"], "model": NAME[r["model"]], "mcc": r["mcc"],
+                         "pr_auc": r["pr_auc"], "train_s": r["train_time_s"]})
 io = pd.read_csv(R + "iot23_results.csv"); io = io[io.ctx == "seq"]
 for _, r in io.iterrows():
     if r["model"] in NAME:

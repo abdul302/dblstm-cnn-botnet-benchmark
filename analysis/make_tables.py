@@ -76,14 +76,13 @@ def agg_multiseed(df, design):
 
 def load_net(ds):
     """Main-table rows for CTU-13 / CICIDS2017: DataFrame indexed by model, plus a flag."""
-    main_csv = {"ctu13": "ctu13_v3_results.csv", "cicids2017": "cicids2017_results.csv"}[ds]
-    extra = {"ctu13": ["ctu13_xgboost_results.csv"], "cicids2017": []}[ds]
-    frames, complete = [], os.path.exists(os.path.join(R, main_csv))
-    if complete:
-        frames.append(pd.read_csv(os.path.join(R, main_csv)))
-    for e in extra:
-        if os.path.exists(os.path.join(R, e)):
-            frames.append(pd.read_csv(os.path.join(R, e)))
+    # three-seed reruns with saved per-run files (deep + trees); XGBoost = CPU rerun everywhere
+    pre = {"ctu13": "ctu13", "cicids2017": "cicids"}[ds]
+    files = [os.path.join(R, f"{pre}_rerun_{p}_results.csv") for p in ("deep", "trees")]
+    frames, complete = [], all(os.path.exists(x) for x in files)
+    for x in files:
+        if os.path.exists(x):
+            frames.append(pd.read_csv(x))
     v4 = os.path.join(R, f"{ds}_v4_results.csv")
     if os.path.exists(v4):
         frames.append(pd.read_csv(v4))
@@ -218,8 +217,8 @@ VT_COLS = ["vt_mcc", "vt_f1", "vt_recall", "vt_fpr"]
 def vt_table(ds):
     """Design A/B validation-threshold metrics: CSV if present, else log values."""
     out = {}
-    files = [os.path.join(R, x) for x in {"ctu13": ["ctu13_v3_results.csv", "ctu13_xgboost_results.csv"],
-                                          "cicids2017": ["cicids2017_results.csv"]}[ds]]
+    pre = {"ctu13": "ctu13", "cicids2017": "cicids"}[ds]
+    files = [os.path.join(R, f"{pre}_rerun_{p}_results.csv") for p in ("deep", "trees")]
     frames = [pd.read_csv(p) for p in files if os.path.exists(p)]
     df = pd.concat(frames, ignore_index=True) if frames else None
     for des in ("A", "B"):

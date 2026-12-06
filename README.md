@@ -43,6 +43,8 @@ analysis/
   convergence.py            epochs / best epoch / seconds per epoch of the deep models (from CSVs and logs)
   appendix_tables.py        test-set prevalence, per-family MCC with seed s.d., full IoT-23 metric tables (from CSVs and logs)
   branch_ablation.py        RQ3: DBLSTM-CNN vs its BiLSTM-only and CNN-only branches (N-BaIoT, CTU-13, CICIDS2017 reruns)
+  context_table.py          RQ2: host-context ablation at tau=0.5, same seed (CTU-13, CICIDS2017, IoT-23)
+  summary_figure.py         summary figure: mean MCC per test setting, seen vs unseen families
   rerun_tables.py           CTU-13 / CICIDS2017 reruns: full metric tables, calibration (ECE, Brier, Platt) tables, reliability plots
 results/              per-run result CSVs, run logs, LaTeX tables, cross-dataset summary and CD diagrams
 tools/inspect_datasets.py   prints the folder / column layout of the Kaggle inputs
@@ -95,6 +97,8 @@ python extra_tables.py      # -> results/latex_tables/{fpr_summary,avg_summary,c
 python convergence.py       # -> results/latex_tables/convergence.tex
 python appendix_tables.py   # -> results/latex_tables/{prevalence,perfam_*,iot_full_*}.tex
 python branch_ablation.py   # -> results/latex_tables/branch_ablation.tex
+python context_table.py    # -> results/latex_tables/context.tex
+python summary_figure.py   # -> results/figures/summary_mcc.pdf
 python rerun_tables.py      # -> results/latex_tables/{ctu,cic}_{full_A,full_B,calib}.tex
                             #    (reliability plots need the unzipped rerun folders: rerun_tables.py ctu_dirs -- cic_dirs)
 ```

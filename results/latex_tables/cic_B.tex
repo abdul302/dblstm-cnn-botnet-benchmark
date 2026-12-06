@@ -8,14 +8,14 @@
 \toprule
 Model & Acc & Prec & Rec & F1 & MCC & FPR & ROC-AUC & PR-AUC & Train (s) & Inf. (ms/1k) \\
 \midrule
-\textbf{DBLSTM--CNN (proposed)} & -- & -- & -- & -- & 94.75$\pm$1.1 & -- & 99.65 & 99.58 & 29.2 & -- \\
-LSTM & -- & -- & -- & -- & 94.12$\pm$1.2 & -- & 99.60 & 99.46 & 19.0 & -- \\
-CNN (3-layer) & -- & -- & -- & -- & 94.60$\pm$0.4 & -- & 99.58 & 99.54 & 34.4 & -- \\
-CNN$\rightarrow$LSTM (serial) & -- & -- & -- & -- & 93.83$\pm$1.2 & -- & 99.54 & 99.45 & 26.1 & -- \\
-Random Forest & -- & -- & -- & -- & 94.31$\pm$0.0 & -- & 99.49 & 99.30 & 226.1 & -- \\
-Decision Tree & -- & -- & -- & -- & 89.89$\pm$0.1 & -- & 95.78 & 91.30 & 242.7 & -- \\
-XGBoost & -- & -- & -- & -- & \textbf{97.64$\pm$0.2} & -- & \textbf{99.73} & \textbf{99.70} & 17.3 & -- \\
+\textbf{DBLSTM--CNN (proposed)} & 97.47 & 95.91 & 97.82 & 96.85 & 94.75$\pm$1.1 & 2.76 & 99.65 & 99.58 & 27.2 & 0.71 \\
+LSTM & 97.16 & 95.26 & 97.72 & 96.47 & 94.12$\pm$1.2 & 3.21 & 99.60 & 99.46 & 17.8 & 0.22 \\
+CNN (3-layer) & 97.40 & 95.83 & 97.71 & 96.76 & 94.60$\pm$0.4 & 2.81 & 99.58 & 99.54 & 32.5 & 0.60 \\
+CNN$\rightarrow$LSTM (serial) & 97.04 & 96.04 & 96.55 & 96.29 & 93.83$\pm$1.2 & 2.64 & 99.54 & 99.45 & 24.0 & 0.40 \\
+Random Forest & 97.25 & 95.39 & 97.82 & 96.59 & 94.31$\pm$0.0 & 3.12 & 99.49 & 99.30 & 271.2 & 17.18 \\
+Decision Tree & 95.11 & 92.35 & 95.62 & 93.96 & 89.89$\pm$0.1 & 5.23 & 95.78 & 91.30 & 283.8 & 0.42 \\
+XGBoost & \textbf{98.08} & \textbf{97.14} & \textbf{98.07} & \textbf{97.60} & \textbf{96.01$\pm$0.3} & \textbf{1.91} & \textbf{99.77} & \textbf{99.72} & 56.3 & 2.64 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows. Cells marked -- were not printed in the run log; they are filled from the results file when it is available.}
+\par\smallskip\parbox{\textwidth}{\scriptsize Values in \%, threshold 0.5. MCC in design B is mean$\pm$s.d. over seeds. Train = final training time (s); Inf. = ms per 1000 flows.}
 \end{table}

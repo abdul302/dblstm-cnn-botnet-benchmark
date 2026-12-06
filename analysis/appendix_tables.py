@@ -26,12 +26,12 @@ def parse_log(path):
                                vt_mcc=float(m.group(3)), pr_auc=float(m.group(4))))
     return pd.DataFrame(runs).drop_duplicates(["block", "seed", "model"], keep="last"), sizes
 
-ctu, ctu_sz = parse_log(os.path.join(L, "ctu13_v3_run.log"))
-cic, cic_sz = parse_log(os.path.join(L, "cicids2017_leakfree_run.log"))
-x = pd.read_csv(os.path.join(R, "ctu13_xgboost_results.csv"))
-x = x[(x.get("ctx", "seq") == "seq") & (x.model == "XGBoost")] if "ctx" in x else x[x.model == "XGBoost"]
-x = x.assign(block=x.exp.str.replace(r"_s\d+$", "", regex=True), seed=x.get("seed", 42))
-ctu = pd.concat([ctu, x[["block", "seed", "model", "mcc", "pr_auc"]]], ignore_index=True)
+_, ctu_sz = parse_log(os.path.join(L, "ctu13_v3_run.log"))          # test-set sizes only
+_, cic_sz = parse_log(os.path.join(L, "cicids2017_leakfree_run.log"))
+def rerun(pre):                                                         # three-seed reruns with saved files
+    d = pd.concat([pd.read_csv(os.path.join(R, f"{pre}_rerun_{p}_results.csv")) for p in ("deep", "trees")])
+    d = d[d.ctx == "seq"]; return d.assign(block=d.base)[["block", "seed", "model", "mcc", "vt_mcc", "pr_auc"]]
+ctu, cic = rerun("ctu13"), rerun("cicids")
 io = pd.read_csv(os.path.join(R, "iot23_results.csv")); io = io[io.ctx == "seq"].copy()
 io["block"] = io.base
 

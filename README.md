@@ -46,6 +46,7 @@ analysis/
   context_table.py          RQ2: host-context ablation at tau=0.5, same seed (CTU-13, CICIDS2017, IoT-23)
   summary_figure.py         summary figure: mean MCC per test setting, seen vs unseen families
   rerun_tables.py           CTU-13 / CICIDS2017 reruns: full metric tables, calibration (ECE, Brier, Platt) tables, reliability plots
+  paper_figures.py          paper figures: one-row reliability diagram (CTU-13 + CICIDS2017) and vector CD diagram
 results/              per-run result CSVs, run logs, LaTeX tables, cross-dataset summary and CD diagrams
 tools/inspect_datasets.py   prints the folder / column layout of the Kaggle inputs
 ```
@@ -101,6 +102,8 @@ python context_table.py    # -> results/latex_tables/context.tex
 python summary_figure.py   # -> results/figures/summary_mcc.pdf
 python rerun_tables.py      # -> results/latex_tables/{ctu,cic}_{full_A,full_B,calib}.tex
                             #    (reliability plots need the unzipped rerun folders: rerun_tables.py ctu_dirs -- cic_dirs)
+python paper_figures.py results/figures results/cross_dataset/summary_mcc.csv CTU_DEEP,CTU_TREES CIC_DEEP,CIC_TREES
+                            # -> results/figures/{reliability,cd_mcc}.pdf (needs the unzipped per_run folders)
 ```
 
 Confusion matrices for CTU-13 and CICIDS2017 are reconstructed from the logged test-set sizes and the
